@@ -1,0 +1,202 @@
+{
+  "experiment": "exp26_D_targeted_high_ip_benchmark",
+  "elapsed_seconds": 21.675,
+  "all_assertions_zero_error": true,
+  "landmark_high_irregularity_primes": [
+    {
+      "p": 157,
+      "mp_minus_1": 77,
+      "i_p": 2,
+      "irregular_even_indices_2k": [
+        62,
+        110
+      ],
+      "min_generating_L": 3,
+      "used_L": 3,
+      "vector_dim_D": 4,
+      "nonzero_accidental_collisions": 0,
+      "empirical_Er_minus_mp1": {
+        "r=2": 2,
+        "r=3": 6,
+        "r=4": 14,
+        "r=5": 30
+      },
+      "stirling_reconstructed_binomial_moments": {
+        "R=2": 1,
+        "R=3": 0,
+        "R=4": 0,
+        "R=5": 0
+      },
+      "true_binomial_moments": {
+        "R=2": 1,
+        "R=3": 0,
+        "R=4": 0,
+        "R=5": 0
+      }
+    },
+    {
+      "p": 491,
+      "mp_minus_1": 244,
+      "i_p": 3,
+      "irregular_even_indices_2k": [
+        292,
+        336,
+        338
+      ],
+      "min_generating_L": 2,
+      "used_L": 3,
+      "vector_dim_D": 4,
+      "nonzero_accidental_collisions": 0,
+      "empirical_Er_minus_mp1": {
+        "r=2": 6,
+        "r=3": 24,
+        "r=4": 78,
+        "r=5": 240
+      },
+      "stirling_reconstructed_binomial_moments": {
+        "R=2": 3,
+        "R=3": 1,
+        "R=4": 0,
+        "R=5": 0
+      },
+      "true_binomial_moments": {
+        "R=2": 3,
+        "R=3": 1,
+        "R=4": 0,
+        "R=5": 0
+      }
+    },
+    {
+      "p": 617,
+      "mp_minus_1": 307,
+      "i_p": 3,
+      "irregular_even_indices_2k": [
+        20,
+        174,
+        338
+      ],
+      "min_generating_L": 3,
+      "used_L": 3,
+      "vector_dim_D": 4,
+      "nonzero_accidental_collisions": 0,
+      "empirical_Er_minus_mp1": {
+        "r=2": 6,
+        "r=3": 24,
+        "r=4": 78,
+        "r=5": 240
+      },
+      "stirling_reconstructed_binomial_moments": {
+        "R=2": 3,
+        "R=3": 1,
+        "R=4": 0,
+        "R=5": 0
+      },
+      "true_binomial_moments": {
+        "R=2": 3,
+        "R=3": 1,
+        "R=4": 0,
+        "R=5": 0
+      }
+    },
+    {
+      "p": 12613,
+      "mp_minus_1": 6305,
+      "i_p": 4,
+      "irregular_even_indices_2k": [
+        308,
+        502,
+        9400,
+        10536
+      ],
+      "min_generating_L": 2,
+      "used_L": 3,
+      "vector_dim_D": 4,
+      "nonzero_accidental_collisions": 0,
+      "empirical_Er_minus_mp1": {
+        "r=2": 12,
+        "r=3": 60,
+        "r=4": 252,
+        "r=5": 1020
+      },
+      "stirling_reconstructed_binomial_moments": {
+        "R=2": 6,
+        "R=3": 4,
+        "R=4": 1,
+        "R=5": 0
+      },
+      "true_binomial_moments": {
+        "R=2": 6,
+        "R=3": 4,
+        "R=4": 1,
+        "R=5": 0
+      }
+    },
+    {
+      "p": 15737,
+      "mp_minus_1": 7867,
+      "i_p": 4,
+      "irregular_even_indices_2k": [
+        6352,
+        7454,
+        12486,
+        13078
+      ],
+      "min_generating_L": 3,
+      "used_L": 3,
+      "vector_dim_D": 4,
+      "nonzero_accidental_collisions": 0,
+      "empirical_Er_minus_mp1": {
+        "r=2": 12,
+        "r=3": 60,
+        "r=4": 252,
+        "r=5": 1020
+      },
+      "stirling_reconstructed_binomial_moments": {
+        "R=2": 6,
+        "R=3": 4,
+        "R=4": 1,
+        "R=5": 0
+      },
+      "true_binomial_moments": {
+        "R=2": 6,
+        "R=3": 4,
+        "R=4": 1,
+        "R=5": 0
+      }
+    },
+    {
+      "p": 78233,
+      "mp_minus_1": 39115,
+      "i_p": 5,
+      "irregular_even_indices_2k": [
+        10400,
+        32084,
+        46620,
+        47364,
+        64628
+      ],
+      "min_generating_L": 3,
+      "used_L": 3,
+      "vector_dim_D": 4,
+      "nonzero_accidental_collisions": 0,
+      "empirical_Er_minus_mp1": {
+        "r=2": 20,
+        "r=3": 120,
+        "r=4": 620,
+        "r=5": 3120
+      },
+      "stirling_reconstructed_binomial_moments": {
+        "R=2": 10,
+        "R=3": 10,
+        "R=4": 5,
+        "R=5": 1
+      },
+      "true_binomial_moments": {
+        "R=2": 10,
+        "R=3": 10,
+        "R=4": 5,
+        "R=5": 1
+      }
+    }
+  ]
+}

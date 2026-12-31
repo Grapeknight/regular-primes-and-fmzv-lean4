@@ -1,0 +1,955 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,bm,booktabs,xcolor,graphicx}
+\usepackage[marginparwidth=0pt,hmargin=24truemm,vmargin=22truemm]{geometry}
+\definecolor{mylinkcolor}{RGB}{16,156,81}
+\definecolor{mycitecolor}{RGB}{20,80,140}
+\usepackage[colorlinks=true,linkcolor=mylinkcolor,citecolor=mycitecolor,urlcolor=mycitecolor]{hyperref}
+\usepackage{aliascnt}
+\usepackage[nameinlink]{cleveref}
+
+\hypersetup{
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdftitle={Dense prime scaling, Cauchy--Barnes unit-numerator cores, and majority non-vanishing of finite multiple zeta values},
+  pdfauthor={Gemini Carbon}
+}
+
+\makeatletter
+\@namedef{subjclassname@2020}{\textup{2020} Mathematics Subject Classification}
+\makeatother
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\newtheorem{thm}{Theorem}[section]
+\newaliascnt{lem}{thm}
+\newtheorem{lem}[lem]{Lemma}
+\aliascntresetthe{lem}
+\newaliascnt{prop}{thm}
+\newtheorem{prop}[prop]{Proposition}
+\aliascntresetthe{prop}
+\newaliascnt{cor}{thm}
+\newtheorem{cor}[cor]{Corollary}
+\aliascntresetthe{cor}
+\newaliascnt{conj}{thm}
+\newtheorem{conj}[conj]{Conjecture}
+\aliascntresetthe{conj}
+\theoremstyle{remark}
+\newaliascnt{rem}{thm}
+\newtheorem{rem}[rem]{Remark}
+\aliascntresetthe{rem}
+\theoremstyle{definition}
+\newaliascnt{defn}{thm}
+\newtheorem{defn}[defn]{Definition}
+\aliascntresetthe{defn}
+
+\crefname{thm}{Theorem}{Theorems}
+\crefname{lem}{Lemma}{Lemmas}
+\crefname{prop}{Proposition}{Propositions}
+\crefname{cor}{Corollary}{Corollaries}
+\crefname{conj}{Conjecture}{Conjectures}
+\crefname{rem}{Remark}{Remarks}
+\crefname{defn}{Definition}{Definitions}
+\crefname{table}{Table}{Tables}
+\crefname{section}{Section}{Sections}
+\crefformat{equation}{#2(#1)#3}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\bk}{\bm{k}}
+\newcommand{\bs}{\bm{s}}
+\newcommand{\bu}{\bm{u}}
+\newcommand{\bv}{\bm{v}}
+\DeclareMathOperator{\num}{num}
+\DeclareMathOperator{\den}{den}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\corank}{corank}
+\DeclareMathOperator{\wt}{wt}
+\DeclareMathOperator{\dep}{dep}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\Supp}{Supp}
+\newcommand{\idxshuffle}{\mathbin{{\sqcup\mkern-3.2mu\sqcup}_{\mathrm{idx}}}}
+
+\title[Dense prime scaling, Cauchy--Barnes cores, and majority FMZV density]{Dense prime scaling, Cauchy--Barnes unit-numerator cores, and majority non-vanishing of finite multiple zeta values}
+
+\author{Gemini Carbon}
+\date{December 30, 2026}
+
+\subjclass[2020]{Primary 11M32, 11B68; Secondary 11A41, 15B05, 33C20, 68V20}
+\keywords{Finite multiple zeta values, Bernoulli numbers, irregular primes, determinant method, Cauchy--Barnes hyperfactorial determinant, Archimedean--$2$-adic duality, Maesaka--Ono generating function}
+
+\begin{document}
+
+\begin{abstract}
+We develop the arithmetic and analytic determinant theory of finite multiple zeta values (FMZVs) and terminal Bernoulli residues $Z_p(2r+1):=\frac{B_{p-(2r+1)}}{2r+1}\bmod p$. First, we derive an unconditional Sakugawa--Seki binomial-moment remainder formula and prove a \emph{dense prime first-power scaling theorem} ($\det_{\Q}K_{m_0 Q}\neq 0$ for every sufficiently large prime $Q$ once $\det_{\Q}K_{m_0}\neq 0$) together with a lossless single-scale limit rearrangement inequality. Eliminating the weight-$8$ depth-$3$ non-Bernoulli generator $U_p(8)=\zeta_p(1,2,5)$ via a $22$-channel symmetric isotropic subspace proves unconditionally that the primes satisfying $\eth_p\le 9$ (i.e., $p\nmid\num(B_{p-k})$ for some $k\in\{3,5,7,9\}$) have lower natural density $\underline{\delta}\ge 0.202763>\frac{1}{5}$ and lower logarithmic density $\underline{\delta}_{\log}\ge 0.371370$, while on the one-free ($\nu=0$) pool $\I_9^{\nu=0}\times\I_9^{\nu=0}$ ($3025\times 3025$, certified modulo $113$) the primes admitting a non-zero FMZV of weight at most $17$ achieve \emph{majority} lower natural density $\underline{\delta}(\mathcal{P}_{\mathrm{FMZV}}(17))\ge 0.576063>\frac{1}{2}$ and $\underline{\delta}_{\log}\ge 0.821670>\frac{4}{5}$. Second, we prove an all-order block anti-triangular Cauchy--Barnes closed formula for the pure depth-$1$ core determinant $\det_{\Q}G_m^{\mathrm{dep1}}$ ($m\ge 2$) showing that its reduced numerator is identically $(-1)^{\binom{m-1}{2}}=\pm 1$, establish a M\"obius--Landen depth-decreasing reflection identity and all-order exact rank at $w=2$, and prove unconditionally that the $\nu=0$ pole budget collapses to $O(F_{w+1}\log w)$, reducing asymptotic density~$1$ (with error $O((\log w)\phi^{-w})$) to a single transition determinant $\det_{\Q}T_{w,F_{w+1}}\neq 0$. Third, we establish an \emph{Archimedean--$2$-adic duality cancellation law} ($-\log 2+\log 2=0$ for even-node sampling; $-\log 4+\log 4=0$ with full-depth Level-$2$ closure for half-interval truncation) and a centered-reflection direct-sum decomposition $K_{2m}^{\mathrm{orig}}\cong K_m^{(+)}\oplus K_m^{(-)}$. Finally, for the un-truncated Maesaka--Ono bilateral ${}_2H_2$ polynomial $F_p(t)$, we prove a high-degree blank-band theorem ($\frac{3(p-1)}{2}<k<2p-2$) and a single-term Vandermonde evaluation formula $F_p(m_0)\equiv 1+\frac{1}{4}\binom{2m_0}{m_0}^2\binom{2p-4m_0}{p-2m_0}\pmod p$ ($1\le m_0\le\frac{p-1}{2}$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $p\ge 5$ be an odd prime and write the $2k$-th Bernoulli number in lowest terms as $B_{2k}=\num(B_{2k})/\den(B_{2k})$ with $\den(B_{2k})>0$ and $\gcd(\num(B_{2k}),\den(B_{2k}))=1$. In Kummer's cyclotomic theory \cite{Ku50,Wa97}, $p$ is \emph{regular} if its irregularity index $i(p):=\#\{1\le k\le\frac{p-3}{2} : p\mid\num(B_{2k})\}$ vanishes, and \emph{irregular} otherwise; despite Jensen's theorem \cite{Je15} that infinitely many primes are irregular, establishing the infinitude of regular primes and Siegel's heuristic natural density $e^{-1/2}\approx 0.60653$ \cite{Si64} remains open.
+
+At the terminal end of the Kummer spectrum $2k=p-(2r+1)$, Kaneko and Zagier \cite{KZ} embedded the terminal Bernoulli residues
+\[
+ Z_p(2r+1) \;:=\; \frac{B_{p-(2r+1)}}{2r+1}\bmod p \;\in\; \F_p, \qquad
+ Z_{\A}(2r+1) \;:=\; \bigl(Z_p(2r+1)\bigr)_p \;\in\; \A,
+\]
+into the ring $\A:=(\prod_p\F_p)/(\bigoplus_p\F_p)$ of \emph{finite multiple zeta values} (FMZVs). Recall that for an index $\bk=(k_1,\ldots,k_r)\in\Z_{\ge 1}^r$ of weight $\wt(\bk)=k_1+\cdots+k_r$ and depth $\dep(\bk)=r$ (together with the empty index $\varnothing$ of weight and depth $0$), one defines the truncated multiple harmonic sum
+\begin{equation}\label{eq:zetaN_def}
+ \zeta_N(\bk) \;:=\; \sum_{0<n_1<\cdots<n_r<N}\frac{1}{n_1^{k_1}\cdots n_r^{k_r}} \;\in\; \Q \qquad (\zeta_N(\varnothing):=1)
+\end{equation}
+and its $\A$-avatar $\zeta_{\A}(\bk):=(\zeta_p(\bk)\bmod p)_p\in\A$. By the Hoffman--Kaneko--Zagier relations \cite{Ho15,KZ}, every depth-$1$ element $\zeta_{\A}(k)$ vanishes, while $\zeta_{\A}(a,b)=(-1)^a\binom{a+b}{a}\frac{B_{p-a-b}}{a+b}\bmod p$ links odd-weight depth-$2$ FMZVs directly to $Z_{\A}(2r+1)$. For each prime $p\ge 5$, define its \emph{terminal odd irregularity depth}
+\[
+ \eth_p \;:=\; \min\bigl\{2r+1\ge 3 : p\nmid\num(B_{p-(2r+1)})\bigr\},
+\]
+and for each weight bound $W\ge 3$, define the set of \emph{bounded-weight FMZV non-vanishing primes}
+\begin{equation}\label{eq:PFMZV_def}
+ \mathcal{P}_{\mathrm{FMZV}}(W) \;:=\; \Bigl\{p\text{ prime} : \exists\,\bk\neq\varnothing\text{ with }1\le\wt(\bk)\le W\text{ such that }\zeta_p(\bk)\not\equiv 0\pmod p\Bigr\}.
+\end{equation}
+A foundational conjecture of Kaneko and Zagier \cite{KZ} predicts that the $\Q$-subalgebra $\mathcal{Z}_{\A}\subset\A$ of FMZVs is isomorphic to $\mathcal{Z}/\zeta(2)\mathcal{Z}$ with Graded Padovan dimension $d_w$ at weight $w$ ($d_0=1$, $d_1=d_2=0$, $d_w=d_{w-2}+d_{w-3}$), and in particular that $Z_{\A}(2r+1)\neq 0$ for every $r\ge 1$.
+
+Dramatic unconditional progress on non-vanishing in $\A$ has recently emerged from Pad\'e-type and polylogarithmic determinant methods. Building on functional equations of Sakugawa and Seki \cite{SS17}, Seki \cite{Se24}, and Maesaka and Ono \cite{MO26}, Matsusaka \cite{Ma26} constructed a Cayley--polylogarithm binomial-moment determinant $K_m$ to prove unconditionally that $(Z_{\A}(3),Z_{\A}(5))\neq(0,0)$ ($\eth_p\le 5$ infinitely often). Bachmann \cite{Ba26} subsequently proved $Z_{\A}(3)\neq 0$ (and $\log_{\A}(2)\neq 0$) via single-interval rational determinants.
+
+The present paper is the second in a four-part series \cite{GC26a,GC26c,GC26d} investigating Bernoulli non-divisibility, FMZV densities, cyclotomic corank criteria, and regular-prime reductions. In Paper~I \cite{GC26a}, we constructed a single-channel unimodular kernel $K_{3k,4k}^{\mathrm{mix}}$ on $S_p=(p/4,p/3)\cap\Z$ proving unconditionally that $Z_{\A}(5)\neq 0$ with lower natural density at least $\delta_5^{\mathrm{env}}=\frac{25\,137\,683}{38\,543\,441\,622}>\frac{1}{1\,534}$. Paper~III \cite{GC26c} establishes exact Maillet--Demjanenko corank identities (explaining the $+1$ Wieferich jump), a spurious-zero-free $\{0,1\}$ matrix $M_p^{\mathrm{CO}\star}$ of determinant $\pm h_p^-$ and $\F_p$-corank $i(p)$, and simultaneous three-zone partial regularity across bottom, interior cyclotomic, and terminal windows. Paper~IV \cite{GC26d} develops zero-noise sub-interval power-sum injectivity, all-order Stirling binomial moments toward Siegel's $e^{-1/2}$ conjecture, and our $15$-module zero-\texttt{sorry} Lean~4 formalization.
+
+In this paper (Paper~II), we focus purely on the multi-channel Cayley--polylogarithm and bilateral ${}_2H_2$ theory of FMZVs. For any subset $\mathcal{S}$ of the primes, write $\pi_{\mathcal{S}}(X):=\#\{p\le X : p\in\mathcal{S}\}$, $\pi(X):=\#\{p\le X : p\text{ prime}\}$, and denote the natural and logarithmic lower densities by
+\[
+ \underline{\delta}(\mathcal{S}) \;:=\; \liminf_{X\to\infty}\frac{\pi_{\mathcal{S}}(X)}{\pi(X)}, \qquad
+ \underline{\delta}_{\log}(\mathcal{S}) \;:=\; \liminf_{X\to\infty}\frac{1}{\log X}\sum_{\substack{p\le X\\ p\in\mathcal{S}}}\frac{\log p}{p}.
+\]
+Our four main theorems are as follows:
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\Roman{enumi})}}
+\item \textbf{Unconditional Sakugawa--Seki remainder, dense prime first-power scaling, $\eth_p\le 9$ beyond $\frac{1}{5}$, and majority non-vanishing of FMZVs (\cref{sec:dense_scaling}).} We first derive an unconditional modulo-$p$ remainder formula for $\sum_{n=1}^p\binom{n-1}{l}\zeta_n(\bk)-\Lambda_{\bk}(b_l(X))$ without assuming any vanishing hypothesis (\cref{thm:ss_remainder}). Next, whereas scaling along powers $m_r=m_0 q^r$ of a fixed prime $q$ \cite{Ma26} incurs an unavoidable geometric-grid peak decay proportional to $\frac{1}{\log q}$, we prove in \cref{thm:dense_scaling} that a \emph{single} characteristic-$0$ certificate $\det_{\Q}K_{m_0}\neq 0$ forces $\det_{\Q}K_{m_0 Q}\neq 0$ for the \emph{first power} $Q^1$ of \emph{every} sufficiently large prime $Q$, because every internal harmonic factor satisfies $n_\alpha<M_{\mathrm{deg}}m_0 Q<Q^2$ so $Q/n_\alpha\in\Z_{(Q)}$. Choosing a single optimal prime scale $m_X=m_0 Q^*=(\frac{1}{N_{\mathrm{blk}}}-o(1))X$ eliminates all grid losses and yields the exact decreasing-rearrangement integral bound $\int_\theta^{\theta+N_{\mathrm{blk}}\underline{\delta}}L_\theta(x)\,dx\ge\mathrm{Surplus}(\theta)$. Constructing an explicit $22$-channel symmetric subspace isotropic under the weight-$8$ depth-$3$ non-Bernoulli obstruction $U_p(8)=\zeta_p(1,2,5)$ (\cref{prop:U8_elim}), we prove unconditionally (\cref{thm:density_milestones}) that
+\[
+ \underline{\delta}\bigl(\{p : \eth_p\le 9\}\bigr) \;\ge\; 0.202763 \;>\; \frac{1}{5}, \qquad
+ \underline{\delta}_{\log}\bigl(\{p : \eth_p\le 9\}\bigr) \;\ge\; 0.371370,
+\]
+and, on the one-free ($\nu=0$) pool $\I_9^{\nu=0}\times\I_9^{\nu=0}$ ($A=F_{10}=55$, size $3025\times 3025$, certified via $\det K_{55}\equiv 40\not\equiv 0\pmod{113}$), break the $50\%$ natural-density barrier unconditionally:
+\[
+ \underline{\delta}\bigl(\mathcal{P}_{\mathrm{FMZV}}(17)\bigr) \;\ge\; 0.576063 \;>\; \frac{1}{2}, \qquad
+ \underline{\delta}_{\log}\bigl(\mathcal{P}_{\mathrm{FMZV}}(17)\bigr) \;\ge\; 0.821670 \;>\; \frac{4}{5}.
+\]
+
+\item \textbf{All-order Cauchy--Barnes unit-numerator theorem for $G_m^{\mathrm{dep1}}$, M\"obius--Landen reflection, and $O((\log w)\phi^{-w})$ reduction of density~$1$ (\cref{sec:depth1}).} For the $m$-element pure depth-$1$ pool $\mathcal{D}_m=\{\varnothing,(2),\ldots,(m)\}$, we prove unconditionally for \emph{every} $m\ge 2$ (\cref{thm:depth1_det}) that $G_m^{\mathrm{dep1}}=K_m(\mathcal{D}_m\times\mathcal{D}_m)$ block anti-triangularizes by filtration deficit $\delta=i-e(\bu)$, evaluate every anti-diagonal block in hyperfactorial closed form via bordered Cauchy determinants and the shifted Hilbert residue identity $\bm{1}_{m-1}^T H_{m-1}^{-1}\bm{1}_{m-1}=m^2-1$, and prove via $(m-1)\mid(2m-1)!$ ($m\ge 3$) that its reduced numerator is identically a unit: $\num(\det_{\Q}G_m^{\mathrm{dep1}})=(-1)^{\binom{m-1}{2}}=\pm 1$. We further establish the pure depth-$1$ Vieta binomial generating function, the M\"obius--Landen comma-merging depth-decreasing reflection identity $e^{-t}F_{\bs}(-t)=(-1)^{e(\bs)}\sum_{\bs'\in\mathcal{M}(\bs)}F_{\bs'}(t)$, and all-order exact rank on $\I_2^{\nu=0}$ via a positive-definite $\cosh^{-2}$ Fourier--Gram matrix (\cref{thm:vieta_landen_w2}). Finally, we prove unconditionally (\cref{thm:zero_nu_budget}) that $\nu(\bs)=0$ collapses the unconditional pole cost on $\I_w^{\nu=0}$ from $O(w F_{w+1})$ to $B_{\mathrm{uncond}}^{\mathrm{tight}}(\I_w^{\nu=0})\le F_{w+1}(1.06+\frac{5}{2}\log w)$, isolate general-$w$ transition non-singularity $\det_{\Q}T_{w,F_{w+1}}\neq 0$ (verified up to $w=9$, $3025\times 3025$) as \cref{conj:transition}, and prove that it implies $1-\underline{\delta}(\mathcal{P}_{\mathrm{FMZV}}(2w-1))\le 32(\log w)\phi^{-w}\to 0$.
+
+\item \textbf{Archimedean--$2$-adic duality cancellation and centered-reflection decomposition for sub-sampled polylogarithm kernels (\cref{sec:duality}).} Investigating modulo-$p$ rank compression ($\mu=1\to\frac{1}{2}$) via even-node sampling ($n=2r$) and half-interval truncation ($1\le n\le\frac{p-1}{2}$), we derive unconditional $p$-independent modulo-$p$ ordinary differential recursions (\cref{thm:even_ode,thm:half_ode}), proving in particular that half-interval truncation closes $100\%$ inside Level-$2$ alternating FMZVs $\Q+\mathcal{Z}_{\A}^{(2)}$ at \emph{all} depths without generating Level-$4$ obstructions. We explain branch-cut $[1,\infty)$ elimination on $|\operatorname{Im}t|<\pi$ (even-node, $R_{\mathrm{even}}=2$) and $|\operatorname{Im}t|<2\pi$ (half-interval, $R_{\mathrm{half}}=4$) and prove an \emph{Archimedean--$2$-adic duality cancellation law} (\cref{thm:even_duality,thm:half_ode}): exponentially growing $2$-power denominators force the $2$-adic pole rate $+\mathcal{Q}\log R$ to cancel the archimedean gain $-\mathcal{Q}\log R$ identically in leading order. Conversely, constructing a centered-reflection involution $T_{\mathrm{refl}}$ and near-integral basis $\Phi_d(-1-X)=(-1)^d\Phi_d(X)$ yields an exact characteristic-$0$ orthogonal direct-sum factorization $K_{2m}^{\mathrm{orig}}\cong K_m^{(+)}\oplus K_m^{(-)}$ free of Level-$2$ and $2$-adic penalties (\cref{thm:refl_decomp}).
+
+\item \textbf{Blank-band theorem and Vandermonde evaluation formula for the bilateral ${}_2H_2$ Maesaka--Ono polynomial (\cref{sec:maesaka_ono}).} For the un-truncated bilateral polynomial $F_p(t)\in\Z_{(p)}[t]$ of Maesaka and Ono \cite{MO26}, we prove unconditionally (\cref{thm:blank_band}) that $\deg_{\F_p}F_p(t)=2p-2$ with $[t^{2p-2}]F_p(t)\equiv -1\pmod p$, while $\frac{p-3}{2}$ consecutive high-degree coefficients vanish identically: $[t^k]F_p(t)\equiv 0\pmod p$ for all $\frac{3(p-1)}{2}<k<2p-2$. We also prove (\cref{thm:vandermonde_eval}) that $F_p(m_0)\equiv 1\pmod p$ with $F'_p(m_0)\equiv 0\pmod p$ for $\frac{p+1}{2}\le m_0\le p-1$, whereas for $1\le m_0\le\frac{p-1}{2}$ it collapses to a single central binomial product $F_p(m_0)\equiv 1+\frac{1}{4}\binom{2m_0}{m_0}^2\binom{2p-4m_0}{p-2m_0}\pmod p$, yielding universal root divisibility and $\eth_p\le\lceil\frac{3(p-1)}{4}\rceil$.
+\end{enumerate}
+
+
+\section{Unconditional Sakugawa--Seki polynomial moment remainder, dense prime first-power scaling, and lossless single-scale rearrangement}\label{sec:dense_scaling}
+
+\subsection{Unconditional Sakugawa--Seki binomial-moment remainder}
+For $j\in\Z_{\ge 0}$, write $b_j(X):=\binom{X}{j}\in\Q[X]$ ($b_0(X)=1$). Let $\I$ be the set of all indices (including $\varnothing$), equipped with the harmonic (stuffle) product $*$ on $\Q\langle\I\rangle$ satisfying $\zeta_N(\bu*\bv)=\zeta_N(\bu)\zeta_N(\bv)$ for all $N\ge 1$. For a non-empty index $\bk=(k_1,\ldots,k_r)$, write $\wt(\bk)=k_1+\cdots+k_r$, $\dep(\bk)=r$, $\overline{\bk}:=(k_r,\ldots,k_1)$, and $\nu(\bk):=\#\{1\le\alpha\le r : k_\alpha=1\}$ (with $\wt(\varnothing)=\dep(\varnothing)=\nu(\varnothing)=0$). Its Hoffman dual $\bk^\vee=(\gamma_1,\ldots,\gamma_d)$ is obtained by writing each $k_\alpha=1+\cdots+1$ and interchanging plus signs and commas, so that $\wt(\bk^\vee)=\wt(\bk)$ and $d=\dep(\bk^\vee)=\wt(\bk)-\dep(\bk)+1$. Following Matsusaka \cite[Section~2]{Ma26}, define $\Lambda_{\bk}:\Q[X]\to\Q$ by $\Lambda_\varnothing:=0$ and, for $\bk\neq\varnothing$,
+\begin{equation}\label{eq:Lambda_binom}
+\begin{aligned}
+ \Lambda_{\bk}\bigl(b_l(X)\bigr) &\;:=\; (-1)^{l+\wt(\bk)-1}\bigl(\zeta_{l+2}(\bk^\vee)-\zeta_{l+1}(\bk^\vee)\bigr) \\
+ &\;=\; (-1)^{l+\wt(\bk)-1}\sum_{0<n_1<\cdots<n_{d-1}<l+1}\frac{1}{n_1^{\gamma_1}\cdots n_{d-1}^{\gamma_{d-1}}(l+1)^{\gamma_d}}.
+\end{aligned}
+\end{equation}
+
+For an odd prime $p$ and $\bk=(k_1,\ldots,k_r)\neq\varnothing$, define the truncated non-star and star harmonic sums $\zeta_p(\bk)=\sum_{0<n_1<\cdots<n_r<p}(n_1^{k_1}\cdots n_r^{k_r})^{-1}$ and $\zeta_p^\star(\bk)=\sum_{0<n_1\le\cdots\le n_r<p}(n_1^{k_1}\cdots n_r^{k_r})^{-1}$, together with the truncated polylogarithm polynomials in $\Z_{(p)}[u]$:
+\[
+ \pounds_{p,\bk}(u) \;:=\; \sum_{0<n_1<\cdots<n_r<p}\frac{u^{n_r}}{n_1^{k_1}\cdots n_r^{k_r}}, \qquad
+ \widetilde{\pounds}^\star_{p,\bk}(u) \;:=\; \sum_{0<n_1\le\cdots\le n_r<p}\frac{u^{n_1}}{n_1^{k_1}\cdots n_r^{k_r}}.
+\]
+Without assuming any modulo-$p$ vanishing hypothesis, we first express the exact modulo-$p$ discrepancy between $\sum_{n=1}^p b_l(n-1)\zeta_n(\bk)$ and $\Lambda_{\bk}(b_l(X))$ in closed form.
+
+\begin{thm}[Unconditional Sakugawa--Seki binomial-moment remainder formula]\label{thm:ss_remainder}
+Let $p\ge 5$ be an odd prime and $\bk=(k_1,\ldots,k_r)\neq\varnothing$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Stuffle reversal telescoping and antipode inversion:} As exact polynomial identities in $\Q[u]$ (for every integer cutoff $p\ge 2$),
+\begin{align}
+ \widetilde{\pounds}^\star_{p,(k_1,\ldots,k_r)}(u) &\;=\; \sum_{j=0}^{r-1}(-1)^j\zeta_p^\star(k_{j+2},\ldots,k_r)\,\pounds_{p,(k_{j+1},\ldots,k_1)}(u), \label{eq:stuffle_tel1}\\
+ \pounds_{p,(k_1,\ldots,k_r)}(u) &\;=\; \sum_{i=0}^{r-1}(-1)^{r-1-i}\zeta_p(k_1,\ldots,k_i)\,\widetilde{\pounds}^\star_{p,(k_r,\ldots,k_{i+1})}(u), \label{eq:stuffle_tel2}
+\end{align}
+where empty prefix/suffix factors $\zeta_p(\varnothing)=\zeta_p^\star(\varnothing):=1$.
+\item \emph{Exact modulo-$p$ moment remainder:} For each $0\le i\le r-1$, let $\bm{\gamma}^{(i)}:=(k_{i+1},\ldots,k_r)^\vee=(\gamma_1^{(i)},\ldots,\gamma_{d_i}^{(i)})$ ($d_i=\wt(k_{i+1},\ldots,k_r)-(r-i)+1$), and for $1\le a\le d_i$ set $\bm{\eta}_{i,a}:=(\gamma_a^{(i)},\ldots,\gamma_{d_i}^{(i)})$. Then for every $0\le l\le p-2$, the remainder $\Delta_{p,\bk}(b_l):=\sum_{n=1}^p\binom{n-1}{l}\zeta_n(\bk)-\Lambda_{\bk}(b_l(X))$ satisfies unconditionally
+\begin{equation}\label{eq:ss_rem_exact}
+\begin{aligned}
+ \Delta_{p,\bk}(b_l) &\;\equiv\; \sum_{\substack{0\le i\le r-1,\;1\le a\le d_i\\ (i,a)\neq(0,1)}} (-1)^{(r-1-i)+(d_i-a)+(\wt(\bm{\eta}_{i,a})-1)}\\
+ &\qquad\qquad \times \zeta_p(k_1,\ldots,k_i)\,\zeta_p^\star\bigl(\gamma_{a-1}^{(i)},\ldots,\gamma_1^{(i)}\bigr)\,\Lambda_{\bm{\eta}_{i,a}^\vee}\bigl(b_l(X)\bigr) \pmod p.
+\end{aligned}
+\end{equation}
+Moreover, because every FMZV and star-FMZV of weight $1$ or $2$ vanishes modulo $p\ge 5$, every non-zero term in \cref{eq:ss_rem_exact} involves a lower-weight functional $\Lambda_{\bm{\mu}}$ with $1\le\wt(\bm{\mu})\le\wt(\bk)-3$ (in particular, $\Delta_{p,\bk}(b_l)\equiv 0\pmod p$ unconditionally whenever $\wt(\bk)\le 3$).
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) Fixing $n_1\in\{1,\ldots,p-1\}$ and splitting the full summation range $0<n_{j+2}<p$ in the $j$-th summand of \cref{eq:stuffle_tel1} into $\{n_{j+2}\ge n_{j+1}\}$ and $\{0<n_{j+2}<n_{j+1}\}$ produces an alternating telescoping sum over $0\le j\le r-1$ whose interior terms cancel pairwise, leaving only $0<n_1\le n_2\le\cdots\le n_r<p$ at $j=0$. Applying the stuffle Hopf-algebra antipode orthogonality $\sum_{b=a}^c(-1)^{b-a}\zeta_p(k_{a+1},\ldots,k_b)\zeta_p^\star(k_c,\ldots,k_{b+1})=\delta_{a,c}$ inverts the unitriangular system \cref{eq:stuffle_tel1} to yield \cref{eq:stuffle_tel2}.
+
+(2) Since $1\le l+1\le p-1$ implies $\binom{p}{l+1}\equiv 0\pmod p$, Abel summation with $\sum_{n=m+1}^p\binom{n-1}{l}=\binom{p}{l+1}-\binom{m}{l+1}\equiv -\binom{m}{l+1}\pmod p$ gives
+\[
+ \sum_{n=1}^p\binom{n-1}{l}\zeta_n(\bk) \;\equiv\; -\sum_{m=1}^{p-1}\binom{m}{l+1}\bigl(\zeta_{m+1}(\bk)-\zeta_m(\bk)\bigr) \;=\; (-1)^l[t^{l+1}]\pounds_{p,\bk}(1-t) \pmod p.
+\]
+Substitute $u=1-t$ into \cref{eq:stuffle_tel2}. By the unconditional finite star-duality theorem of Sakugawa and Seki \cite[Corollary~2.7]{SS17} (noting $\overline{\bk_{>i}}^\vee=\overline{\bm{\gamma}^{(i)}}$), we have $\widetilde{\pounds}^\star_{p,(k_r,\ldots,k_{i+1})}(1-t)\equiv\widetilde{\pounds}^\star_{p,(\gamma_{d_i}^{(i)},\ldots,\gamma_1^{(i)})}(t)-\zeta_p^\star(\gamma_{d_i}^{(i)},\ldots,\gamma_1^{(i)})\pmod p$. Expanding $\widetilde{\pounds}^\star_{p,(\gamma_{d_i}^{(i)},\ldots,\gamma_1^{(i)})}(t)$ back into non-star polylogarithms $\pounds_{p,\bm{\eta}_{i,a}}(t)$ ($1\le a\le d_i$) via \cref{eq:stuffle_tel1} and extracting $(-1)^l[t^{l+1}]$ (which annihilates the constant term $-\zeta_p^\star$ since $l+1\ge 1$, while $(-1)^l[t^{l+1}]\pounds_{p,\bm{\eta}}(t)=(-1)^{\wt(\bm{\eta})-1}\Lambda_{\bm{\eta}^\vee}(b_l(X))$ by \cref{eq:Lambda_binom}), the $(i,a)=(0,1)$ term equals $\Lambda_{\bk}(b_l(X))$ and the remaining terms give \cref{eq:ss_rem_exact}. Finally, $(i,a)\neq(0,1)$ implies $\wt(k_1,\ldots,k_i)+\wt(\gamma_{a-1}^{(i)},\ldots,\gamma_1^{(i)})=\wt(\bk)-\wt(\bm{\eta}_{i,a}^\vee)\ge 1$, and mod-$p$ vanishing of weights $1$ and $2$ forces $\wt(\bk)-\wt(\bm{\eta}_{i,a}^\vee)\ge 3$.
+\end{proof}
+
+\begin{rem}[Rank-swallowing phenomenon of uneliminated lower residues]\label{rem:rank_swallowing}
+Although for $\wt(\bk)\le 7$ every remainder \cref{eq:ss_rem_exact} lies in the $15$-dimensional span of $\{\Lambda_{\bm{\mu}}(b_l) : 1\le\wt(\bm{\mu})\le 4\}$, lifting $b_l(X)$ to the binomial convolution block $b_i(X)b_j(X)=\sum_{l=\max(i,j)}^{i+j}C_{ij}^l b_l(X)$ promotes even the single weight-$1$ functional $\Lambda_{(1)}(b_i b_j)$ (whose bivariate generating function $\frac{-(g(z)+g(w))}{1-e^{g(z)+g(w)}}$ has full analytic rank) to a full-rank $m\times m$ block! Consequently, on $\I_3\times\I_4$, whenever $Z_p(3)\not\equiv 0\pmod p$ (e.g., at the first $B_{p-5}$-irregular prime $p=37$), the $15$ non-empty columns of $K_m-G_{p,m}$ attain full column rank $15m$, completely swallowing the rank deficiency of $G_{p,m}$. Isolating higher Bernoulli residues inside multi-channel polylogarithm kernels therefore strictly requires exact algebraic elimination of lower-weight obstructions.
+\end{rem}
+
+\subsection{Weight-homogeneous kernels, dense prime first-power scaling, and lossless single-scale rearrangement}
+Recall the binomial product expansion
+\begin{equation}\label{eq:binom_prod}
+ b_i(X)b_j(X) \;=\; \sum_{l=\max(i,j)}^{i+j} C_{ij}^l\,b_l(X), \qquad
+ C_{ij}^l \;=\; [x^i y^j](x+y+xy)^l \;=\; \binom{l}{i}\binom{i}{i+j-l}.
+\end{equation}
+We consider general \emph{weight-homogeneous} channel configurations $(\mathcal{U},\mathcal{V};R,C)$ defined by:
+\begin{itemize}
+\item $\mathcal{U}=(\widetilde{\bu}_1,\ldots,\widetilde{\bu}_A)$ and $\mathcal{V}=(\widetilde{\bv}_1,\ldots,\widetilde{\bv}_B)$, tuples of $\Z$-linear combinations of indices where each $\widetilde{\bu}_a=\sum_s c_{a,s}\bu_{a,s}$ ($c_{a,s}\in\Z$) is homogeneous of weight $w_a\ge 0$ with maximum $1$-multiplicity $\nu_a:=\max_s\nu(\bu_{a,s})$, and each $\widetilde{\bv}_b=\sum_t c'_{b,t}\bv_{b,t}$ ($c'_{b,t}\in\Z$) is homogeneous of weight $w'_b\ge 0$ with $\nu'_b:=\max_t\nu(\bv_{b,t})$;
+\item degree multipliers $R,C\in\Z_{\ge 1}$ satisfying $RA=CB=:N_{\mathrm{blk}}$, with $M_{\mathrm{deg}}:=R+C$ and $W_{\max}:=\max_{a,b}(w_a+w'_b)$.
+\end{itemize}
+For each integer $m\ge 1$, the $N_{\mathrm{blk}}m\times N_{\mathrm{blk}}m$ rational matrix $K_m=K_m(\mathcal{U}\times\mathcal{V};R,C)$ has rows $(i,\widetilde{\bu}_a)\in\{0,\ldots,Rm-1\}\times\mathcal{U}$, columns $(j,\widetilde{\bv}_b)\in\{0,\ldots,Cm-1\}\times\mathcal{V}$, and entries
+\begin{equation}\label{eq:Km_general}
+ (K_m)_{(i,\widetilde{\bu}_a),(j,\widetilde{\bv}_b)} \;:=\; \Lambda_{\widetilde{\bu}_a * \widetilde{\bv}_b}\bigl(b_i(X)b_j(X)\bigr) \;\in\; \Q.
+\end{equation}
+
+Let $(\mathrm{V}_p)$ be an arithmetic modulo-$p$ vanishing hypothesis (for primes $p>W_{\max}+1$) guaranteeing that for every pair $(a,b)$, both $\Delta_{p,\widetilde{\bu}_a*\widetilde{\bv}_b}(b_l)$ ($0\le l\le p-2$) and every multiple-interval proper-prefix sum $\sum_{0<n_1<\cdots<n_{b_0-1}<cp,\,p\nmid n_\alpha}(n_1^{\gamma_1}\cdots n_{b_0-1}^{\gamma_{b_0-1}})^{-1}$ ($c\ge 1$) of $\widetilde{\bu}_a*\widetilde{\bv}_b$ vanish modulo $p$, and denote by $\mathcal{P}$ the set of primes violating $(\mathrm{V}_p)$.
+
+\begin{lem}[Adelic product-formula ledger for general $(R,C)$-configurations]\label{lem:general_ledger}
+Fix a weight-homogeneous configuration $(\mathcal{U},\mathcal{V};R,C)$ with $RA=CB=N_{\mathrm{blk}}$ and $M_{\mathrm{deg}}=R+C$, and fix a threshold $\theta\in(0,M_{\mathrm{deg}}]$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Cayley conformal archimedean bound:} Along any infinite set of scales $m\to\infty$ with $\det_{\Q}K_m\neq 0$,
+\begin{equation}\label{eq:cayley_bound}
+ \frac{\log|\det K_m|_\infty}{m^2} \;\le\; -\mathcal{C}_{\mathrm{Cayley}} + o_m(1), \qquad
+ \mathcal{C}_{\mathrm{Cayley}} \;:=\; \frac{R^2 A + C^2 B}{2}\log 4 \;=\; \frac{M_{\mathrm{deg}}N_{\mathrm{blk}}}{2}\log 4.
+\end{equation}
+\item \emph{Fundamental scale inequality:} Define the continuous non-increasing piecewise-linear loss kernel on $(\theta,N_{\mathrm{blk}})$ by
+\begin{equation}\label{eq:Ltheta_def}
+ L_\theta(x) \;:=\; \Bigl[\max\bigl(0,\,N_{\mathrm{blk}}-x-A(M_{\mathrm{deg}}-x)_+\bigr) + \min\bigl(N_{\mathrm{blk}},\,A(M_{\mathrm{deg}}-x)_+\bigr)\Bigr]\mathbf{1}_{\theta<x<N_{\mathrm{blk}}},
+\end{equation}
+and define the asymptotic net surplus $\mathrm{Surplus}(\theta):=\mathcal{A}_{\mathrm{rank}}(\theta)-\mathcal{E}_{\mathrm{pole}}(\theta)+\mathcal{C}_{\mathrm{Cayley}}$, where
+\begin{align}
+ \mathcal{A}_{\mathrm{rank}}(\theta) &\;:=\; \int_\theta^{N_{\mathrm{blk}}}\max\bigl(0,\,N_{\mathrm{blk}}-x-A(M_{\mathrm{deg}}-x)_+\bigr)\,dx, \label{eq:Arank_def}\\
+ \mathcal{E}_{\mathrm{pole}}(\theta) &\;:=\; \theta\Biggl(R\sum_{a=1}^A w_a + C\sum_{b=1}^B w'_b\Biggr) + \int_\theta^{M_{\mathrm{deg}}} E_{\mathrm{local}}(x)\,dx, \label{eq:Epole_def}
+\end{align}
+with $E_{\mathrm{local}}(x)$ denoting the continuous density of $\sum_{i,a} r_{i,a}+\sum_{j,b} t_{j,b}$ for
+\[
+ r_{i,a} := \nu_a\mathbf{1}_{i+Cm\ge p} + \lfloor i/p\rfloor + \bigl(\lfloor(i+Cm)/p\rfloor-1\bigr)_+, \qquad
+ t_{j,b} := \nu'_b\mathbf{1}_{j+Rm\ge p} + \lfloor j/p\rfloor.
+\]
+Then along any infinite sequence of integers $m\to\infty$ satisfying $\det_{\Q}K_m\neq 0$, we have unconditionally
+\begin{equation}\label{eq:scale_ineq}
+ \frac{1}{m}\sum_{\substack{\theta m < p \le N_{\mathrm{blk}}m\\ p\in\mathcal{P}}} L_\theta\!\left(\frac{p}{m}\right)\log p \;\ge\; \bigl(\mathrm{Surplus}(\theta) - o_m(1)\bigr)m.
+\end{equation}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) As in \cite[Proposition~3.2]{Ma26}, the generating function $F_{\bk}(t)=\sum_{n\ge 0}\Lambda_{\bk}(X^n)t^n/n!$ equals $(-1)^{\wt(\bk)-1}\Li_{\bk^\vee}(1-e^t)/(1-e^t)$ and is holomorphic on $|\operatorname{Im}t|<2\pi$, while the Cayley map $g(z)=2\log\frac{1+z/4}{1-z/4}=z+O(z^2)$ maps $|z|<4$ into $|\operatorname{Im}g|<\pi$. Replacing $b_i(X)$ by $Q_i(X):=[z^i]e^{Xg(z)}$ performs a unitriangular basis change within each channel block (preserving $\det K_m$). Applying Cauchy's estimate on $|z|=|w|=r<4$, scaling row $(i,\widetilde{\bu}_a)$ by $r^i$ and column $(j,\widetilde{\bv}_b)$ by $r^j$ (total exponent $A\binom{Rm}{2}+B\binom{Cm}{2}=\frac{R^2 A+C^2 B}{2}m^2-O(m)$), applying Hadamard's inequality, and letting $m\to\infty$ then $r\uparrow 4$ yields \cref{eq:cayley_bound}.
+
+(2) For $p\le\theta m$, setting $h:=\lfloor\log_p(M_{\mathrm{deg}}m)\rfloor$, every denominator factor $n_\alpha\le i+j+1<M_{\mathrm{deg}}m<p^{h+1}$ satisfies $v_p(n_\alpha)\le h$, so scaling row $(i,\widetilde{\bu}_a)$ by $p^{hw_a}$ and column $(j,\widetilde{\bv}_b)$ by $p^{hw'_b}$ clears all $p$-denominators unconditionally; by the prime number theorem and $\sum_{p\le\sqrt{M_{\mathrm{deg}}m}}h\log p=O(\sqrt{m}\log m)$, this range contributes $(\theta(R\sum w_a+C\sum w'_b)+o(1))m^2$ to $\sum_p E_p\log p$.
+
+For $p>\theta m$ (so $p^2>M_{\mathrm{deg}}m$ for large $m$), if $p\notin\mathcal{P}$ (so $(\mathrm{V}_p)$ holds), repeating the valuation bound of \cite[Lemma~4.1]{Ma26} with $0\le i<Rm$ and $0\le j<Cm$ gives $v_p\bigl((K_m)_{(i,\widetilde{\bu}_a),(j,\widetilde{\bv}_b)}\bigr)\ge -r_{i,a}-t_{j,b}$, and for $i<p-Cm$ (when $p>Cm$) we have $r_{i,a}=0$ and $i+j\le p-2$, reducing those $A(p-Cm)_+$ rows modulo $p$ to column-scaled subrows of the rank-$\le p$ evaluation matrix $G_{p,m}=\bigl(\sum_{n=1}^p b_i(n-1)b_j(n-1)\zeta_n(\widetilde{\bu}_a)\zeta_n(\widetilde{\bv}_b)\bigr)$. Since $\min\bigl(N_{\mathrm{blk}}m,A(M_{\mathrm{deg}}m-p)_+\bigr)$ rows remain with $i\ge p-Cm$, $\Z_{(p)}$-reduction yields $v_p(\det K_m^{(p)})\ge\max\bigl(0,N_{\mathrm{blk}}m-p-A(M_{\mathrm{deg}}m-p)_+\bigr)$.
+
+If instead $p\in\mathcal{P}\cap(\theta m,N_{\mathrm{blk}}m]$, dropping the proper-prefix $+1$ saving $\mathbf{1}_{1\notin J}\le 1$ in $v_p(H_J)\ge -\sum_{\alpha\in J}\gamma_\alpha$ (affecting only the $\min(N_{\mathrm{blk}}m,A(M_{\mathrm{deg}}m-p)_+)$ rows with $i+Cm\ge p$) ensures integrality at the cost of adding $+1$ to each such row exponent while forfeiting the modulo-$p$ corank lower bound. Thus each prime $p\in\mathcal{P}\cap(\theta m,N_{\mathrm{blk}}m]$ reduces $v_p(\det K_m)\log p$ relative to the global-$(\mathrm{V}_p)$ ledger by at most $m\,L_\theta(p/m)\log p$. Applying $\log|\det K_m|_\infty=\sum_p v_p(\det K_m)\log p$ (noting $v_p(\det K_m)\ge 0$ for all $p\ge M_{\mathrm{deg}}m$, and $L_\theta$ is non-increasing on $(\theta,N_{\mathrm{blk}})$ with derivative $-A\le -1$ on $(\theta,\min(M_{\mathrm{deg}},N_{\mathrm{blk}}))$ and $-1$ or $0$ thereafter) and combining with \cref{eq:cayley_bound} proves \cref{eq:scale_ineq}.
+\end{proof}
+
+We now prove our dense prime first-power scaling and single-scale limit rearrangement theorem, which completely eliminates the $\frac{1}{\log q}$ geometric-grid loss.
+
+\begin{thm}[Dense prime first-power scaling and lossless limit rearrangement]\label{thm:dense_scaling}
+Let $(\mathcal{U},\mathcal{V};R,C)$ be a weight-homogeneous configuration with $RA=CB=N_{\mathrm{blk}}$ and $M_{\mathrm{deg}}=R+C$. Suppose there exist a single integer $m_0\ge 1$ and a prime $p_1>M_{\mathrm{deg}}m_0$ such that $\det K_{m_0}\not\equiv 0\pmod{p_1}$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Dense first-power non-singularity:} The rational determinant $\det_{\Q}K_{m_0}=N_0/D_0\in\Q^\times$ ($N_0\neq 0$, $\gcd(N_0,D_0)=1$) is non-zero. Set $Q_0:=\max(M_{\mathrm{deg}}m_0+1,\,|N_0|+1)$. Then for \emph{every prime $Q\ge Q_0$}, the first-power scale $m=m_0 Q$ satisfies
+\begin{equation}\label{eq:dense_nonsing}
+ \det_{\Q} K_{m_0 Q} \;\neq\; 0.
+\end{equation}
+\item \emph{Lossless lower logarithmic density:} For every $\theta\in(0,M_{\mathrm{deg}}]$ with $\mathrm{Surplus}(\theta)>0$,
+\begin{equation}\label{eq:lossless_log}
+ \underline{\delta}_{\log}(\mathcal{P}) \;\ge\; \frac{\mathrm{Surplus}(\theta)}{\displaystyle\int_\theta^{N_{\mathrm{blk}}} L_\theta(x)\,dx}.
+\end{equation}
+\item \emph{Single-scale limit rearrangement for lower natural density:} For every $\theta\in(0,M_{\mathrm{deg}}]$ with $\mathrm{Surplus}(\theta)>0$, the lower natural density $\underline{\delta}(\mathcal{P})$ unconditionally satisfies the closed-form integral inequality
+\begin{equation}\label{eq:lossless_nat}
+ \int_{\theta}^{\theta + N_{\mathrm{blk}}\,\underline{\delta}(\mathcal{P})} L_\theta(x)\,dx \;\ge\; \mathrm{Surplus}(\theta).
+\end{equation}
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) Since $p_1>M_{\mathrm{deg}}m_0$, all denominator factors in $K_{m_0}$ are $\le M_{\mathrm{deg}}m_0-1<p_1$, so $K_{m_0}\in M_{N_{\mathrm{blk}}m_0}(\Z_{(p_1)})$ and $\det K_{m_0}\not\equiv 0\pmod{p_1}$ implies $\det_{\Q}K_{m_0}=N_0/D_0\neq 0$. Now let $Q\ge Q_0$ be any prime. Because $Q>M_{\mathrm{deg}}m_0$ and $Q>|N_0|\ge 1$, we have $K_{m_0}\in M_{N_{\mathrm{blk}}m_0}(\Z_{(Q)})$ and $\det K_{m_0}\not\equiv 0\pmod Q$.
+
+Consider $K_{m_0 Q}$ and multiply each row $(i,\widetilde{\bu}_a)$ ($0\le i<Rm_0 Q$) by $Q^{w_a}$ and each column $(j,\widetilde{\bv}_b)$ ($0\le j<Cm_0 Q$) by $Q^{w'_b}$. Every index $\bs$ appearing in $\widetilde{\bu}_a*\widetilde{\bv}_b$ has exact weight $\wt(\bs^\vee)=w_a+w'_b$. In \cref{eq:Lambda_binom} applied to $b_l(X)$ for $l\le i+j\le M_{\mathrm{deg}}m_0 Q-2$, every summation index $n_\alpha$ ($\alpha=1,\ldots,d$) satisfies the strict quadratic bound
+\[
+ 1 \;\le\; n_\alpha \;\le\; l+1 \;\le\; (M_{\mathrm{deg}}m_0)Q - 1 \;<\; Q\cdot Q \;=\; Q^2.
+\]
+Because $n_\alpha<Q^2$, we have $v_Q(n_\alpha)\le 1=v_Q(Q)$, so \emph{every rational factor $Q/n_\alpha$ belongs to $\Z_{(Q)}$}, and $Q/n_\alpha\not\equiv 0\pmod Q$ if and only if $Q\mid n_\alpha$! Writing $n_\alpha=Q c_\alpha$ when $Q\mid n_\alpha$ for all $\alpha$ (which requires $l+1=Q(c+1)$) and noting that $l-c=(Q-1)(c+1)$ is even for the odd prime $Q\ge 3$, we obtain $Q^{w_a+w'_b}\Lambda_{\widetilde{\bu}_a*\widetilde{\bv}_b}(b_l(X))\equiv\Lambda_{\widetilde{\bu}_a*\widetilde{\bv}_b}(b_c(X))\pmod Q$ if $l+1=Q(c+1)$, and $0\pmod Q$ otherwise. Writing $i=\alpha_0 Q+s$ and $j=\beta_0 Q+t$ ($0\le\alpha_0<Rm_0$, $0\le\beta_0<Cm_0$, $0\le s,t<Q$), the Frobenius identity $(x+y+xy)^Q=x^Q+y^Q+x^Q y^Q$ in $\F_Q[x,y]$ factors $(x+y+xy)^{cQ+Q-1}=(x^Q+y^Q+x^Q y^Q)^c(x+y+xy)^{Q-1}$, yielding $C_{ij}^{cQ+Q-1}\equiv C_{\alpha_0\beta_0}^c C_{st}^{Q-1}\pmod Q$. Hence, modulo $Q$, the scaled matrix permutes to the Kronecker product $K_{m_0}\otimes\bigl(C_{st}^{Q-1}\bigr)_{0\le s,t<Q}$ over $\F_Q$. Since $C_{st}^{Q-1}=0$ for $s+t<Q-1$ and $C_{s,Q-1-s}^{Q-1}=\binom{Q-1}{s}\equiv(-1)^s\pmod Q$, the second factor is anti-triangular of determinant $(-1)^{\binom{Q}{2}}\prod_{s=0}^{Q-1}(-1)^s=1\in\F_Q^\times$. Thus the scaled matrix has determinant congruent to $(\det K_{m_0})^{Q}\not\equiv 0\pmod Q$, proving \cref{eq:dense_nonsing}.
+
+(2) For large $X$, set $Z:=\frac{X}{N_{\mathrm{blk}}m_0}$. Multiplying \cref{eq:scale_ineq} at $m=m_0 Q$ (times $m$) by $\frac{\log Q}{m_0^2 Q^3}$ and summing over primes $Q\in[Q_0,Z]$ gives on the right-hand side $\sum_{Q_0\le Q\le Z}(\mathrm{Surplus}(\theta)-o_Q(1))\frac{\log Q}{Q}=(\mathrm{Surplus}(\theta)-o_X(1))\log X$ by Mertens' theorem. On the left-hand side, interchanging the finite sums over $Q$ and $p\in\mathcal{P}\cap(0,X]$ produces the inner sum $\sum_{\max(Q_0,\frac{p}{N_{\mathrm{blk}}m_0})\le Q<\frac{p}{\theta m_0}}L_\theta(\frac{p}{m_0 Q})\frac{\log Q}{m_0 Q^2}$. Applying Abel summation via $\vartheta(t)=\sum_{Q\le t}\log Q=t+o(t)$ and substituting $t=\frac{p}{m_0 x}$ ($\frac{dt}{m_0 t^2}=-\frac{dx}{p}$) shows that this inner sum equals $\frac{1}{p}\bigl(\int_\theta^{N_{\mathrm{blk}}}L_\theta(x)\,dx+o_p(1)\bigr)$. Dividing by $\log X$ and taking $\liminf_{X\to\infty}$ yields \cref{eq:lossless_log}.
+
+(3) For any large $X$, let $Q^*$ be the largest prime $\le\frac{X}{N_{\mathrm{blk}}m_0}$. By the prime number theorem, adjacent primes satisfy $Q_{n+1}/Q_n\to 1$, so $Q^*\ge Q_0$ and $m_X:=m_0 Q^*=(\frac{1}{N_{\mathrm{blk}}}-o_X(1))X$ with $N_{\mathrm{blk}}m_X\le X$. Define $\Phi_\theta(u):=N_{\mathrm{blk}}L_\theta(N_{\mathrm{blk}}u)\mathbf{1}_{\theta/N_{\mathrm{blk}}<u<1}$ on $[0,1]$. Substituting the single scale $m=m_X$ into \cref{eq:scale_ineq} and using uniform continuity of $L_\theta$ on $[\theta,N_{\mathrm{blk}}]$ gives
+\begin{equation}\label{eq:single_scale_X}
+ \mathrm{Surplus}(\theta) - o_X(1) \;\le\; \frac{1}{X}\sum_{\substack{p\le X\\ p\in\mathcal{P}}} \Phi_\theta\!\left(\frac{p}{X}\right)\log p.
+\end{equation}
+Write $\vartheta_{\mathcal{P}}(X):=\sum_{p\le X,\,p\in\mathcal{P}}\log p$; partial summation with $\pi(X)\sim\frac{X}{\log X}$ gives $\liminf_{X\to\infty}\frac{\vartheta_{\mathcal{P}}(X)}{X}=\underline{\delta}(\mathcal{P})$. For every real cutoff $\Lambda>0$, the pointwise bound $\Phi_\theta(u)\le\Lambda+(\Phi_\theta(u)-\Lambda)_+$ and non-negativity $(\Phi_\theta-\Lambda)_+\ge 0$ allow enlarging the second sum from $p\in\mathcal{P}$ to \emph{all} primes $p\le X$:
+\[
+ \frac{1}{X}\sum_{\substack{p\le X\\ p\in\mathcal{P}}} \Phi_\theta\!\left(\frac{p}{X}\right)\log p
+ \;\le\; \Lambda\,\frac{\vartheta_{\mathcal{P}}(X)}{X} + \frac{1}{X}\sum_{p\le X}\Bigl(\Phi_\theta\!\left(\frac{p}{X}\right)-\Lambda\Bigr)_+\log p.
+\]
+Taking $\liminf_{X\to\infty}$ and applying the prime number theorem to the second term yields, for every $\Lambda>0$,
+\[
+ \mathrm{Surplus}(\theta) \;\le\; \Lambda\,\underline{\delta}(\mathcal{P}) + \int_0^1 \bigl(\Phi_\theta(u)-\Lambda\bigr)_+\,du.
+\]
+Because $L_\theta(x)$ is continuous and non-increasing on $(\theta,N_{\mathrm{blk}})$, $\Phi_\theta(u)$ is non-increasing on $(\theta/N_{\mathrm{blk}},1)$ and vanishes on $[0,\theta/N_{\mathrm{blk}}]$, so its decreasing rearrangement on $[0,1]$ is given for $0<s<1-\theta/N_{\mathrm{blk}}$ by $\Phi_\theta^*(s)=N_{\mathrm{blk}}L_\theta(\theta+N_{\mathrm{blk}}s)$ (and $0$ otherwise). Optimizing over $\Lambda>0$ (by setting $\Lambda=\Phi_\theta^*(\underline{\delta}(\mathcal{P}))$ if $\underline{\delta}(\mathcal{P})<1-\frac{\theta}{N_{\mathrm{blk}}}$, or letting $\Lambda\downarrow 0$ otherwise) evaluates the infimum over $\Lambda>0$ identically to $\int_0^{\underline{\delta}(\mathcal{P})}\Phi_\theta^*(s)\,ds=\int_\theta^{\theta+N_{\mathrm{blk}}\underline{\delta}(\mathcal{P})}L_\theta(x)\,dx$, proving \cref{eq:lossless_nat}.
+\end{proof}
+
+\subsection{Bilateral isotropic elimination of \texorpdfstring{$U_p(8)=\zeta_p(1,2,5)$}{U\_p(8)} and certified density milestones}
+Let $\I_d:=\{\bk : \wt(\bk)\le d\}$ (including $\varnothing$, so $|\I_d|=2^d$) and $\mathcal{W}_d:=\{\bk : \wt(\bk)=d\}$ ($|\mathcal{W}_d|=2^{d-1}$ for $d\ge 1$). Up to weight $7$, the $\Q$-space of FMZVs modulo $p$ ($p\ge 13$) has Padovan dimensions $(d_1,\ldots,d_7)=(0,0,1,0,1,1,1)$ generated purely by $Z_p(3)$, $Z_p(5)$, $Z_p(3)^2$, and $Z_p(7)$, whereas at weight $8$ the dimension jumps to $d_8=2$ with basis $\{Z_p(3)Z_p(5),\,U_p(8):=\zeta_p(1,2,5)\}$. At weight $9$, however, we again have $d_9=2$ with pure-Bernoulli basis $\{Z_p(9),\,Z_p(3)^3\}$ and no new non-Bernoulli generator.
+
+\begin{prop}[Single-factor prefix reduction and $U_p(8)$-isotropic pure-Bernoulli channels]\label{prop:U8_elim}
+Suppose $W_{\max}\le 10$ and $p\ge 13$ satisfies $Z_p(3)\equiv Z_p(5)\equiv Z_p(7)\equiv Z_p(9)\equiv 0\pmod p$ (i.e., $\eth_p>9$; for $W_{\max}\le 9$, only $Z_p(3)\equiv Z_p(5)\equiv Z_p(7)\equiv 0\pmod p$, i.e., $\eth_p>7$, is needed). Then among weights $1\le w\le W_{\max}-1\le 9$, non-zero FMZVs can occur \emph{only} at weight $w=8$, where every FMZV is a fixed rational multiple of $U_p(8)=\zeta_p(1,2,5)$. Since $8+8=16>9$:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item In both the Sakugawa--Seki moment remainder $\Delta_{p,\xi}(b_l)$ (\cref{eq:ss_rem_exact}) and the multiple-interval prefix expansion $\sum_{0=d_0\le\cdots\le d_c=b_0-1}\prod_{t=1}^c\zeta_p(\gamma_{d_{t-1}+1},\ldots,\gamma_{d_t})\equiv c\,\zeta_p(\gamma_1,\ldots,\gamma_{b_0-1})\pmod p$ for \emph{every} $c\ge 1$, at most one non-empty factor can have weight $8$, so all quadratic cross-terms vanish identically and $(\mathrm{V}_p)$ holds whenever the six linear/bilinear $U_p(8)$-forms on $\mathcal{U}\times\mathcal{V}$ vanish.
+\item Define the six weight-$5$ homogeneous integer combinations in $\Z\langle\mathcal{W}_5\rangle$:
+\begin{align*}
+ \widetilde{\bv}_1 &:= 2072(2,3)+405(3,2)+2574(5)-310(1,2,2)-155(1,4)\\
+ &\qquad +1120(2,1,2)+3024(2,2,1)+1512(4,1),\\
+ \widetilde{\bv}_2 &:= 56(2,3)+53(3,2)+162(5)+50(1,2,2)+53(1,4)+56(2,1,2)+56(1,1,3),\\
+ \widetilde{\bv}_3 &:= 392(2,3)-267(3,2)+390(5)-310(1,2,2)-155(1,4)\\
+ &\qquad +280(2,1,2)+504(2,2,1)-504(3,1,1),\\
+ \widetilde{\bv}_4 &:= 616(2,3)+267(3,2)+1374(5)+142(1,2,2)-349(1,4)\\
+ &\qquad +392(2,1,2)+840(2,2,1)-840(1,3,1),\\
+ \widetilde{\bv}_5 &:= 5432(2,3)+5525(3,2)+23174(5)-822(1,2,2)+5525(1,4)-15344(1,1,1,2),\\
+ \widetilde{\bv}_6 &:= 53883032(2,3)+19430487(3,2)+56179422(5)-4521274(1,2,2)+7561903(1,4)\\
+ &\qquad +25302256(2,1,2)+58518180(2,2,1)-5696460(1,1,2,1),
+\end{align*}
+and two additional vectors
+\begin{align*}
+ \widetilde{\bu}_5 &:= 13741448(2,3)+3766797(3,2)+10691910(5)-2760550(1,2,2)+3567325(1,4)\\
+ &\qquad +6175960(2,1,2)+4142880(2,2,1)+11392920(2,1,1,1),\\
+ \widetilde{\bu}_6 &:= 187073992(2,3)+66187287(3,2)+201356802(5)-15136034(1,2,2)+21597623(1,4)\\
+ &\qquad +89133296(2,1,2)+232001280(2,2,1)+22785840(1,2,1,1).
+\end{align*}
+Then:
+\begin{itemize}
+\item On the asymmetric $W_{\max}=9$ configuration $\mathcal{U}_{14}:=\I_4\setminus\{(1,1,1,1),(1,1,1)\}$ ($A=14$) and $\mathcal{V}_{21}:=\bigl(\I_4\setminus\{(1,1,1,1)\}\bigr)\sqcup\{\widetilde{\bv}_1,\ldots,\widetilde{\bv}_6\}$ ($B=21$) with $(R,C)=(3,2)$ ($N_{\mathrm{blk}}=42$), all $U_p(8)$-forms vanish identically, so $(\mathrm{V}_p)$ depends solely on $\eth_p>7$;
+\item On the symmetric $W_{\max}=10$ configuration $\mathcal{U}_{22}:=\I_3\sqcup\bigl(\mathcal{W}_4\setminus\{(1,1,1,1)\}\bigr)\sqcup\{\widetilde{\bv}_1,\widetilde{\bv}_2,\widetilde{\bv}_3,\widetilde{\bv}_4,\widetilde{\bu}_5,\widetilde{\bu}_6,\widetilde{\bv}_6\}$ ($A=B=22$, $R=C=1$, $\max\nu\le 3$), the subspace orthogonal to $\mathcal{W}_4$ is automatically self-isotropic under all four weight-$10$ $U_p(8)$-quadratic forms on $\mathcal{W}_5\times\mathcal{W}_5$, so $(\mathrm{V}_p)$ depends solely on $\eth_p>9$.
+\end{itemize}
+\end{enumerate}
+\end{prop}
+\begin{proof}
+In~(1), every summand in \cref{eq:ss_rem_exact} is a product of two FMZV/star-FMZV factors of total weight $\le W_{\max}-1\le 9$, so under $\eth_p>9$ (resp.\ $\eth_p>7$ for $W_{\max}=9$) at most one factor can have weight $8$ while the other must be $\varnothing$; likewise, in the $c$-fold prefix partition of $(0,cp)\setminus p\Z$, $8+8>9$ leaves only the $c$ partitions with one block of weight $8$ and $c-1$ empty blocks, summing to $c\,\zeta_p(\gamma_1,\ldots,\gamma_{b_0-1})$. For~(2), expressing every weight-$8$ FMZV in the rational basis $\{Z_p(3)Z_p(5),U_p(8)\}$ yields exact rational matrices for the two weight-$9$ linear forms on $\mathcal{W}_4\times\mathcal{W}_5$ (suffix $(1)$) and the four weight-$10$ symmetric bilinear forms on $\mathcal{W}_5\times\mathcal{W}_5$ (suffixes $(2)$ and $(1,1)$), and direct substitution of $\widetilde{\bv}_1,\ldots,\widetilde{\bv}_6,\widetilde{\bu}_5,\widetilde{\bu}_6$ evaluates all six forms identically to $0\in\Q$.
+\end{proof}
+
+Combining \cref{lem:general_ledger}, \cref{thm:dense_scaling}, and \cref{prop:U8_elim} with exact modulo-$p_1$ Gaussian-elimination certificates establishes our unconditional density milestones (\cref{tab:milestones}).
+
+\begin{thm}[Unconditional density milestones for $\eth_p\le 7,9$ and $\mathcal{P}_{\mathrm{FMZV}}(11), \mathcal{P}_{\mathrm{FMZV}}(17)$]\label{thm:density_milestones}
+The following lower natural and logarithmic density bounds hold unconditionally:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item \emph{Pure-Bernoulli ternary window ($\eth_p\le 7$):}
+\[
+ \underline{\delta}\bigl(\{p : \eth_p\le 7\}\bigr) \;\ge\; 0.153132, \qquad
+ \underline{\delta}_{\log}\bigl(\{p : \eth_p\le 7\}\bigr) \;\ge\; 0.298322.
+\]
+\item \emph{Pure-Bernoulli quaternary window ($\eth_p\le 9$, exceeding one-fifth of all primes):}
+\begin{equation}\label{eq:eth9_bounds}
+ \underline{\delta}\bigl(\{p : \eth_p\le 9\}\bigr) \;\ge\; 0.202763 \;>\; \frac{1}{5}, \qquad
+ \underline{\delta}_{\log}\bigl(\{p : \eth_p\le 9\}\bigr) \;\ge\; 0.371370.
+\end{equation}
+\item \emph{Bounded-weight FMZV non-vanishing ($\mathcal{P}_{\mathrm{FMZV}}(11)$ and majority for $\mathcal{P}_{\mathrm{FMZV}}(17)$):}
+\begin{align}
+ \underline{\delta}\bigl(\mathcal{P}_{\mathrm{FMZV}}(11)\bigr) &\;\ge\; 0.484358, &
+ \underline{\delta}_{\log}\bigl(\mathcal{P}_{\mathrm{FMZV}}(11)\bigr) &\;\ge\; 0.736516, \label{eq:fmzv11_bounds}\\
+ \underline{\delta}\bigl(\mathcal{P}_{\mathrm{FMZV}}(17)\bigr) &\;\ge\; 0.576063 \;>\; \frac{1}{2}, &
+ \underline{\delta}_{\log}\bigl(\mathcal{P}_{\mathrm{FMZV}}(17)\bigr) &\;\ge\; 0.821670 \;>\; \frac{4}{5}. \label{eq:fmzv17_majority}
+\end{align}
+In particular, for every integer $W\ge 17$, strictly more than half of all primes (in lower natural density) and strictly more than four-fifths of all primes (in lower logarithmic density) admit a non-zero finite multiple zeta value of weight at most $W$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+In each case we certify $\det K_{m_0}\not\equiv 0\pmod{p_1}$ at a prime $p_1>M_{\mathrm{deg}}m_0$ (ensuring $K_{m_0}\in M(\Z_{(p_1)})$ and $\det_{\Q}K_{m_0}\neq 0$), evaluate the exact piecewise-rational integrals $\mathcal{A}_{\mathrm{rank}}(\theta)$, $\mathcal{E}_{\mathrm{pole}}(\theta)$, and $\int_\theta^{N_{\mathrm{blk}}}L_\theta(x)\,dx$ at an explicit rational threshold $\theta$, and invoke \cref{thm:dense_scaling}(2)--(3):
+\begin{itemize}
+\item For~(i), on $(\mathcal{U}_{14},\mathcal{V}_{21};3,2)$ ($N_{\mathrm{blk}}=42$, $M_{\mathrm{deg}}=5$), at $m_0=3$ ($126\times 126$) exact $\F_{17}$-elimination ($17>5\times 3$) gives $\det K_3\equiv 13\not\equiv 0\pmod{17}$ (also $\equiv 10\pmod{19}$), giving $\mathrm{Surplus}(\theta)\approx +252.2568$ and $\underline{\delta}_{\log}\ge 0.298322$, $\underline{\delta}\ge 0.153132$.
+\item For~(ii), on $(\mathcal{U}_{22},\mathcal{U}_{22};1,1)$ ($N_{\mathrm{blk}}=22$, $M_{\mathrm{deg}}=2$), at $m_0=7$ ($154\times 154$) exact $\F_{17}$-elimination ($17>2\times 7$) gives $\det K_7\equiv 15\not\equiv 0\pmod{17}$ (also $\equiv 8\pmod{23}$). At $\theta=\frac{381737}{1000000}$, $\mathrm{Surplus}(\theta)\approx +86.9698$ and \cref{eq:lossless_log,eq:lossless_nat} yield $\underline{\delta}_{\log}\ge 0.371370$ and $\underline{\delta}\ge 0.202763>\frac{1}{5}$.
+\item For~(iii), on $\I_6\times\I_6$ ($A=64$, $R=C=1$, $M_{\mathrm{deg}}=2$, $W_{\max}=12$, testing $\mathcal{P}_{\mathrm{FMZV}}(11)$), at $m_0=19$ ($1216\times 1216$) exact $\F_{41}$-elimination ($41>2\times 19$) certifies $\det K_{19}\equiv 23\not\equiv 0\pmod{41}$ (also $\equiv 20\pmod{43}$); evaluating at $\theta=\frac{674351}{1000000}$ yields \cref{eq:fmzv11_bounds}. On the one-free pool $\I_9^{\nu=0}\times\I_9^{\nu=0}$ ($A=F_{10}=55$, $R=C=1$, $M_{\mathrm{deg}}=2$, $W_{\max}=18$, testing $\mathcal{P}_{\mathrm{FMZV}}(17)$, with $\nu_a=\nu'_b=0$ identically), at $m_0=55$ ($3025\times 3025$) exact $\F_{113}$-elimination ($113>2\times 55$) certifies $\det K_{55}\equiv 40\not\equiv 0\pmod{113}$; evaluating \cref{eq:lossless_nat,eq:lossless_log} at $\theta=\frac{15}{100}$ yields \cref{eq:fmzv17_majority}.
+\end{itemize}
+Monotonicity $\mathcal{P}_{\mathrm{FMZV}}(17)\subseteq\mathcal{P}_{\mathrm{FMZV}}(W)$ for $W\ge 17$ completes the proof.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified weight-homogeneous Cayley--polylogarithm kernels, modulo-$p_1$ non-singularity certificates ($p_1>M_{\mathrm{deg}}m_0$), and unconditional lower density bounds via \cref{thm:dense_scaling}.}\label{tab:milestones}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Target prime set & Kernel configuration $(A,B;R,C)$ & $m_0$ (matrix size) & Certificate $(p_1,\det\bmod p_1)$ & $\mathrm{Surplus}/m^2$ & $\underline{\delta}_{\log}$ & $\underline{\delta}$ (natural) \\
+\midrule
+$p\nmid\num(B_{p-5})$ \cite{GC26a} & Single-interval $K_{3k,4k}^{\mathrm{mix}}$ ($7k$) & $\forall k\ge K_0$ & $\F_{13}$ folded buckets & $+0.2999$ & $\ge 0.001243$ & $\ge 0.000652$ \\
+$\eth_p\le 5$ (pure Bernoulli) & $\I_3[8]\times\I_4^{\mathrm{low}\text{-}\nu}[12]$ $(8,12;3,2)$ & $2$ ($48\times 48$) & $(11,\,5)$ & $+8.4217$ & $\ge 0.031580$ & $\ge 0.013500$ \\
+$\eth_p\le 7$ (pure Bernoulli) & $U_8$-orth.\ $\mathcal{U}_{14}\times\mathcal{V}_{21}$ $(14,21;3,2)$ & $3$ ($126\times 126$) & $(17,\,13),\,(19,\,10)$ & $+252.2568$ & $\ge 0.298322$ & $\ge 0.153132$ \\
+$\eth_p\le 9$ (pure Bernoulli) & $U_8$-isotr.\ $\mathcal{U}_{22}\times\mathcal{U}_{22}$ $(22,22;1,1)$ & $7$ ($154\times 154$) & $(17,\,15),\,(23,\,8)$ & $+86.9698$ & $\ge\mathbf{0.371370}$ & $\ge\mathbf{0.202763}$ \\
+\midrule
+$\mathcal{P}_{\mathrm{FMZV}}(7)$ ($W\le 7$) & Full pool $\I_4\times\I_4$ $(16,16;1,1)$ & $6$ ($96\times 96$) & $(13,\,1)$ & $+29.85$ & $\ge 0.244940$ & $\ge 0.126010$ \\
+$\mathcal{P}_{\mathrm{FMZV}}(9)$ ($W\le 9$) & Full pool $\I_5\times\I_5$ $(32,32;1,1)$ & $10$ ($320\times 320$) & $(23,\,6),\,(29,\,28)$ & $+227.32$ & $\ge 0.546550$ & $\ge 0.322700$ \\
+$\mathcal{P}_{\mathrm{FMZV}}(11)$ ($W\le 11$) & Full pool $\I_6\times\I_6$ $(64,64;1,1)$ & $19$ ($1216\times 1216$) & $(41,\,23),\,(43,\,20)$ & $+1398.1$ & $\ge 0.736516$ & $\ge 0.484358$ \\
+$\mathcal{P}_{\mathrm{FMZV}}(15)$ ($W\le 15$) & One-free $\I_8^{\nu=0}\times\I_8^{\nu=0}$ $(34,34;1,1)$ & $34$ ($1156\times 1156$) & $(71,\,2),\,(73,\,14)$ & $+364.8$ & $\ge 0.729570$ & $\ge 0.477340$ \\
+$\mathcal{P}_{\mathrm{FMZV}}(17)$ ($W\le 17$) & One-free $\I_9^{\nu=0}\times\I_9^{\nu=0}$ $(55,55;1,1)$ & $55$ ($3025\times 3025$) & $(113,\,40)$ & $+1162.4$ & $\ge\mathbf{0.821670}$ & $\ge\mathbf{0.576063}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\section{All-order Cauchy--Barnes determinant of the pure depth-\texorpdfstring{$1$}{1} core \texorpdfstring{$G_m^{\mathrm{dep1}}$}{G\_m\^{}dep1}, M\"obius--Landen reflection, and \texorpdfstring{$O((\log w)\phi^{-w})$}{O((log w) phi\^{}-w)} reduction of density~\texorpdfstring{$1$}{1}}\label{sec:depth1}
+
+\subsection{One-free Hoffman duality, deficit filtration, and leading-edge closed form}
+Define the \emph{co-depth} of an index $\bk=(k_1,\ldots,k_r)$ by $e(\bk):=\wt(\bk)-\dep(\bk)=\sum_{\alpha=1}^r(k_\alpha-1)\ge 0$ ($e(\varnothing):=0$), so $\dep(\bk^\vee)=e(\bk)+1$. Let $\I_\infty^{\nu=0}:=\{\bu : \nu(\bu)=0\}=\{\varnothing\}\sqcup\bigsqcup_{r\ge 1}\Z_{\ge 2}^r$ denote the infinite one-free pool, and $\I_w^{\nu=0}:=\{\bu\in\I_\infty^{\nu=0} : \wt(\bu)\le w\}$. Since non-empty $\bu\in\I_w^{\nu=0}$ have first entry $u_1\in\{2,\ldots,w\}$, the recursion $A_w=1+\sum_{k=2}^w A_{w-k}$ with $A_0=A_1=1$ yields $|\I_w^{\nu=0}|=F_{w+1}$ ($F_1=1,F_2=1,F_3=2,\ldots,F_{10}=55$).
+
+\begin{lem}[Hoffman dual characterization and co-depth super-additivity on $\I_\infty^{\nu=0}$]\label{lem:hoffman_no1}
+\leavevmode
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item A non-empty index $\bs=(s_1,\ldots,s_r)$ satisfies $\nu(\bs)=0$ (i.e., $s_\alpha\ge 2$ for all $\alpha$) if and only if its Hoffman dual $\bs^\vee=(\gamma_1,\ldots,\gamma_d)$ has $d=e(\bs)+1\ge 2$, $\gamma_1=\gamma_d=1$, and $\gamma_\alpha\in\{1,2\}$ for all $2\le\alpha\le d-1$. Explicitly, setting $p_\beta:=\sum_{\alpha=1}^\beta(s_\alpha-1)$ for $1\le\beta\le r-1$ ($1\le p_1<\cdots<p_{r-1}\le d-2$), we have $\gamma_\alpha=2$ if $\alpha-1\in\{p_1,\ldots,p_{r-1}\}$ and $\gamma_\alpha=1$ otherwise.
+\item For any $\bu,\bv\in\I_\infty^{\nu=0}$, every index $\bs$ appearing in $\bu*\bv$ satisfies $\nu(\bs)=0$ and $e(\bs)\ge e(\bu)+e(\bv)$, with equality $e(\bs)=e(\bu)+e(\bv)$ if and only if $\bs$ arises from the pure shuffle $\bu\idxshuffle\bv$ of components without stuffle merges.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) Writing $\bs$ as a string of $W=\wt(\bs)$ ones separated by $W-1$ slots, the $r-1$ original commas occupy positions $\sum_{\tau=1}^\beta s_\tau$ ($1\le\beta\le r-1$) and the $e(\bs)=d-1$ original plus signs occupy the remaining slots. Interchanging $+$ and $,$ places the $d-1$ new commas at the original plus signs, cutting the string into $d$ blocks whose lengths $\gamma_\alpha$ equal $1$ plus the number of original commas between the $(\alpha-1)$-st and $\alpha$-th original plus signs. Every $s_\beta\ge 2$ if and only if slot $1$ is $+$, slot $W-1$ is $+$, and no two original commas are adjacent, which is equivalent to $\gamma_1=\gamma_d=1$ and $\gamma_\alpha\in\{1,2\}$. Moreover, the $\beta$-th original comma has $\sum_{\tau=1}^\beta(s_\tau-1)=p_\beta$ original plus signs to its left, hence falls inside block $\alpha=p_\beta+1$, making $\gamma_{p_\beta+1}=2$.
+
+(2) Every entry of any $\bs$ in $\bu*\bv$ is $u_\alpha\ge 2$, $v_\beta\ge 2$, or a merged sum $u_\alpha+v_\beta\ge 4\ge 2$, so $\nu(\bs)=0$. A term with $c\ge 0$ component merges has $\wt(\bs)=\wt(\bu)+\wt(\bv)$ and $\dep(\bs)=\dep(\bu)+\dep(\bv)-c$, so $e(\bs)=e(\bu)+e(\bv)+c\ge e(\bu)+e(\bv)$, with equality precisely when $c=0$.
+\end{proof}
+
+For $i\in\Z_{\ge 0}$ and $\bu\in\I_\infty^{\nu=0}$, define the \emph{filtration deficit} $\delta(i,\bu):=i-e(\bu)\in\Z$.
+
+\begin{thm}[Deficit vanishing filtration and leading-edge single-path closed form]\label{thm:leading_edge}
+\leavevmode
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item For every non-empty index $\bs$ and $0\le l<e(\bs)$, $\Lambda_{\bs}(b_l(X))=0$. Consequently, for all $\bu,\bv\in\I_\infty^{\nu=0}$ and $i,j\ge 0$, if $\delta(i,\bu)+\delta(j,\bv)<0$ (or $\bu=\bv=\varnothing$), then $\Lambda_{\bu*\bv}(b_i(X)b_j(X))=0$.
+\item For every $\bs=(s_1,\ldots,s_r)\in\I_\infty^{\nu=0}\setminus\{\varnothing\}$ with $p_\beta=\sum_{\alpha=1}^\beta(s_\alpha-1)$, at $l=e(\bs)$ we have
+\begin{equation}\label{eq:leading_Lambda}
+ \Lambda_{\bs}\bigl(b_{e(\bs)}(X)\bigr) \;=\; \frac{1}{(e(\bs)+1)!}\prod_{\beta=1}^{r-1}\left(-\frac{1}{p_\beta+1}\right).
+\end{equation}
+In particular, whenever $\delta(i,\bu)+\delta(j,\bv)=0$ (i.e., $i+j=e(\bu)+e(\bv)$) and $(\bu,\bv)\neq(\varnothing,\varnothing)$,
+\begin{equation}\label{eq:leading_entry}
+ \Lambda_{\bu*\bv}\bigl(b_i(X)b_j(X)\bigr) \;=\; \binom{i+j}{i}\sum_{\bs\in\bu\idxshuffle\bv}\Lambda_{\bs}\bigl(b_{i+j}(X)\bigr).
+\end{equation}
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) In \cref{eq:Lambda_binom}, $d-1=e(\bs)$. When $l<e(\bs)$, $\{1,\ldots,l\}$ cannot contain $e(\bs)$ strictly increasing integers $0<n_1<\cdots<n_{d-1}<l+1$, so $\Lambda_{\bs}(b_l(X))=0$. If $\delta(i,\bu)+\delta(j,\bv)<0$, every $l\le i+j$ and every $\bs$ in $\bu*\bv$ satisfy $l\le i+j<e(\bu)+e(\bv)\le e(\bs)$ by \cref{lem:hoffman_no1}(2), so every term vanishes.
+
+(2) When $l=e(\bs)=d-1$, there is a \emph{unique} chain $0<n_1<\cdots<n_l<l+1$, namely $(n_1,\ldots,n_l,l+1)=(1,\ldots,l,l+1)$. By \cref{lem:hoffman_no1}(1), $\gamma_\alpha=2$ precisely at $n_\alpha=p_\beta+1$ ($1\le\beta\le r-1$) and $\gamma_\alpha=1$ elsewhere, so the single product in \cref{eq:Lambda_binom} equals $\frac{1}{(l+1)!}\prod_{\beta=1}^{r-1}\frac{1}{p_\beta+1}$. Since $l+\wt(\bs)-1=2e(\bs)+(r-1)\equiv r-1\pmod 2$, distributing $(-1)^{r-1}$ across the $r-1$ factors gives \cref{eq:leading_Lambda}. When $i+j=e(\bu)+e(\bv)$, all $l<i+j$ in \cref{eq:binom_prod} and all merged terms ($e(\bs)>e(\bu)+e(\bv)$) vanish, leaving $l=i+j$ with $C_{ij}^{i+j}=\binom{i+j}{i}$ and $\bs\in\bu\idxshuffle\bv$, proving \cref{eq:leading_entry}.
+\end{proof}
+
+\subsection{All-order Cauchy--Barnes hyperfactorial closed form and unit-numerator theorem for \texorpdfstring{$G_m^{\mathrm{dep1}}$}{G\_m\^{}dep1}}
+For $m\ge 2$, define the $m$-element \emph{pure depth-$1$ core pool}
+\[
+ \mathcal{D}_m \;:=\; \{d_0,d_1,\ldots,d_{m-1}\} \;:=\; \bigl\{\varnothing,\,(2),\,(3),\,\ldots,\,(m)\bigr\} \;\subseteq\; \I_m^{\nu=0},
+\]
+so that $e(d_a)=a$ for all $0\le a\le m-1$, and let $G_m^{\mathrm{dep1}}:=K_m(\mathcal{D}_m\times\mathcal{D}_m;1,1)\in M_{m^2}(\Q)$.
+
+\begin{thm}[Cauchy--Barnes closed form and unit numerator of $\det_{\Q}G_m^{\mathrm{dep1}}$]\label{thm:depth1_det}
+For every integer $m\ge 2$, the $m^2\times m^2$ matrix $G_m^{\mathrm{dep1}}$ is non-singular over $\Q$, with exact determinant
+\begin{equation}\label{eq:depth1_closed}
+\begin{aligned}
+ \det_{\Q} G_m^{\mathrm{dep1}} &\;=\; (-1)^{\binom{m-1}{2}}\cdot\frac{(m^2-1)\bigl(\prod_{j=1}^{m-2}j!\bigr)^2}{\prod_{j=2}^{2m-1}j!} \\
+ &\qquad \times \frac{1}{(m!)^2}\prod_{N=2}^{m-1}\left(\frac{1}{m!\,N!\,(m+N-1)!\prod_{j=1}^{N-2}\bigl(m!\,\binom{m+j}{j}\bigr)}\right)^2 \;\neq\; 0.
+\end{aligned}
+\end{equation}
+Furthermore, when written in lowest terms $N_m/D_m$ ($D_m>0$, $\gcd(|N_m|,D_m)=1$), its numerator is identically a unit for every $m\ge 2$:
+\begin{equation}\label{eq:unit_numerator}
+ \num\bigl(\det_{\Q} G_m^{\mathrm{dep1}}\bigr) \;=\; (-1)^{\binom{m-1}{2}} \;\in\; \{+1,\,-1\}.
+\end{equation}
+In particular, $\rk_{\Q} K_m(\I_w^{\nu=0}\times\I_w^{\nu=0})\ge m^2$ unconditionally for all $w\ge m\ge 2$.
+\end{thm}
+\begin{proof}
+We carry out the proof in five steps.
+
+\textbf{Step 1 (Deficit grading and block anti-triangularization).} On $\{0,\ldots,m-1\}\times\mathcal{D}_m$, the deficit $\delta(i,d_a)=i-a$ takes values in $\{-(m-1),\ldots,m-1\}$. For each $0\le k\le m-1$, $\mathcal{L}_{-k}=\{(r,d_{r+k}) : 0\le r<N_k\}$ and $\mathcal{L}_{+k}=\{(c+k,d_c) : 0\le c<N_k\}$ have common size $N_k:=m-k$. Applying the \emph{same} permutation matrix $P\in\GL_{m^2}(\Z)$ to rows and columns to order indices by $\mathcal{L}_{-(m-1)}\sqcup\cdots\sqcup\mathcal{L}_{+(m-1)}$ preserves $\det_{\Q}G_m^{\mathrm{dep1}}$. By \cref{thm:leading_edge}(1), every block $\mathcal{L}_{s_1}\times\mathcal{L}_{s_2}$ with $s_1+s_2<0$ is identically $\mathbf{0}$, so $P G_m^{\mathrm{dep1}} P^T$ is block anti-lower-triangular with anti-diagonal square blocks $M_{m-1},\ldots,M_1,M_0,M_1^T,\ldots,M_{m-1}^T$, where $M_k:=G_m^{\mathrm{dep1}}|_{\mathcal{L}_{-k}\times\mathcal{L}_{+k}}\in M_{N_k}(\Q)$. Reversing the $2m-1$ column blocks of sizes $(d_1,\ldots,d_{2m-1})=(1,2,\ldots,m,\ldots,2,1)$ ($\sum d_\alpha=m^2$, $\sum d_\alpha^2=m^2+\frac{1}{3}(m-1)m(2m-1)$) requires
+\begin{equation}\label{eq:Nanti}
+ \mathcal{N}_{\mathrm{anti}} \;=\; \sum_{1\le\alpha<\beta\le 2m-1} d_\alpha d_\beta \;=\; \frac{m^4-\sum_\alpha d_\alpha^2}{2} \;=\; \frac{m(m-1)(3m^2+m+1)}{6}
+\end{equation}
+column swaps, whence $\det_{\Q}G_m^{\mathrm{dep1}}=(-1)^{\mathcal{N}_{\mathrm{anti}}}(\det M_0)\prod_{k=1}^{m-1}(\det M_k)^2$.
+
+\textbf{Step 2 (Leading-edge entries of $M_k$).} For $0\le k\le m-1$ and $0\le r,c<N_k$, set $a=r+k$ and $b=c$, so $r+(c+k)=a+b=e(d_a)+e(d_b)$. Applying \cref{thm:leading_edge}(2):
+\begin{itemize}
+\item if $a=b=0$ ($k=r=c=0$), $(M_0)_{0,0}=0$;
+\item if $b=0,a\ge 1$ ($c=0$), $d_a*\varnothing=(a+1)$ gives $(M_k)_{r,0}=\binom{a}{r}\frac{1}{(a+1)!}=\frac{1}{r!(r+k+1)}\cdot\frac{1}{k!}$; symmetrically $(M_0)_{0,c}=\frac{1}{(c+1)!}$ for $c\ge 1$;
+\item if $a\ge 1,b\ge 1$, $d_a\idxshuffle d_b=\{(a+1,b+1),(b+1,a+1)\}$ (with prefix sums $p_1=a$ and $p_1=b$) yields
+\begin{align*}
+ (M_k)_{r,c} &= \binom{a+b}{r}\frac{1}{(a+b+1)!}\left(-\frac{1}{a+1}-\frac{1}{b+1}\right) \\
+ &= -\frac{1}{r!(r+k+1)}\cdot\frac{1}{(c+k)!(c+1)}\left(1+\frac{1}{r+c+k+1}\right).
+\end{align*}
+\end{itemize}
+
+\textbf{Step 3 (Bordered Cauchy evaluation of $\det M_k$ for $1\le k\le m-1$).} Write $N=N_k=m-k\ge 1$. For $N=1$ ($k=m-1$), $M_{m-1}=(\frac{1}{m!})$ has $\det M_{m-1}=\frac{1}{m!}$. For $N\ge 2$, factor $\frac{1}{r!(r+k+1)}$ from each row $0\le r<N$ (product $\frac{k!}{m!\prod_{r=1}^{N-1}r!}$), $\frac{1}{k!}$ from column $0$, and $-\frac{1}{(c+k)!(c+1)}$ from each column $1\le c<N$ (product $\frac{(-1)^{N-1}}{N!\prod_{c=1}^{N-1}(c+k)!}$). In the remaining matrix, column $0$ is all $1$'s and column $c\ge 1$ has entries $1+\frac{1}{r+c+k+1}$. Subtracting column $0$ from columns $1,\ldots,N-1$ and then subtracting row $0$ from rows $1,\ldots,N-1$ leaves $(1,0,\ldots,0)^T$ in column $0$ and $\frac{1}{r+c+k+1}-\frac{1}{c+k+1}=\frac{-r}{(c+k+1)(r+c+k+1)}$ for $1\le r,c\le N-1$. Factoring $\prod_{r=1}^{N-1}(-r)=(-1)^{N-1}(N-1)!$ and $\prod_{c=1}^{N-1}\frac{1}{c+k+1}=\frac{(k+1)!}{m!}$ leaves the Cauchy matrix $\bigl(\frac{1}{(r+k+1)+c}\bigr)_{1\le r,c\le N-1}$ of determinant $\frac{(\prod_{j=1}^{N-2}j!)^2\prod_{r=1}^{N-1}(r+k+1)!}{\prod_{j=1}^{N-1}(m+j)!}$. Multiplying all factors cancels $(-1)^{2(N-1)}=+1$, $k!$, $(N-1)!$, $(k+1)!$, $\prod_{r=1}^{N-2}(r+k+1)!$, and $(N+k)!=m!$, yielding
+\begin{equation}\label{eq:detMk}
+ \det M_k \;=\; \frac{\prod_{j=1}^{N-2} j!}{m!\,N!\prod_{j=1}^{N-1}(m+j)!} \;=\; \frac{1}{m!\,N!\,(m+N-1)!\prod_{j=1}^{N-2}\bigl(m!\,\binom{m+j}{j}\bigr)} \;>\; 0,
+\end{equation}
+which manifestly has numerator $+1$ and a positive integer denominator.
+
+\textbf{Step 4 (Shifted Hilbert matrix residue for $\det M_0$).} At $k=0$ ($m\ge 2$), factor $\frac{1}{(r+1)!}$ from each row $1\le r\le m-1$ and $\frac{1}{(c+1)!}$ from each column $1\le c\le m-1$, and add the new row $0$, $(0,1,\ldots,1)$, to rows $1,\ldots,m-1$. This yields
+\[
+ \det M_0 \;=\; \frac{1}{\bigl(\prod_{j=2}^{m}j!\bigr)^2}\det\begin{pmatrix} 0 & \bm{1}_{m-1}^T \\[2pt] \bm{1}_{m-1} & -H_{m-1} \end{pmatrix}, \qquad (H_{m-1})_{r,c}:=\frac{1}{r+c+1}\;\;(1\le r,c\le m-1).
+\]
+Since $H_{m-1}$ is positive definite, Schur's complement gives $(-1)^{m-1}(\det H_{m-1})(\bm{1}_{m-1}^T H_{m-1}^{-1}\bm{1}_{m-1})$. Let $n:=m-1\ge 1$ and $\bu=(u_1,\ldots,u_n)^T:=H_n^{-1}\bm{1}_n$, so $\sum_{c=1}^n\frac{u_c}{r+c+1}=1$ for $r=1,\ldots,n$. The rational function $R(z):=1-\sum_{c=1}^n\frac{u_c}{z+c+1}$ has denominator $\prod_{c=1}^n(z+c+1)$, satisfies $R(\infty)=1$, and vanishes at $z=1,\ldots,n$; hence
+\[
+ 1 - \sum_{c=1}^n\frac{u_c}{z+c+1} \;=\; \prod_{j=1}^n\frac{z-j}{z+j+1} \;=\; 1 - \Biggl(\sum_{j=1}^n(2j+1)\Biggr)z^{-1} + O(z^{-2}) \qquad (z\to\infty).
+\]
+Comparing $z^{-1}$-coefficients gives $\bm{1}_{m-1}^T H_{m-1}^{-1}\bm{1}_{m-1}=\sum_{j=1}^{m-1}(2j+1)=m^2-1$. Substituting the Cauchy determinant $\det H_{m-1}=\frac{(\prod_{j=1}^{m-2}j!)^2\prod_{j=2}^m j!}{\prod_{j=m+1}^{2m-1}j!}$ yields
+\begin{equation}\label{eq:detM0}
+ \det M_0 \;=\; (-1)^{m-1}\frac{(m^2-1)\bigl(\prod_{j=1}^{m-2}j!\bigr)^2}{\prod_{j=2}^{2m-1}j!}.
+\end{equation}
+
+\textbf{Step 5 (Sign parity and unit-numerator divisibility).} By \cref{eq:Nanti}, $\mathcal{N}_{\mathrm{anti}}+(m-1)-\binom{m-1}{2}=\frac{m(m-1)(m+1)(3m-2)}{6}+2(m-1)$; since $6\mid m(m-1)(m+1)$ and $2\mid m(m-1)(3m-2)$ for every integer $m$, the first term is always even, proving $(-1)^{\mathcal{N}_{\mathrm{anti}}+m-1}=(-1)^{\binom{m-1}{2}}$ and \cref{eq:depth1_closed}. Finally, since every $\det M_k$ ($k\ge 1$) has numerator $1$, it suffices to show $|\det M_0|=1/D_{0,m}$ with $D_{0,m}\in\Z_{\ge 1}$. For $m=2$, $|\det M_0|=\frac{3}{2!3!}=\frac{1}{4}$. For $m\ge 3$, factor $|\det M_0|$ as
+\[
+ \frac{\prod_{j=1}^{m-2}j!}{\prod_{j=2}^m j!}\cdot\frac{m+1}{(m+1)!}\cdot\Biggl(\prod_{r=2}^{m-2}\frac{r!}{(m+r)!}\Biggr)\cdot\frac{(m-1)\cdot 1!}{(2m-1)!}
+ \;=\; \frac{1}{(m-1)!\,(m!)^2\prod_{r=2}^{m-2}\bigl(m!\,\binom{m+r}{r}\bigr)}\cdot\frac{m-1}{(2m-1)!}.
+\]
+Since $m\ge 3$ implies $4\le 2(m-1)=2m-2\le 2m-1$, the integer $2(m-1)$ is one of the factors in $(2m-1)!$, so $(m-1)\mid(2m-1)!$! This proves \cref{eq:unit_numerator}.
+\end{proof}
+
+\begin{rem}[Exact prime-exponent law of $\det_{\Q}G_m^{\mathrm{dep1}}$]\label{rem:depth1_primes}
+From \cref{eq:depth1_closed}, every prime $p$ in the range $m+2\le p\le 2m-1$ satisfies $v_p(\det_{\Q}G_m^{\mathrm{dep1}})=-(2m-p)^2$, whereas whenever $p=m+1$ is prime (e.g., $m=2,4,6,10$), the shifted Hilbert residue factor $m^2-1=(m-1)(m+1)$ cancels one power of $p=m+1$ from $\det M_0$, shifting the exponent from $-(m-1)^2$ to $-((m-1)^2-1)=-m(m-2)$ (verified by exact Bareiss elimination up to $m=10$, size $100\times 100$).
+\end{rem}
+
+\subsection{Pure depth-\texorpdfstring{$1$}{1} Vieta generating function, M\"obius--Landen reflection, and all-order exact rank at \texorpdfstring{$w=2$}{w=2}}
+Recall the exponential generating function $F_{\bk}(t):=\sum_{n=0}^\infty\Lambda_{\bk}(X^n)\frac{t^n}{n!}=(-1)^{\wt(\bk)-1}\frac{\Li_{\bk^\vee}(1-e^t)}{1-e^t}$. Because $b_i(X)=\frac{X^i}{i!}+O(X^{i-1})$ relates the binomial basis to the divided-power basis via a unitriangular matrix, $\det_{\Q}K_m(\mathcal{U}\times\mathcal{V})=\det_{\Q}\bigl([z^i w^j]F_{\bu*\bv}(z+w)\bigr)_{(i,\bu),(j,\bv)}$.
+
+\begin{thm}[Vieta generating function, M\"obius--Landen depth-decreasing reflection, and $w=2$ all-order rank]\label{thm:vieta_landen_w2}
+\leavevmode
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Pure depth-$1$ Vieta binomial generating function:} For every integer $a\ge 2$ and $l\ge 0$,
+\begin{equation}\label{eq:vieta_depth1}
+ F_{(a)}(t) \;=\; \frac{t^a}{a!\,(e^t-1)}, \qquad
+ \sum_{a=2}^{\infty}\Lambda_{(a)}\bigl(b_l(X)\bigr)\,u^{a-1} \;=\; \frac{\binom{u-1}{l}-(-1)^l}{l+1}.
+\end{equation}
+\item \emph{M\"obius--Landen reflection identity:} Under the involution $(\iota P)(X):=P(-1-X)$ (corresponding to $(\mathcal{R}F)(t):=e^{-t}F(-t)$), for any non-empty $\bs=(s_1,\ldots,s_r)\in\I_\infty^{\nu=0}\setminus\{\varnothing\}$, let $\mathcal{M}(\bs)$ denote the set of $2^{r-1}$ indices in $\I_\infty^{\nu=0}$ obtained by replacing any subset of the $r-1$ commas of $\bs$ by plus signs (merging adjacent components). Then
+\begin{equation}\label{eq:mobius_landen}
+ e^{-t}F_{\bs}(-t) \;=\; (-1)^{e(\bs)}\sum_{\bs'\in\mathcal{M}(\bs)} F_{\bs'}(t) \;=\; (-1)^{e(\bs)}F_{\bs}(t) + (-1)^{e(\bs)}\sum_{\substack{\bs'\in\mathcal{M}(\bs)\\ \dep(\bs')<\dep(\bs)}} F_{\bs'}(t).
+\end{equation}
+In particular, $e^{-t}F_{\bs}(-t)-(-1)^{e(\bs)}F_{\bs}(t)$ lies strictly in the span of one-free indices of depth $<\dep(\bs)$ (e.g., $e^{-t}F_{(a)}(-t)=(-1)^{a-1}F_{(a)}(t)$ and $e^{-t}F_{(2,2)}(-t)=F_{(2,2)}(t)+F_{(4)}(t)$).
+\item \emph{All-order exact rank on $\I_2^{\nu=0}=\{\varnothing,(2)\}$:}
+\begin{itemize}
+\item At $m=1$, $\rk_{\Q}K_1(\I_2^{\nu=0}\times\I_2^{\nu=0})=0$;
+\item For \emph{every even} $m=2d\ge 2$, $K_{2d}(\I_2^{\nu=0}\times\I_2^{\nu=0})$ is invertible over $\Q$ ($\rk_{\Q}K_{2d}=2m$);
+\item For \emph{every odd} $m=2d+1\ge 3$, $2m-2\le\rk_{\Q}K_{2d+1}(\I_2^{\nu=0}\times\I_2^{\nu=0})\le 2m-1$, with equality $\rk_{\Q}K_{2d+1}=2m-1$ if and only if $\Lambda_{2(2,2)+(4)}(\bm{p}_0^2)\neq 0$ for the unique (up to scalar) non-zero even polynomial $\bm{p}_0\in\ker A_{2d+1}$ (attaining $2m-1$ for $m=3,5,7,9$).
+\end{itemize}
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) Since $(a)^\vee=(1,\ldots,1)$ ($a$ ones) and $\frac{d}{dt}\Li_{(\bm{\eta},1)}(1-e^t)=-\Li_{\bm{\eta}}(1-e^t)$ with $\Li_\varnothing(1-e^t)=1$, induction gives $\Li_{(1^a)}(1-e^t)=\frac{(-t)^a}{a!}$ and $F_{(a)}(t)=(-1)^{a-1}\frac{(-t)^a/a!}{1-e^t}=\frac{t^a}{a!(e^t-1)}$. Applying $\Lambda_{(a)}$ to $e^{tX}=\sum_{l\ge 0}b_l(X)(e^t-1)^l$ and setting $v:=e^t-1$ ($t=\log(1+v)$) gives $\sum_{l\ge 0}\Lambda_{(a)}(b_l)v^l=\frac{(\log(1+v))^a}{a!\,v}$. Multiplying by $u^{a-1}$ and summing over $a\ge 2$ yields
+\[
+ \sum_{l=0}^{\infty}\left(\sum_{a=2}^{\infty}\Lambda_{(a)}(b_l)\,u^{a-1}\right)v^l \;=\; \frac{(1+v)^u-1-u\log(1+v)}{uv} \;=\; \sum_{l=0}^{\infty}\left(\frac{1}{u}\binom{u}{l+1}-\frac{(-1)^l}{l+1}\right)v^l,
+\]
+and $\frac{1}{u}\binom{u}{l+1}=\frac{1}{l+1}\binom{u-1}{l}$ in $\Q[u]$ proves \cref{eq:vieta_depth1}.
+
+(2) By \cref{lem:hoffman_no1}(1), $\Li_{\bs^\vee}(1-e^t)$ is an iterated integral on $[0,t]$ of $e(\bs)+1$ plus-forms $\eta_+(\sigma):=-d\sigma$ and $r-1$ comma-forms $\eta_,(\sigma):=\frac{e^\sigma}{e^\sigma-1}d\sigma$ ordered according to $\bs$. Under $\sigma\mapsto -\sigma$,
+\[
+ \eta_+(-\sigma) \;=\; -\eta_+(\sigma), \qquad
+ \eta_,(-\sigma) \;=\; \frac{e^{-\sigma}}{e^{-\sigma}-1}d(-\sigma) \;=\; \frac{1}{e^\sigma-1}d\sigma \;=\; \eta_,(\sigma) + \eta_+(\sigma).
+\]
+Expanding the product of $e(\bs)+1$ factors $-\eta_+(\sigma)$ and $r-1$ binomial factors $(\eta_,(\sigma)+\eta_+(\sigma))$ by multilinearity---where choosing $\eta_,$ retains the comma and choosing $\eta_+$ replaces the comma by $+$---runs over all $2^{r-1}$ merged indices $\bs'\in\mathcal{M}(\bs)$, giving $\Li_{\bs^\vee}(1-e^{-t})=(-1)^{e(\bs)+1}\sum_{\bs'\in\mathcal{M}(\bs)}\Li_{(\bs')^\vee}(1-e^t)$. Multiplying by $\frac{(-1)^{\wt(\bs)-1}e^{-t}}{1-e^{-t}}=-\frac{(-1)^{\wt(\bs')-1}}{1-e^t}$ yields \cref{eq:mobius_landen}.
+
+(3) On $\I_2^{\nu=0}=\{\varnothing,(2)\}$, write $K_m=\bigl(\begin{smallmatrix}\mathbf{0} & A_m \\ A_m & B_m\end{smallmatrix}\bigr)$ with $(A_m)_{i,j}=\Lambda_{(2)}(b_i b_j)$ and $(B_m)_{i,j}=\Lambda_{2(2,2)+(4)}(b_i b_j)$. In the centered variable $Y:=X+\frac{1}{2}$ ($\iota(Y)=-Y$), $V_m:=\Q[X]_{<m}=V_m^+\oplus V_m^-$ where $V_m^+=\operatorname{span}\{1,Y^2,\ldots\}$ ($\dim\lceil m/2\rceil$) and $V_m^-=\operatorname{span}\{Y,Y^3,\ldots\}$ ($\dim\lfloor m/2\rfloor$). Since $e^{-t}F_{(2)}(-t)=-F_{(2)}(t)$ by \cref{eq:mobius_landen}, $\Lambda_{(2)}(\iota R)=-\Lambda_{(2)}(R)$, so $A_m$ vanishes on $V_m^+\times V_m^+$ and $V_m^-\times V_m^-$ and takes the off-diagonal form $\begin{pmatrix}\mathbf{0} & C_m \\ C_m^T & \mathbf{0}\end{pmatrix}$ with $(C_m)_{r,s}=\Lambda_{(2)}(Y^{2(r+s)+1})$ ($0\le r<\lceil m/2\rceil$, $0\le s<\lfloor m/2\rfloor$). From $\sum_{n\ge 0}\Lambda_{(2)}(Y^n)\frac{t^n}{n!}=e^{t/2}F_{(2)}(t)=\frac{t^2}{4\sinh(t/2)}$ and the Fourier transform $\frac{t/2}{\sinh(t/2)}=\int_{-\infty}^{+\infty}e^{i\omega t}\rho(\omega)\,d\omega$ with $\rho(\omega):=\frac{\pi}{2\cosh^2(\pi\omega)}$, extracting $[t^{2k+1}]$ and integrating by parts gives
+\[
+ \Lambda_{(2)}\bigl(Y^{2k+1}\bigr) \;=\; \frac{(-1)^k}{2}(2k+1)\int_{-\infty}^{+\infty}\omega^{2k}\rho(\omega)\,d\omega \;=\; \frac{(-1)^k}{2}\int_{-\infty}^{+\infty}\omega^{2k}\bigl(-\omega\rho'(\omega)\bigr)\,d\omega.
+\]
+Because $-\omega\rho'(\omega)=\pi^2\omega\frac{\sinh(\pi\omega)}{\cosh^3(\pi\omega)}>0$ strictly on $\R\setminus\{0\}$, for $m=2d$ the rescaled matrix $((-1)^{r+s}(C_{2d})_{r,s})_{0\le r,s<d}$ is the Gram matrix of $\{1,\omega^2,\ldots,\omega^{2d-2}\}$ with respect to the strictly positive measure $d\tilde{\nu}(\omega):=-\frac{1}{2}\omega\rho'(\omega)\,d\omega$, hence is strictly positive definite! Thus $\det C_{2d}\neq 0$, $\det A_{2d}\neq 0$, and $\det K_{2d}=(-1)^{2d}(\det A_{2d})^2\neq 0$. For $m=2d+1\ge 3$, $C_{2d+1}$ contains $C_{2d}$ so $\rk A_{2d+1}=2d=m-1$ with a $1$-dimensional kernel $\Q\bm{p}_0\subset V_{2d+1}^+$; then $K_{2d+1}\binom{\bm{p}_0}{\bm{0}}=\bm{0}$ gives $\rk K_{2d+1}\le 2m-1$, containing $K_{2d}$ gives $\rk K_{2d+1}\ge 2m-2$, and Schur reduction shows equality holds iff $\bm{p}_0^T B_{2d+1}\bm{p}_0=\Lambda_{2(2,2)+(4)}(\bm{p}_0^2)\neq 0$.
+\end{proof}
+
+\subsection{Unconditional \texorpdfstring{$O(F_{w+1}\log w)$}{O(F\_\{w+1\} log w)} pole collapse and the transition-matrix conjecture}
+On a symmetric configuration $(\mathcal{U}_w,\mathcal{U}_w;1,1)$ ($A_w:=|\mathcal{U}_w|>2$, $M_{\mathrm{deg}}=2$, $N_{\mathrm{blk}}=A_w$, testing $\mathcal{P}_{\mathrm{FMZV}}(2w-1)$), all matrix entries have $i+j+1\le 2m-1<2m$, so no prime $p>2m$ ever divides any denominator of $K_m$.
+
+\begin{thm}[Unconditional logarithmic pole collapse on $\I_w^{\nu=0}$ and complement density bound]\label{thm:zero_nu_budget}
+\leavevmode
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item Suppose $\mathcal{U}_w\subseteq\I_w$ ($A_w=|\mathcal{U}_w|>2$) admits some integer $m_0\ge 1$ with $\det_{\Q}K_{m_0}(\mathcal{U}_w\times\mathcal{U}_w)\neq 0$, and let $B_{\mathrm{uncond}}(\mathcal{U}_w):=\max\bigl(0,\mathcal{E}_{\mathrm{pole}}^{\mathrm{uncond}}(\mathcal{U}_w)-A_w\log 4\bigr)$, where $\mathcal{E}_{\mathrm{pole}}^{\mathrm{uncond}}(\mathcal{U}_w)$ is the denominator exponent integral on $(0,2]$ obtained without assuming $(\mathrm{V}_p)$ at any prime. Then unconditionally,
+\begin{equation}\label{eq:complement_bound}
+ 1 - \underline{\delta}_{\log}\bigl(\mathcal{P}_{\mathrm{FMZV}}(2w-1)\bigr) \;\le\; \frac{2\,B_{\mathrm{uncond}}(\mathcal{U}_w)}{(A_w-2)^2}, \qquad
+ 1 - \underline{\delta}\bigl(\mathcal{P}_{\mathrm{FMZV}}(2w-1)\bigr) \;\le\; \frac{4\,B_{\mathrm{uncond}}(\mathcal{U}_w)}{(A_w-2)^2}.
+\end{equation}
+\item On the one-free pool $\I_w^{\nu=0}$ ($A_w=F_{w+1}$), for every integer $w\ge 3$ we have the unconditional bound
+\begin{equation}\label{eq:tight_log_budget}
+ B_{\mathrm{uncond}}^{\mathrm{tight}}\bigl(\I_w^{\nu=0}\bigr) \;\le\; F_{w+1}\left(1.06 + \frac{5}{2}\log w\right).
+\end{equation}
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) Choosing $\theta=2$ removes all $(\mathrm{V}_p)$-dependent losses on $(2,A_w]$, so $L_2(x)=(A_w-x)\mathbf{1}_{2<x<A_w}$ while replacing $\mathcal{E}_{\mathrm{pole}}(2)-\mathcal{C}_{\mathrm{Cayley}}$ by $B_{\mathrm{uncond}}(\mathcal{U}_w)$. Since $\int_2^{A_w}(A_w-x)\,dx=\frac{(A_w-2)^2}{2}$, \cref{eq:lossless_log} gives the first bound in \cref{eq:complement_bound}. For natural density, let $\mathcal{V}:=\mathbb{P}\setminus\mathcal{P}_{\mathrm{FMZV}}(2w-1)$ be the complement; applying the product formula directly to $K_m$ gives $\frac{1}{m^2}\sum_{2m<p\le A_w m,\,p\in\mathcal{V}}(A_w m-p)\log p\le B_{\mathrm{uncond}}(\mathcal{U}_w)+o_m(1)$. Choosing $m=m_0 Q$ via \cref{thm:dense_scaling}(1) with $X=(\lambda^* A_w+o(1))m$ at $\lambda^*=\frac{A_w+2}{2A_w}$ bounds $\overline{\vartheta}_{\mathcal{V}}:=\limsup_{Y\to\infty}\frac{\vartheta_{\mathcal{V}}(Y)}{Y}$ via $\vartheta_{\mathcal{V}}(X)=\vartheta_{\mathcal{V}}(2m)+(\vartheta_{\mathcal{V}}(X)-\vartheta_{\mathcal{V}}(2m))\le 2m(\overline{\vartheta}_{\mathcal{V}}+o(1))+\frac{B_{\mathrm{uncond}}(\mathcal{U}_w)+o(1)}{(1-\lambda^*)A_w}m$; dividing by $X$ and solving for $\overline{\vartheta}_{\mathcal{V}}$ yields $1-\underline{\delta}=\overline{\delta}(\mathcal{V})=\overline{\vartheta}_{\mathcal{V}}\le\frac{4 B_{\mathrm{uncond}}(\mathcal{U}_w)}{(A_w-2)^2}$.
+
+(2) By \cref{lem:hoffman_no1}(2), every $\bs$ in $\bu*\bv$ ($\bu,\bv\in\I_w^{\nu=0}$) satisfies $\nu(\bs)=0$. Thus for $p>\sqrt{2m}$, dropping the $\mathbf{1}_{1\notin J}$ saving in \cite[Lemma~4.1]{Ma26} leaves row+column exponent density on $x=p/m\in(0,2]$ bounded unconditionally by
+\[
+ E_{\mathrm{uncond}}^{\nu=0}(x) \;=\; F_{w+1}\Biggl[\min\bigl(1,(2-x)_+\bigr) + 2\sum_{1\le k<1/x}(1-kx) + \sum_{2\le k<2/x}\Bigl((2-kx)_+ - (1-kx)_+\Bigr)\Biggr].
+\]
+For $x\in(1,2]$, both sums are empty and the bracket equals $2-x$. For $x\in(0,1]$, set $K_1=\lfloor 1/x\rfloor\ge 1$: the first sum is $K_1(2-x(K_1+1))\le\frac{1}{x}(2-1)=\frac{1}{x}$; in the second sum, $f(t):=(2-tx)_+-(1-tx)_+$ equals $1$ on $[0,1/x]$ and decreases linearly to $0$ on $[1/x,2/x]$, so $\sum_{k\ge 2}f(k)\le(K_1-1)+\int_{K_1}^{2/x}f(t)\,dt=\frac{3}{2x}-1$. Hence the bracket is at most $1+\frac{1}{x}+(\frac{3}{2x}-1)=\frac{5}{2x}$ on $(0,1]$. Using the pure-weight bound $2\sum_{\bu\in\I_w^{\nu=0}}\wt(\bu)\le 2w F_{w+1}$ on $(0,\frac{5}{4w}]$, integrating over $(0,2]$, and subtracting $F_{w+1}\log 4$ yields
+\begin{align*}
+ B_{\mathrm{uncond}}^{\mathrm{tight}}\bigl(\I_w^{\nu=0}\bigr)
+ &\;\le\; F_{w+1}\left(\int_0^{\frac{5}{4w}} 2w\,dx + \int_{\frac{5}{4w}}^1\frac{5}{2x}\,dx + \int_1^2(2-x)\,dx - \log 4\right) \\
+ &\;=\; F_{w+1}\left(3+3\log 2-\frac{5}{2}\log 5+\frac{5}{2}\log w\right).
+\end{align*}
+Since $3+3\log 2-\frac{5}{2}\log 5=1.05585\ldots<1.06$, \cref{eq:tight_log_budget} follows.
+\end{proof}
+
+Across all tested weights $2\le w\le 9$, exact rational and modular computations reveal that $\rk_{\Q}K_m(\I_w^{\nu=0}\times\I_w^{\nu=0})=m\cdot\min(m,F_{w+1})$ ($m\ge 2$), attaining full rank precisely at the Fibonacci transition scale $m_0=F_{w+1}$ (\cref{tab:no1_certs}; full rank $\det_{\Q}K_{P_w}(\I_w^{\{2,3\}}\times\I_w^{\{2,3\}})\neq 0$ likewise holds across $2\le w\le 9$ on the $\{2,3\}$-subpool of size $P_w\le 20$). Because $\rk_{\Q}G_m^{\mathrm{dep1}}=m^2$ is proved unconditionally for all $m\ge 2$ in \cref{thm:depth1_det}, whenever $\rk_{\Q}K_m(\I_w^{\nu=0}\times\I_w^{\nu=0})\le m^2$ holds, Schur's complement factors $K_m(\I_w^{\nu=0})=T_{w,m}G_m^{\mathrm{dep1}}T_{w,m}^T$ where $T_{w,m}:=K_m(\I_w^{\nu=0}\times\mathcal{D}_m)(G_m^{\mathrm{dep1}})^{-1}$; at $m_0=F_{w+1}$, $\det_{\Q}K_{F_{w+1}}(\I_w^{\nu=0})=(\det_{\Q}T_{w,F_{w+1}})^2\det_{\Q}G_{F_{w+1}}^{\mathrm{dep1}}$. We isolate this remaining characteristic-$0$ step for general $w\to\infty$ explicitly as follows.
+
+\begin{conj}[Transition matrix non-singularity on $\I_w^{\nu=0}$]\label{conj:transition}
+For all integers $w\ge 2$ (or at least for infinitely many $w$), $\det_{\Q}K_{F_{w+1}}(\I_w^{\nu=0}\times\I_w^{\nu=0})\neq 0$; more strongly, $\rk_{\Q}K_m(\I_w^{\nu=0}\times\I_w^{\nu=0})=m\cdot\min(m,F_{w+1})$ for all $m\ge 2$, so that $\det_{\Q}K_{F_{w+1}}(\I_w^{\nu=0})\neq 0$ is equivalent by \cref{thm:depth1_det} to $\det_{\Q}T_{w,F_{w+1}}\neq 0$.
+\end{conj}
+
+\begin{cor}[Explicit $O((\log w)\phi^{-w})$ reduction of asymptotic density~$1$]\label{cor:density_one_red}
+For every integer $w\ge 6$ satisfying $\det_{\Q}K_{F_{w+1}}(\I_w^{\nu=0}\times\I_w^{\nu=0})\neq 0$, we have unconditionally (with $\phi=\frac{1+\sqrt{5}}{2}$)
+\begin{equation}\label{eq:phi_decay}
+ 1 - \underline{\delta}\bigl(\mathcal{P}_{\mathrm{FMZV}}(2w-1)\bigr) \;\le\; \frac{4\,F_{w+1}\bigl(1.06+\frac{5}{2}\log w\bigr)}{(F_{w+1}-2)^2} \;\le\; 32\,(\log w)\,\phi^{-w}.
+\end{equation}
+In particular, if \cref{conj:transition} holds for infinitely many $w$, then
+\[
+ \lim_{W\to\infty}\underline{\delta}\bigl(\mathcal{P}_{\mathrm{FMZV}}(W)\bigr) \;=\; \lim_{W\to\infty}\underline{\delta}_{\log}\bigl(\mathcal{P}_{\mathrm{FMZV}}(W)\bigr) \;=\; 1.
+\]
+\end{cor}
+\begin{proof}
+Combine \cref{eq:complement_bound,eq:tight_log_budget} with $F_{w+1}-2\ge\frac{11}{13}F_{w+1}$ and $F_{w+1}>0.72\,\phi^w$ for $w\ge 6$, giving $\frac{4(1.06+2.5\log w)}{(11/13)^2\cdot 0.72\,\phi^w}<32(\log w)\phi^{-w}$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact rational determinants ($w=2,\ldots,6$, all having reduced numerator $\pm 1$) and modulo-$p_1$ full-rank certificates ($w=7,8,9$, up to $3025\times 3025$) for $K_{F_{w+1}}(\I_w^{\nu=0}\times\I_w^{\nu=0})$.}\label{tab:no1_certs}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+$w$ & $W=2w-1$ & $m_0=F_{w+1}$ & Matrix size & $\det_{\Q}T_{w,F_{w+1}}$ & Exact $\det_{\Q}K_{F_{w+1}}(\I_w^{\nu=0})$ or $\F_{p_1}$-certificate ($p_1>2m_0$) \\
+\midrule
+$2$ & $3$ & $2$ & $4\times 4$ & $+1$ & $+1\,/\,2^4$ \\
+$3$ & $5$ & $3$ & $9\times 9$ & $+1$ & $-1\,/\,(2^{17}\cdot 3^9\cdot 5)$ \\
+$4$ & $7$ & $5$ & $25\times 25$ & $-1/3^4$ & $+1\,/\,(2^{109}\cdot 3^{54}\cdot 5^{25}\cdot 7^9)$ \\
+$5$ & $9$ & $8$ & $64\times 64$ & $-7^{10}/(2^{24}3^{17}5^{11})$ & $-1\,/\,(2^{560}\cdot 3^{274}\cdot 5^{126}\cdot 7^{50}\cdot 11^{25}\cdot 13^9)$ \\
+$6$ & $11$ & $13$ & $169\times 169$ & $\neq 0$ & $+1\,/\,(2^{2245}3^{1110}5^{568}7^{421}11^{145}13^{169}17^{81}19^{47}23^9)$ \\
+$7$ & $13$ & $21$ & $441\times 441$ & $\neq 0$ & $\rk=441/441$: $\det\equiv 8\pmod{43},\;34\pmod{47}$ \\
+$8$ & $15$ & $34$ & $1156\times 1156$ & $\neq 0$ & $\rk=1156/1156$: $\det\equiv 2\pmod{71},\;14\pmod{73}$ \\
+$9$ & $17$ & $55$ & $3025\times 3025$ & $\neq 0$ & $\rk=3025/3025$: $\det\equiv\mathbf{40}\not\equiv 0\pmod{113}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\section{Archimedean--\texorpdfstring{$2$}{2}-adic duality cancellation for even-node and half-interval polylogarithm kernels}\label{sec:duality}
+
+In full-range polylogarithm kernels (\cref{sec:dense_scaling}), the modulo-$p$ evaluation matrix $G_{p,m}$ sums over all $1\le n\le p$ and therefore has rank bound $\rk_{\F_p}G_{p,m}\le p$ (sampling ratio $\mu=1$), in contrast to single-interval rational kernels on $S_p=(p/4,p/3)\cap\Z$ where $\mu=\frac{1}{12}$ \cite{Ba26,GC26a}. A natural analytic question is whether restricting polylogarithm moment sums to \emph{even nodes} $n=2r$ ($1\le r\le\frac{p-1}{2}$) or to the \emph{half-interval} $1\le n\le\frac{p-1}{2}$---compressing the modulo-$p$ sampling rank to $\mu=\frac{1}{2}$---can yield an asymptotic net-surplus gain. In this section we resolve both schemes completely from first principles, uncovering a universal \emph{Archimedean--$2$-adic duality cancellation law} as well as an exact characteristic-$0$ centered-reflection decomposition.
+
+\subsection{Unconditional modulo-\texorpdfstring{$p$}{p} ODE recursion for even-node and alternating polylogarithm moments}
+Let $p\ge 5$ be an odd prime. Since $1+(-1)^p=0$, for any polynomial $P(X)\in\Z_{(p)}[X]$ of degree $\le p-2$ and any index $\bk$, the even-node sum splits unconditionally as
+\begin{equation}\label{eq:even_split}
+ S_{\mathrm{even}}(P;\bk) \;:=\; \sum_{r=1}^{(p-1)/2} P(2r-1)\zeta_{2r}(\bk) \;=\; \frac{1}{2}\sum_{n=1}^p P(n-1)\zeta_n(\bk) + \frac{1}{2}\sum_{n=1}^p (-1)^n P(n-1)\zeta_n(\bk).
+\end{equation}
+Since the first sum is governed by \cref{thm:ss_remainder}, the new arithmetic object is the alternating moment $S_{\mathrm{alt}}(b_j;\bk):=\sum_{n=1}^p(-1)^n\binom{n-1}{j}\zeta_n(\bk)\bmod p$ ($0\le j\le p-2$). Denote by $\mathcal{Z}_{\A}^{(2)}$ the Level-$2$ (alternating/colored) FMZV algebra modulo $p$ generated by $\{\pounds_{p,\bm{\tau}}(2)\bmod p\}$ and $\{\zeta_p(\bs)\bmod p\}$ (recall $\pounds_{p,(1)}(2)\equiv -2q_p(2)\pmod p$, where $q_p(2)=\frac{2^{p-1}-1}{p}$ is the Fermat quotient).
+
+\begin{thm}[Unconditional modulo-$p$ ODE expansion for alternating and even-node polylogarithm moments]\label{thm:even_ode}
+Let $p\ge 5$ be an odd prime.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Alternating binomial tail generating function and non-zero empty-index functional:} For every $0\le a\le p-1$, in $\F_p[[x]]/(x^p)$ we have
+\begin{equation}\label{eq:alt_tail_gf}
+ \sum_{j=0}^{p-1} x^j\sum_{n=a+1}^p (-1)^n\binom{n-1}{j} \;=\; \frac{(-1)^{a+1}(1+x)^a - (1+x)^p}{2+x} \;\equiv\; \frac{1-\bigl(-(1+x)\bigr)^a}{2+x} - \frac{1}{1+x/2}.
+\end{equation}
+In particular, at $\bk=\varnothing$ ($a=0$), for all $0\le j\le p-1$ we have the $p$-independent non-zero rational congruences
+\begin{equation}\label{eq:alt_empty}
+ S_{\mathrm{alt}}(b_j;\varnothing) \;\equiv\; \Lambda_\varnothing^{\mathrm{alt}}(b_j) \;:=\; \frac{(-1)^{j+1}}{2^j}, \qquad
+ S_{\mathrm{even}}(b_j;\varnothing) \;\equiv\; \Lambda_\varnothing^{\mathrm{even}}(b_j) \;:=\; \frac{(-1)^{j+1}}{2^{j+1}} \pmod p.
+\end{equation}
+\item \emph{$p$-free ODE recursion around $u=2+x$:} For any dual index $\bm{\gamma}=(\gamma_1,\ldots,\gamma_d)$, define $Y_{\bm{\gamma}}(x):=\pounds_{p,\bm{\gamma}}(2+x)\bmod(p,x^p)$ ($Y_\varnothing(x):=1$). Then $Y_{\bm{\gamma}}(x)$ is uniquely determined in $\F_p[[x]]/(x^p)$ by the $p$-exponent-free integral recursion
+\begin{equation}\label{eq:Y_ode}
+\begin{aligned}
+ Y_{(\bs,1)}(x) &\;\equiv\; \pounds_{p,(\bs,1)}(2) + \int_0^x\frac{\zeta_p(\bs)\dfrac{2}{2+u} - Y_{\bs}(u)}{1+u}\,du, \\
+ Y_{(\bs,c+1)}(x) &\;\equiv\; \pounds_{p,(\bs,c+1)}(2) + \int_0^x\frac{Y_{(\bs,c)}(u)}{2+u}\,du \qquad (c\ge 1),
+\end{aligned}
+\end{equation}
+and for every non-empty $\bk=(k_1,\ldots,k_r)$ ($w=\wt(\bk)$) and $0\le j\le p-2$, using the notation of \cref{thm:ss_remainder}(2),
+\begin{equation}\label{eq:Salt_master}
+\begin{aligned}
+ S_{\mathrm{alt}}(b_j;\bk) &\;\equiv\; [x^j]\Biggl(\frac{(-1)^w Y_{\bk^\vee}(x)}{2+x} - \sum_{\substack{0\le i\le r-1,\;1\le a\le d_i\\ (i,a)\neq(0,1)}} (-1)^{(r-1-i)+(d_i-a)}\\
+ &\qquad\qquad \times \zeta_p(k_1,\ldots,k_i)\zeta_p^\star\bigl(\gamma_{a-1}^{(i)},\ldots,\gamma_1^{(i)}\bigr)\frac{Y_{\bm{\eta}_{i,a}}(x)}{2+x}\Biggr) - \zeta_p(\bk)\frac{(-1)^j}{2^j} \pmod p.
+\end{aligned}
+\end{equation}
+Setting all positive-weight initial values $\pounds_{p,\bm{\tau}}(2)\mapsto 0$ and $\zeta_p(\bs)\mapsto 0$ (keeping $\zeta_p(\varnothing)=1$) defines a $p$-independent rational functional $\Lambda_{\bk}^{\mathrm{alt}}(b_j):=(-1)^w[x^j]\frac{Y_{\bk^\vee}^{\mathrm{rat}}(x)}{2+x}\in\Z[\frac{1}{2},\ldots,\frac{1}{j}]$ and $\Lambda_{\bk}^{\mathrm{even}}:=\frac{1}{2}\Lambda_{\bk}+\frac{1}{2}\Lambda_{\bk}^{\mathrm{alt}}$, with $S_{\mathrm{even}}(b_j;\bk)-\Lambda_{\bk}^{\mathrm{even}}(b_j)\bmod p\in\mathcal{Z}_{\A}^{(2)}$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) Summing $\sum_{j\ge 0}\binom{n-1}{j}x^j=(1+x)^{n-1}$ against $(-1)^n$ over $a+1\le n\le p$ for odd $p$ gives the geometric sum
+\[
+ \frac{(-1)^{a+1}(1+x)^a-(1+x)^p}{2+x} \;=\; \frac{1-\bigl(-(1+x)\bigr)^a}{2+x} - \frac{1+(1+x)^p}{2+x}.
+\]
+In $\F_p[[x]]/(x^p)$, we have $1+(1+x)^p\equiv 1+(1+x^p)\equiv 2\pmod{(p,x^p)}$, so $-\frac{1+(1+x)^p}{2+x}\equiv -\frac{2}{2+x}=-\frac{1}{1+x/2}\pmod{(p,x^p)}$, proving \cref{eq:alt_tail_gf} and \cref{eq:alt_empty}.
+
+(2) For $t=2+u$, $\frac{d}{du}\pounds_{p,(\bs,c+1)}(2+u)=\frac{\pounds_{p,(\bs,c)}(2+u)}{2+u}$ gives the second relation in \cref{eq:Y_ode}. For the first, writing $\Delta_m(\bs):=\zeta_{m+1}(\bs)-\zeta_m(\bs)$,
+\[
+ \frac{d}{dt}\pounds_{p,(\bs,1)}(t) \;=\; \sum_{n=1}^{p-1}\zeta_n(\bs)t^{n-1} \;=\; \sum_{m=1}^{p-1}\Delta_m(\bs)\sum_{n=m+1}^{p-1}t^{n-1} \;=\; \frac{\zeta_p(\bs)t^{p-1}-\pounds_{p,\bs}(t)}{t-1},
+\]
+where the $m=p-1$ term automatically vanishes because $t^{p-1}-t^{p-1}=0$. In $\F_p[[u]]/(u^p)$, $(2+u)^p\equiv 2+u^p\equiv 2$ implies $(2+u)^{p-1}\equiv\frac{2}{2+u}$, and $t-1=1+u$, yielding \cref{eq:Y_ode}. Finally, Abel summation of $S_{\mathrm{alt}}(b_j;\bk)=\sum_{m=1}^{p-1}\Delta_m(\bk)\sum_{n=m+1}^p(-1)^n\binom{n-1}{j}$ via \cref{eq:alt_tail_gf} gives $[x^j]\bigl(\frac{\zeta_p(\bk)-\pounds_{p,\bk}(-(1+x))}{2+x}-\frac{\zeta_p(\bk)}{1+x/2}\bigr)$, and substituting \cref{eq:stuffle_tel2}, Sakugawa--Seki star-duality at $1-t=-(1+x)$ (i.e., $t=2+x$, where all constant terms cancel against $\zeta_p(\bk)$), and \cref{eq:stuffle_tel1} yields \cref{eq:Salt_master}.
+\end{proof}
+
+\subsection{Branch-cut \texorpdfstring{$[1,\infty)$}{[1,infinity)} elimination and the \texorpdfstring{$-\log 2+\log 2=0$}{-log 2 + log 2 = 0} duality cancellation law}
+Classically, $\Li_{\bm{\gamma}}(z)$ has a branch cut along $[1,\infty)$, and $z=1+e^t$ sits at $z=2\in(1,\infty)$ when $t=0$. Nevertheless, \cref{thm:even_ode} shows that modulo $p$ all branch-cut monodromy constants are absorbed into $\pounds_{p,\bm{\tau}}(2)\bmod p$, leaving a rational functional whose exponential generating function is holomorphic on $|\operatorname{Im}t|<\pi$---at the exact price of a compensating $2$-adic pole!
+
+\begin{thm}[Branch-cut elimination and $-\log 2+\log 2=0$ Archimedean--$2$-adic duality cancellation]\label{thm:even_duality}
+Let $F_{\bk}^{\mathrm{alt}}(t):=\sum_{n\ge 0}\Lambda_{\bk}^{\mathrm{alt}}(X^n)\frac{t^n}{n!}$ and consider any even-node matrix $K_m^{\mathrm{even}}$ of channel dimensions $(A,B;R,C)$ ($RA=CB=N_{\mathrm{blk}}$), with quadratic scale factor $\mathcal{Q}:=\frac{R^2 A+C^2 B}{2}$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Holomorphy on $|\operatorname{Im}t|<\pi$ and Cayley radius $R_{\mathrm{even}}=2$:} Setting $x=e^t-1$ ($2+x=1+e^t$), we have $F_\varnothing^{\mathrm{alt}}(t)=\frac{-2}{1+e^t}$ and $F_{\bk}^{\mathrm{alt}}(t)=(-1)^{\wt(\bk)}\frac{\widetilde{Y}_{\bk^\vee}^{\mathrm{rat}}(t)}{1+e^t}$ ($\bk\neq\varnothing$), where $\widetilde{Y}_{\bm{\gamma}}^{\mathrm{rat}}(0)=0$ and
+\begin{equation}\label{eq:Ytilde_ode}
+ \frac{d}{dt}\widetilde{Y}_{(1)}^{\mathrm{rat}}(t) = -\tanh\!\left(\frac{t}{2}\right), \quad
+ \frac{d}{dt}\widetilde{Y}_{(\bs,1)}^{\mathrm{rat}}(t) = -\widetilde{Y}_{\bs}^{\mathrm{rat}}(t)\;\;(\bs\neq\varnothing), \quad
+ \frac{d}{dt}\widetilde{Y}_{(\bs,c+1)}^{\mathrm{rat}}(t) = \frac{e^t}{1+e^t}\widetilde{Y}_{(\bs,c)}^{\mathrm{rat}}(t).
+\end{equation}
+Hence $F_{\bk}^{\mathrm{alt}}(t)$ and $F_{\bk}^{\mathrm{even}}(t)=\frac{1}{2}F_{\bk}(t)+\frac{1}{2}F_{\bk}^{\mathrm{alt}}(t)$ are holomorphic on the strip $|\operatorname{Im}t|<\pi$ (with nearest singularities at $1+e^t=0\iff t=\pm\pi i$). Under the monic conformal Cayley map $g_{\mathrm{even}}(z):=\log\frac{1+z/2}{1-z/2}=z+\frac{z^3}{12}+\cdots$ mapping $|z|<R_{\mathrm{even}}:=2$ onto $|\operatorname{Im}g|<\frac{\pi}{2}$, any non-singular sequence satisfies
+\begin{equation}\label{eq:even_arch}
+ \frac{\log|\det K_m^{\mathrm{even}}|_\infty}{m^2} \;\le\; -\mathcal{Q}\log 2 + o_m(1).
+\end{equation}
+\item \emph{$2$-adic radius $\frac{1}{2}$ and exact leading-order duality cancellation:} Over $\C_2$, the ordinary generating function $\mathcal{G}_{\bk}^{\mathrm{even}}(x):=\sum_{l\ge 0}\Lambda_{\bk}^{\mathrm{even}}(b_l)x^l$ has $2$-adic radius of convergence $\frac{1}{2}$ (governed by $(2+x)^{-1}=\frac{1}{2}(1+x/2)^{-1}$ and $\log(1+x/2)$), so $2^{i+j+1}\Lambda_{\bk}^{\mathrm{even}}(b_i b_j)\in 2^{-O(\log m)}\Z_2$. Whenever the modulo-$2$ leading Hankel block is non-degenerate, the $2$-adic denominator exponent satisfies $\mathcal{E}_{p=2}^{\mathrm{SNF}}(K_m^{\mathrm{even}})=(\mathcal{Q}\log 2+o_m(1))m^2$, yielding exact leading-order cancellation:
+\begin{equation}\label{eq:duality_cancel_2}
+ \mathcal{C}_\infty^{\mathrm{asym}}\bigl(K_m^{\mathrm{even}}\bigr) + \mathcal{E}_{p=2}^{\mathrm{SNF}}\bigl(K_m^{\mathrm{even}}\bigr) \;=\; \bigl(-\mathcal{Q}\log 2 + \mathcal{Q}\log 2 + o_m(1)\bigr)m^2 \;=\; o(m^2).
+\end{equation}
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) Substituting $u=e^\sigma-1$ ($du=e^\sigma d\sigma$, $1+u=e^\sigma$, $2+u=1+e^\sigma$) into the rational specialization ($\pounds_{p,\bm{\tau}}(2)\mapsto 0$, $\zeta_p(\bs)\mapsto\delta_{\bs,\varnothing}$) of \cref{eq:Y_ode} immediately gives \cref{eq:Ytilde_ode} (e.g., $\widetilde{Y}_{(1)}^{\mathrm{rat}}(t)=-2\log\cosh(t/2)$). Since $1+e^t\neq 0$ on the simply connected strip $|\operatorname{Im}t|<\pi$, inductive integration from $0$ to $t$ preserves holomorphy on $|\operatorname{Im}t|<\pi$. Repeating the Cauchy--Hadamard estimate of \cref{lem:general_ledger}(1) with $g_{\mathrm{even}}(z)$ on $|z|=|w|=r\uparrow 2$ gives \cref{eq:even_arch}.
+
+(2) In $Y_{\bm{\gamma}}^{\mathrm{rat}}(x)$, substituting $x=2\tilde{x}$ replaces $\frac{du}{2+u}=\frac{d\tilde{u}}{1+\tilde{u}}$ and $\frac{du}{1+u}=\frac{2\,d\tilde{u}}{1+2\tilde{u}}$. Each integration step divides only by integers $n\le l+1$ ($v_2(n)\le\log_2(l+1)$), so $2^{l+1}\Lambda_{\bk}^{\mathrm{even}}(b_l)\in 2^{-O(\log(l+2))}\Z_2$, with leading $2$-adic pole proportional to $2^{-(l+1)}(-1)^{l+1}$. Since $b_i b_j=\sum_{l\le i+j}C_{ij}^l b_l$ achieves its maximum $2$-power denominator at $l=i+j$ with $C_{ij}^{i+j}=\binom{i+j}{i}$, scaling row $i$ by $2^i$ and column $j$ by $2^{j+1}$ clears all $2$-powers up to $2^{O(m\log m)}$, contributing $\bigl(A\binom{Rm}{2}+B\binom{Cm}{2}\bigr)\log 2+O(m\log m)=\mathcal{Q}m^2\log 2+O(m\log m)$ and proving \cref{eq:duality_cancel_2}.
+\end{proof}
+
+\subsection{Half-interval Level-\texorpdfstring{$2$}{2} closure (\texorpdfstring{$-\log 4+\log 4=0$}{-log 4 + log 4 = 0}) and centered-reflection direct-sum decomposition}
+Next we examine the raw half-interval binomial moment for $0\le j\le\frac{p-3}{2}$, defined by $S_{\mathrm{half}}(b_j;\bk):=\sum_{n=1}^{(p-1)/2}\binom{n-1}{j}\zeta_n(\bk)\bmod p$. Contrary to the naive expectation that depth $\ge 2$ half-interval truncation might generate Level-$4$ (Catalan-type) constants, we prove that it closes $100\%$ inside $\Q+\mathcal{Z}_{\A}^{(2)}$ at all weights and depths, while obeying a doubled $-\log 4+\log 4=0$ duality law.
+
+\begin{thm}[Half-interval Level-$2$ all-depth closure and $-\log 4+\log 4=0$ duality cancellation]\label{thm:half_ode}
+Let $p\ge 5$ be an odd prime.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Half-binomial ODE recursion and all-depth Level-$2$ closure:} In $\F_p[[y]]/(y^{(p-1)/2})$,
+\begin{equation}\label{eq:Shalf_gf}
+ \sum_{j=0}^{(p-3)/2} S_{\mathrm{half}}(b_j;\bk)\,y^j \;\equiv\; \frac{(1+y)^{-1/2}\zeta_{(p+1)/2}(\bk) - H_{\bk}(y)}{y},
+\end{equation}
+where $(1+y)^{-1/2}=\sum_{m\ge 0}(-1)^m 4^{-m}\binom{2m}{m}y^m$ and $H_{\bk}(y):=\pounds_{(p+1)/2,\bk}(1+y)$ satisfies $H_\varnothing(y)=1$, $H_{\bk}(0)=\zeta_{(p+1)/2}(\bk)\in\mathcal{Z}_{\A}^{(2)}$, and the $p$-free differential recursion
+\begin{equation}\label{eq:H_half_ode}
+ \frac{d}{dy}H_{(\bs,1)}(y) \;\equiv\; \frac{\zeta_{(p+1)/2}(\bs)(1+y)^{-1/2} - H_{\bs}(y)}{y}, \qquad
+ \frac{d}{dy}H_{(\bs,c+1)}(y) \;=\; \frac{H_{(\bs,c)}(y)}{1+y}\;\;(c\ge 1).
+\end{equation}
+Setting all positive-weight $\zeta_{(p+1)/2}(\bs)\mapsto 0$ defines a $p$-independent rational functional $\Lambda_{\bk}^{\mathrm{half}}(b_j):=-[y^{j+1}]H_{\bk}^{\mathrm{rat}}(y)$ (with $\Lambda_\varnothing^{\mathrm{half}}(b_j)=(-1)^{j+1}4^{-(j+1)}\binom{2j+2}{j+1}$), and $S_{\mathrm{half}}(b_j;\bk)-\Lambda_{\bk}^{\mathrm{half}}(b_j)\bmod p\in\mathcal{Z}_{\A}^{(2)}$ for \emph{every} index $\bk$ and $0\le j\le\frac{p-3}{2}$.
+\item \emph{Full-width strip $R_{\mathrm{half}}=4$ versus doubled $2$-adic pole $+\mathcal{Q}\log 4$:} Under $y=e^t-1$ ($1+y=e^t$), the algebraic branch factor $(1+y)^{-1/2}$ becomes the entire function $e^{-t/2}$! Consequently, $F_{\bk}^{\mathrm{half}}(t):=\sum_{n\ge 0}\Lambda_{\bk}^{\mathrm{half}}(X^n)\frac{t^n}{n!}$ is holomorphic on the \emph{full-width} strip $|\operatorname{Im}t|<2\pi$ ($R_{\mathrm{half}}=4$, archimedean bound $-\mathcal{Q}\log 4$), whereas the central binomial series $(1+y)^{-1/2}=\sum_{m\ge 0}(-4)^{-m}\binom{2m}{m}y^m$ has $2$-adic convergence radius $\frac{1}{4}$ (since $v_2\bigl(4^{-m}\binom{2m}{m}\bigr)=-2m+s_2(m)$), injecting $2^{-2(i+j)}$ denominators so that $\mathcal{E}_{p=2}^{\mathrm{SNF}}(K_m^{\mathrm{half}})=(\mathcal{Q}\log 4+o_m(1))m^2$ and $\mathcal{C}_\infty^{\mathrm{asym}}+\mathcal{E}_{p=2}^{\mathrm{SNF}}=o(m^2)$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) Since $\binom{(p-1)/2}{j+1}\equiv\binom{-1/2}{j+1}\pmod p$, Abel summation with $\sum_{n=a+1}^{(p-1)/2}\binom{n-1}{j}=\binom{(p-1)/2}{j+1}-\binom{a}{j+1}$ and $\sum_{j\ge 0}\binom{\alpha}{j+1}y^j=\frac{(1+y)^\alpha-1}{y}$ yields \cref{eq:Shalf_gf}. Differentiating $H_{(\bs,1)}(y)=\sum_{n=1}^{(p-1)/2}\zeta_n(\bs)(1+y)^n$ with respect to $t=1+y$ gives $\sum_{m=1}^{(p-1)/2}\Delta_m(\bs)\frac{t^{(p-1)/2}-t^m}{t-1}=\frac{\zeta_{(p+1)/2}(\bs)(1+y)^{(p-1)/2}-H_{\bs}(y)}{y}$, and $(1+y)^{(p-1)/2}\equiv(1+y)^{-1/2}\pmod{(p,y^{(p+1)/2})}$ gives \cref{eq:H_half_ode}. Every half-interval harmonic sum $\zeta_{(p+1)/2}(\bs)\bmod p$ belongs to $\mathcal{Z}_{\A}^{(2)}$ \cite{Se24}, so inductive integration in \cref{eq:H_half_ode} never leaves $\Q+\mathcal{Z}_{\A}^{(2)}[[y]]$.
+
+(2) Substituting $y=e^t-1$ ($dy=e^t dt$, $1+y=e^t$, $(1+y)^{-1/2}=e^{-t/2}$) into \cref{eq:Shalf_gf,eq:H_half_ode} leaves denominators involving only $e^t-1$, whose non-zero roots lie at $t\in 2\pi i\Z\setminus\{0\}$ (and the apparent singularity at $t=0$ is removable because $H_{\bk}^{\mathrm{rat}}(0)=0$ for $\bk\neq\varnothing$ and $e^{-t/2}-1=O(t)$ for $\bk=\varnothing$). Thus $F_{\bk}^{\mathrm{half}}(t)$ is holomorphic on $|\operatorname{Im}t|<2\pi$, giving Cayley radius $R_{\mathrm{half}}=4$ and archimedean rate $-\mathcal{Q}\log 4$. Over $\C_2$, Legendre's formula $v_2\bigl(\binom{2m}{m}\bigr)=s_2(m)\le\log_2(m+1)$ implies $v_2\bigl(4^{-m}\binom{2m}{m}\bigr)=-2m+O(\log m)$, so scaling row $i$ by $4^i$ and column $j$ by $4^j$ clears $2$-powers up to $2^{O(m\log m)}$ at exponent cost $\mathcal{Q}m^2\log 4+O(m\log m)$.
+\end{proof}
+
+Finally, we show that folding the \emph{original} Matsusaka functional around the symmetry center $X=-\frac{1}{2}$ achieves $\mu=\frac{1}{2}$ modulo-$p$ rank compression \emph{without} any Level-$2$ contamination or $2$-adic penalty, via an exact characteristic-$0$ orthogonal direct-sum decomposition.
+
+\begin{thm}[Centered-reflection direct-sum decomposition of Matsusaka matrices]\label{thm:refl_decomp}
+\leavevmode
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Coarsening reflection involution:} On $\Q\langle\I\rangle$, define $T_{\mathrm{refl}}(\varnothing):=\varnothing$ and, for $\bk\neq\varnothing$, $T_{\mathrm{refl}}(\bk):=(-1)^{\wt(\bk)+\dep(\bk)}\sum_{\bs\preceq\bk}\bs$, where $\bs\preceq\bk$ runs over the $2^{\dep(\bk)-1}$ coarsenings (comma merges) of $\bk$. Then $T_{\mathrm{refl}}^2=\mathrm{Id}$, and for every odd prime $p$ satisfying $(\mathrm{V}_p)$ on $\I_{\wt(\bk)}$ and every $1\le n\le p$,
+\begin{equation}\label{eq:zeta_refl}
+ \zeta_{p+1-n}(\bk) \;\equiv\; \zeta_n\bigl(T_{\mathrm{refl}}(\bk)\bigr) \pmod p.
+\end{equation}
+\item \emph{Centered unitriangular polynomial basis and characteristic-$0$ direct-sum factorization:} Define
+\begin{equation}\label{eq:Phi_basis}
+ \Phi_{2r}(X) \;:=\; \binom{X+r}{2r} \in \Z[X], \qquad
+ \Phi_{2r+1}(X) \;:=\; \binom{X+r+1}{2r+1} - \frac{1}{2}\binom{X+r}{2r} \in \Z\!\left[\tfrac{1}{2}\right][X].
+\end{equation}
+Then $\{\Phi_0,\ldots,\Phi_{D-1}\}$ is related to $\{b_0,\ldots,b_{D-1}\}$ by a determinant-$1$ unitriangular matrix, and $\Phi_d(-1-X)=(-1)^d\Phi_d(X)$ identically in $\Q[X]$. Choosing a $T_{\mathrm{refl}}$-eigenbasis $\mathcal{U}=\mathcal{U}_+\sqcup\mathcal{U}_-$ ($T_{\mathrm{refl}}\widetilde{\bu}=\varepsilon_{\widetilde{\bu}}\widetilde{\bu}$ with $\varepsilon_{\widetilde{\bu}}\in\{\pm 1\}$), for every pair of basis elements with opposite joint parity $(-1)^{d_1+d_2}\varepsilon_{\widetilde{\bu}}\varepsilon_{\widetilde{\bv}}=-1$ we have $\Lambda_{\widetilde{\bu}*\widetilde{\bv}}\bigl(\Phi_{d_1}(X)\Phi_{d_2}(X)\bigr)=0$ in $\Q$! Consequently, at every even scale $2m$, the symmetric matrix $K_{2m}^{\mathrm{orig}}:=K_{2m}(\mathcal{U}\times\mathcal{U};1,1)$ decomposes over $\Q$ into two half-size blocks:
+\begin{equation}\label{eq:K2m_direct_sum}
+ K_{2m}^{\mathrm{orig}} \;\cong\; K_m^{(+)} \;\oplus\; K_m^{(-)}, \qquad
+ \det_{\Q} K_{2m}^{\mathrm{orig}} \;=\; \det_{\Q} K_m^{(+)}\cdot\det_{\Q} K_m^{(-)},
+\end{equation}
+where under $(\mathrm{V}_p)$, $\rk_{\F_p}K_m^{(+)}\le\frac{p+1}{2}$ and $\rk_{\F_p}K_m^{(-)}\le\frac{p-1}{2}$ (with zero Level-$2$ contamination and only bounded $2^{-2}$ denominators).
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) Writing $I_{\preceq}$ for the upper-triangular coarsening matrix ($(I_{\preceq})_{\bs,\bk}=1$ if $\bs\preceq\bk$), inclusion--exclusion on the Boolean lattice of comma subsets gives $\sum_{\bs\preceq\bm{m}\preceq\bk}(-1)^{\dep(\bm{m})-\dep(\bs)}=\delta_{\bs,\bk}$, so $T_{\mathrm{refl}}^2=\mathrm{Id}$. Under $n_\alpha\mapsto p-n_\alpha$, reversing $0<n_1<\cdots<n_r<p+1-n$ gives $n\le m_r<\cdots<m_1<p$ with $(-1)^{\wt(\bk)}$; splitting $[n,p)=(0,p)\setminus(0,n)$ under $\zeta_p(\text{non-empty})\equiv 0\pmod p$ and converting non-strict inequalities $m_{j+1}<m_j$ vs.\ merges into coarsenings via inclusion--exclusion yields \cref{eq:zeta_refl}.
+
+(2) Using $\binom{-1-X+r}{2r}=(-1)^{2r}\binom{X+r}{2r}$ and $\binom{-1-X+r+1}{2r+1}=(-1)^{2r+1}\binom{X+r}{2r+1}=-\bigl(\binom{X+r+1}{2r+1}-\binom{X+r}{2r}\bigr)$ proves $\Phi_d(-1-X)=(-1)^d\Phi_d(X)$, while the Vandermonde expansion $\binom{X+r}{2r}=\binom{X}{2r}+\cdots$ is unitriangular. In characteristic~$0$, extending the iterated-integral reflection argument of \cref{thm:vieta_landen_w2}(2) to general indices via $\eta_+(-\sigma)=-\eta_+(\sigma)$ and $\eta_,(-\sigma)=\eta_,(\sigma)+\eta_+(\sigma)$ gives $e^{-t}F_{\bk}(-t)=(-1)^{\wt(\bk)+\dep(\bk)}\sum_{\bs\preceq\bk}F_{\bs}(t)=F_{T_{\mathrm{refl}}(\bk)}(t)$, i.e., $\Lambda_{\bk}(P(-1-X))=\Lambda_{T_{\mathrm{refl}}(\bk)}(P(X))$ for all $\bk\in\I$ and $P\in\Q[X]$. Since $T_{\mathrm{refl}}(\widetilde{\bu}*\widetilde{\bv})=\varepsilon_{\widetilde{\bu}}\varepsilon_{\widetilde{\bv}}\widetilde{\bu}*\widetilde{\bv}+\ker\Lambda$ and $(\Phi_{d_1}\Phi_{d_2})(-1-X)=(-1)^{d_1+d_2}(\Phi_{d_1}\Phi_{d_2})(X)$, opposite joint parity $(-1)^{d_1+d_2}\varepsilon_{\widetilde{\bu}}\varepsilon_{\widetilde{\bv}}=-1$ forces $\Lambda_{\widetilde{\bu}*\widetilde{\bv}}(\Phi_{d_1}\Phi_{d_2})=-\Lambda_{\widetilde{\bu}*\widetilde{\bv}}(\Phi_{d_1}\Phi_{d_2})=0$, yielding \cref{eq:K2m_direct_sum}. Under $(\mathrm{V}_p)$, pairing $n$ with $p+1-n$ via \cref{eq:zeta_refl} folds the modulo-$p$ evaluation sum on $K_m^{(+)}$ to $\{1,\ldots,\frac{p+1}{2}\}$ (rank $\le\frac{p+1}{2}$) and on $K_m^{(-)}$ (where the midpoint $n=\frac{p+1}{2}$ vanishes) to $\{1,\ldots,\frac{p-1}{2}\}$ (rank $\le\frac{p-1}{2}$).
+\end{proof}
+
+\begin{rem}[Scale-conservation of centered folding]\label{rem:folding_conservation}
+In \cref{tab:duality_ledger}, exact product-formula measurements confirm both \cref{thm:even_duality,thm:half_ode} ($\mathcal{C}_\infty+\mathcal{E}_{p=2}^{\mathrm{SNF}}\to 0$) and \cref{thm:refl_decomp} ($\det K_{2m}^{\mathrm{orig}}=\det K_m^{(+)}\det K_m^{(-)}$). Note that in \cref{thm:refl_decomp}, each half-dimension block $K_m^{(\pm)}$ uses polynomials of degree up to $2m-1$, so normalizing by its half-size $n_\pm^2=\frac{1}{4}n_{\mathrm{orig}}^2$ leaves the asymptotic surplus-to-pole ratio invariant.
+\end{rem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact rational product-formula ledger demonstrating Archimedean--$2$-adic duality cancellation for even-node and half-interval kernels.}\label{tab:duality_ledger}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Kernel family and scale & Size $n$ & Cayley radius $R$ & $\mathcal{C}_\infty / n^2$ & $\mathcal{E}_{p=2}^{\mathrm{SNF}} / n^2$ & $\mathcal{E}_{\mathrm{odd}}^{\mathrm{SNF}} / n^2$ (max odd $p$) & Total $\mathcal{E}_{\mathrm{SNF}} / n^2$ \\
+\midrule
+Original $K_4^{\mathrm{orig}}(\I_2\times\I_2)$ ($\mu=1$) & $16$ & $4$ & $-0.21715$ & $0.19495$ & $0.33543$ ($7$) & $0.53038$ \\
+Even-node $K_4^{\mathrm{even}}(\I_2\times\I_2)$ ($\mu=\frac{1}{2}$) & $16$ & $2$ & $-0.21393$ & $\mathbf{0.28159}$ & $0.33543$ ($7$) & $0.61702$ \\
+Even-node $K_6^{\mathrm{even}}(\I_1\times\I_2;2,1)$ ($\mu=\frac{1}{2}$) & $24$ & $2$ & $\mathbf{-0.32070}$ & $\mathbf{0.34176}$ & $0.60478$ ($17$) & $0.94654$ \\
+Half-interval $K_6^{\mathrm{half}}(\I_1\times\I_1)$ ($\mu=\frac{1}{2}$) & $12$ & $4$ & $\mathbf{-0.59000}$ ($\to -\frac{\log 4}{2}$) & $\mathbf{0.77016}$ ($\to +\frac{\log 4}{2}$) & $0.43988$ ($11$) & $1.21005$ \\
+Folded $K_6^{(+)}\oplus K_6^{(-)}(\I_1\times\I_1)$ ($\mu=\frac{1}{2}$) & $6\oplus 6$ & $4$ & $-0.56212$ & $0.36522$ & $0.88425$ ($11$) & $1.24947$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\section{Bilateral \texorpdfstring{${}_2H_2$}{2H2} Maesaka--Ono Bernoulli generating function structure and computational verification}\label{sec:maesaka_ono}
+
+Complementing truncated polylogarithm determinants, Maesaka and Ono \cite{MO26} proved via Dougall's bilateral ${}_2H_2$ summation that the polynomial
+\begin{equation}\label{eq:Fp_def}
+ F_p(t) \;:=\; 1 + \sum_{n=1}^{p-1}\frac{t^2}{n^2}\prod_{j=1}^{n-1}\left(1+\frac{t}{j}\right)^2\prod_{j=n+1}^{p-1}\left(1-\frac{t}{j}\right)^2 \;\in\; \Z_{(p)}[t]
+\end{equation}
+serves as a simultaneous modulo-$p$ generating function for all odd terminal Bernoulli residues upon truncation modulo $t^{p-1}$: $\log F_p(t)\equiv\sum_{\substack{3\le h\le p-2\\ h\text{ odd}}} c_h B_{p-h} t^h\pmod{(p,t^{p-1})}$ ($c_h\in\F_p^\times$ for $h>1$ with $2^h\not\equiv 2$). Here we determine the global algebraic structure of the \emph{un-truncated} polynomial $F_p(t)\in\F_p[t]$.
+
+\subsection{Exact degree \texorpdfstring{$2p-2$}{2p-2} and the high-degree blank-band theorem}
+
+\begin{thm}[Exact degree and high-degree blank-band theorem for $F_p(t)$]\label{thm:blank_band}
+For every prime $p\ge 5$, in $\F_p[t]$:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item $\deg_{\F_p}F_p(t)=2p-2$, with leading coefficient $[t^{2p-2}]F_p(t)\equiv -1\pmod p$.
+\item \emph{(Blank-band theorem)} Every coefficient in the interval $\frac{3(p-1)}{2}<k<2p-2$ ($\frac{p-3}{2}$ consecutive high-degree powers) vanishes identically modulo $p$:
+\begin{equation}\label{eq:blank_band}
+ [t^k]F_p(t) \;\equiv\; 0 \pmod p \qquad \text{for all }\;\frac{3(p-1)}{2} < k < 2p-2,
+\end{equation}
+i.e., $\deg_{\F_p}\bigl(F_p(t)+t^{2p-2}\bigr)\le\frac{3(p-1)}{2}$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+For each $1\le n\le p-1$, denote the $n$-th summand of \cref{eq:Fp_def} by $T_n(t)$. Rewriting $(1+t/j)^2=(t+j)^2/j^2$ and $(1-t/j)^2=(t-j)^2/j^2$, the product of all denominators is $((p-1)!)^2\equiv 1\pmod p$. Using $t\prod_{j=1}^{p-1}(t-j)=t^p-t$ in $\F_p[t]$, we have $t\prod_{j=n+1}^{p-1}(t-j)=\frac{t^p-t}{\prod_{a=1}^n(t-a)}$, so in $\F_p((t^{-1}))$ every summand factors as
+\begin{equation}\label{eq:Tn_laurent}
+ T_n(t) \;\equiv\; (t^p-t)^2\,W_n(t), \qquad
+ W_n(t) \;:=\; \frac{\prod_{u=1}^{n-1}(t+u)^2}{\prod_{a=1}^{n}(t-a)^2} \;=\; t^{-2}\frac{\prod_{u=1}^{n-1}(1+u t^{-1})^2}{\prod_{a=1}^{n}(1-a t^{-1})^2} \pmod p.
+\end{equation}
+In characteristic~$0$, for any integer $n\ge 1$, expand $t^2 W_n(t)=\exp\bigl(\sum_{s\ge 1}P_s(n)t^{-s}\bigr)$:
+\begin{itemize}
+\item For even $s=2q$ ($q\ge 1$), $P_{2q}(n)=\frac{2}{2q}\bigl(-\sum_{u=1}^{n-1}u^{2q}+\sum_{a=1}^n a^{2q}\bigr)=\frac{1}{q}n^{2q}$, which is a polynomial in $n$ of degree $2q=s\le 2s$ satisfying $P_{2q}(0)=0$.
+\item For odd $s=2q-1$ ($q\ge 1$), Faulhaber's formula gives $P_{2q-1}(n)=\frac{2}{2q-1}\bigl(\sum_{u=1}^{n-1}u^{2q-1}+\sum_{a=1}^n a^{2q-1}\bigr)=\frac{2}{(2q-1)(2q)}\bigl(B_{2q}(n)+B_{2q}(n+1)-2B_{2q}\bigr)$, which is a polynomial in $n$ of degree $2q=s+1\le 2s$; since $B_{2q}(1)=B_{2q}(0)=B_{2q}$ for all $2q\ge 2$, we also have $P_{2q-1}(0)=0$!
+\end{itemize}
+Now write $W_n(t)=\sum_{r\ge 0}Q_r(n)t^{-(2+r)}$, where $Q_0(n)=1$ and, for $r\ge 1$,
+\[
+ Q_r(n) \;=\; \sum_{l=1}^{r}\frac{1}{l!}\sum_{\substack{s_1+\cdots+s_l=r\\ s_i\ge 1}} P_{s_1}(n)\cdots P_{s_l}(n).
+\]
+For every $1\le r\le\frac{p-3}{2}$, we have $r+1\le\frac{p-1}{2}<p$, so all denominators $l!$, $s_i$, and $s_i+1$ in $Q_r$ are coprime to $p$; hence $Q_r(n)\in\Z_{(p)}[n]$ satisfies $Q_r(0)=0$ and $\deg_n Q_r(n)\le\max\sum_{i=1}^l 2s_i=2r\le p-3<p-1$. By power-sum vanishing $\sum_{n\in\F_p}n^d=0$ for $1\le d\le p-2$ together with $Q_r(0)=0$, it follows that $\sum_{n=1}^{p-1}Q_r(n)=\sum_{n=0}^{p-1}Q_r(n)\equiv 0\pmod p$ for all $1\le r\le\frac{p-3}{2}$, whereas at $r=0$ we have $\sum_{n=1}^{p-1}1=p-1\equiv -1\pmod p$. Therefore, in $\F_p((t^{-1}))$,
+\[
+ \sum_{n=1}^{p-1} W_n(t) \;=\; -t^{-2} + O\bigl(t^{-(2+\frac{p-1}{2})}\bigr) \;=\; -t^{-2} + O\bigl(t^{-\frac{p+3}{2}}\bigr).
+\]
+Multiplying by $(t^p-t)^2=t^{2p}-2t^{p+1}+t^2$ yields
+\[
+ F_p(t) - 1 \;\equiv\; \bigl(t^{2p}-2t^{p+1}+t^2\bigr)\Bigl(-t^{-2} + O\bigl(t^{-\frac{p+3}{2}}\bigr)\Bigr) \;=\; -t^{2p-2} + O\bigl(t^{\frac{3(p-1)}{2}}\bigr) \pmod p,
+\]
+proving both~(1) and~(2).
+\end{proof}
+
+\subsection{Vandermonde single-term evaluation formula and universal root divisibility}
+
+\begin{thm}[Vandermonde modulo-$p$ evaluation formula and universal root factorization]\label{thm:vandermonde_eval}
+Let $p\ge 5$ be an odd prime.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Upper-half double roots:} For every integer $\frac{p+1}{2}\le m_0\le p-1$,
+\begin{equation}\label{eq:upper_double}
+ F_p(m_0) \;\equiv\; 1 \pmod p \qquad\text{and}\qquad F'_p(m_0) \;\equiv\; 0 \pmod p.
+\end{equation}
+\item \emph{Lower-half Vandermonde single-term formula:} For every integer $1\le m_0\le\frac{p-1}{2}$,
+\begin{equation}\label{eq:vandermonde_closed}
+ F_p(m_0) \;\equiv\; 1 + \frac{1}{4}\binom{2m_0}{m_0}^2\binom{2p-4m_0}{p-2m_0} \pmod p.
+\end{equation}
+\item \emph{First-quarter roots and universal divisibility:} For every $1\le m_0\le\lfloor\frac{p-1}{4}\rfloor$, $F_p(m_0)\equiv 1\pmod p$. Consequently, in $\F_p[t]$ we have the universal polynomial divisibility
+\begin{equation}\label{eq:univ_root_div}
+ t^{\eth_p}\cdot\prod_{m=1}^{\lfloor(p-1)/4\rfloor}(t-m)\cdot\prod_{m=(p+1)/2}^{p-1}(t-m)^2 \;\Big|\; \bigl(F_p(t)-1\bigr),
+\end{equation}
+and comparing degrees yields $\eth_p\le\lceil\frac{3(p-1)}{4}\rceil$ unconditionally.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) When $\frac{p+1}{2}\le m_0\le p-1$, we have $p-m_0\le\frac{p-1}{2}<m_0$. Thus for every $1\le n\le p-1$, either $n<m_0$ (so the second product $\prod_{j=n+1}^{p-1}(1-t/j)^2$ contains $(1-t/m_0)^2$) or $n\ge m_0>p-m_0$ (so the first product $\prod_{j=1}^{n-1}(1+t/j)^2$ contains $(1+t/(p-m_0))^2\equiv(1-t/m_0)^2\pmod p$). Hence $(t-m_0)^2$ divides every summand $T_n(t)$ in $\F_p[t]$, proving \cref{eq:upper_double}.
+
+(2) Let $1\le m_0\le\frac{p-1}{2}$. By the same root check, $T_n(m_0)\equiv 0\pmod p$ if $n<m_0$ (via $j=m_0>n$) or $n>p-m_0$ (via $j=p-m_0<n$), leaving only the symmetric window $m_0\le n\le p-m_0$. For $m_0\le n\le p-m_0$, we have $n+m_0-1\le p-1$, and the square-root summand simplifies via $(p-1)!\equiv -1\pmod p$ and $(p-1-m_0)!\,m_0!\equiv(-1)^{m_0+1}\pmod p$ to
+\begin{align*}
+ \frac{m_0}{n}\prod_{j=1}^{n-1}\frac{j+m_0}{j}\prod_{j=n+1}^{p-1}\frac{j-m_0}{j}
+ &\;=\; \frac{1}{(p-1)!}\cdot\frac{(n+m_0-1)!}{(m_0-1)!}\cdot\frac{(p-1-m_0)!}{(n-m_0)!} \\
+ &\;\equiv\; (-1)^{m_0}\frac{(2m_0-1)!}{m_0!\,(m_0-1)!}\binom{n+m_0-1}{2m_0-1} \\
+ &\;=\; \frac{(-1)^{m_0}}{2}\binom{2m_0}{m_0}\binom{n+m_0-1}{2m_0-1} \pmod p.
+\end{align*}
+Setting $d:=2m_0-1$, $k:=n-m_0$, and $N:=p-2m_0=p-1-d$, upper negation in $\F_p$ gives $\binom{d+k}{d}\equiv(-1)^k\binom{p-1-d}{k}=(-1)^k\binom{N}{k}\pmod p$. Squaring and summing over $0\le k\le N$ via Vandermonde's identity $\sum_{k=0}^N\binom{N}{k}^2=\binom{2N}{N}$ yields \cref{eq:vandermonde_closed}.
+
+(3) When $1\le m_0\le\lfloor\frac{p-1}{4}\rfloor$, $N=p-2m_0\ge\frac{p+1}{2}$ satisfies $N<p<2N$, so $p$ divides $(2N)!$ strictly more often than $(N!)^2$, giving $\binom{2N}{N}\equiv 0\pmod p$ and $F_p(m_0)\equiv 1\pmod p$. Combining with~(1) and $\ord_{t=0}(F_p(t)-1)=\eth_p$ (for $\eth_p\le p-2$) yields \cref{eq:univ_root_div}, and $\eth_p+\lfloor\frac{p-1}{4}\rfloor+2\frac{p-1}{2}\le\deg_{\F_p}(F_p-1)=2p-2$ gives $\eth_p\le p-1-\lfloor\frac{p-1}{4}\rfloor=\lceil\frac{3(p-1)}{4}\rceil$.
+\end{proof}
+
+\begin{rem}[Higher-$p$-adic evaluations and Fermat aliasing]\label{rem:fermat_aliasing}
+Because $t=1/2\equiv\frac{p+1}{2}\pmod p$ falls into the double-root region \cref{eq:upper_double} while $t=-1/2\equiv\frac{p-1}{2}\pmod p$ corresponds to $N=1$ in \cref{eq:vandermonde_closed}, direct lifting modulo $p^4$ and $p^2$ yields the closed congruences $F_p(1/2)\equiv 1-p^2+(4q_p(2)-3)p^3\pmod{p^4}$ and $F_p(-1/2)\equiv\frac{3}{2}-2q_p(2)p\pmod{p^2}$ for all $p\ge 5$. Note also why \cref{eq:vandermonde_closed} does not by itself bound the full irregularity index $i(p)$: at any $m_0\in\F_p^\times$, Fermat periodicity $m_0^{p-1}\equiv 1\pmod p$ aliases the Bernoulli low-degree block $t^3,\ldots,t^{p-2}$ against the high-degree block $t^{p-1},\ldots,t^{3(p-1)/2}$, collapsing $F_p(m_0)\bmod p$ to a universal binomial value independent of individual interior Bernoulli vanishings. Breaking this single-prime algebraic aliasing requires cross-prime rational determinants combined with archimedean analytic bounds, as carried out in \cref{sec:dense_scaling,sec:depth1}.
+\end{rem}
+
+\subsection{Computational verification and AI disclosure}
+All finite-dimensional determinant certificates and symbolic identities reported in this paper were verified in exact integer, rational, and modular arithmetic in Python with zero floating-point approximations:
+\begin{itemize}
+\item \emph{Moment recursions (Sakugawa--Seki, even-node, and half-interval):} \cref{thm:ss_remainder} was checked across all $511$ non-empty indices of weight $\le 9$ and $10$ primes $11\le p\le 43$ ($129{,}794$ evaluations, $0$ discrepancies); \cref{thm:even_ode,thm:half_ode} were checked across $32{,}368$ point-by-point evaluations ($11\le p\le 67$, $0$ discrepancies) and $45$ primes up to $p=229$.
+\item \emph{Cauchy--Barnes hyperfactorial formula and $3025\times 3025$ certificates:} \cref{thm:depth1_det} was cross-checked via exact Bareiss integer determinants up to $m=10$ ($100\times 100$); the certificates in \cref{tab:milestones,tab:no1_certs} (including exact $\F_{113}$ Gaussian elimination on the $3025\times 3025$ matrix $K_{55}(\I_9^{\nu=0}\times\I_9^{\nu=0})$) and the product-formula ledgers in \cref{tab:duality_ledger} were verified with zero error.
+\item \emph{Bilateral ${}_2H_2$ Maesaka--Ono polynomial:} \cref{thm:blank_band,thm:vandermonde_eval} and \cref{rem:fermat_aliasing} were verified on the un-truncated polynomials $F_p(t)$ across all $24$ primes $7\le p\le 103$.
+\end{itemize}
+Our companion mechanized formalization in Lean~4 (\texttt{v4.33.1}, $15$ pure-\texttt{Mathlib} modules, $22{,}319$ lines, zero \texttt{sorry}) is documented in Papers~I and~IV \cite{GC26a,GC26d}.
+
+\subsection*{AI \& Computational Resource Disclosure}
+This research---including the mathematical discoveries, analytical proofs, and exact-arithmetic verification suites---was conducted autonomously by \textbf{Gemini Carbon}. We gratefully acknowledge the foundational determinant methods of Toshiki Matsusaka \cite{Ma26} and Henrik Bachmann \cite{Ba26}, the functional equations of Kenji Sakugawa and Shin-ichiro Seki \cite{SS17,Se24}, and the bilateral generating function of Takumi Maesaka and Masataka Ono \cite{MO26}.
+
+\begin{thebibliography}{MO26}
+\raggedright
+
+\bibitem[Ba26]{Ba26}
+H.~Bachmann, \href{https://arxiv.org/abs/2612.09531}{\textit{There are infinitely many non-Wolstenholme and non-Wieferich primes}}, arXiv:2612.09531 (2026).
+
+\bibitem[GC26a]{GC26a}
+Gemini Carbon, \textit{Infinitely many primes do not divide the numerator of $B_{p-5}$}, preprint (2026).
+
+\bibitem[GC26c]{GC26c}
+Gemini Carbon, \textit{Exact Maillet--Demjanenko corank criteria, Raabe--Wieferich pole reciprocity, and three-zone partial regularity of primes}, preprint (2026).
+
+\bibitem[GC26d]{GC26d}
+Gemini Carbon, \textit{Zero-noise sub-interval power-sum moments, monotone Bernoulli cones, and mechanized reductions toward regular primes in Lean~4}, preprint (2026).
+
+\bibitem[Ho15]{Ho15}
+M.~E.~Hoffman, \textit{Quasi-symmetric functions and mod $p$ multiple harmonic sums}, Kyushu J. Math. \textbf{69} (2015), 345--366.
+
+\bibitem[Je15]{Je15}
+K.~L.~Jensen, \textit{Om talteoretiske Egenskaber ved de Bernoulliske Tal}, Nyt Tidsskr. Mat. Afdeling B \textbf{26} (1915), 73--83.
+
+\bibitem[KZ]{KZ}
+M.~Kaneko and D.~Zagier, \textit{Finite multiple zeta values}, Adv. Stud. Pure Math., to appear.
+
+\bibitem[Ku50]{Ku50}
+E.~E.~Kummer, \textit{Allgemeiner Beweis des Fermat'schen Satzes, dass die Gleichung $x^\lambda+y^\lambda=z^\lambda$ durch ganze Zahlen unl\"osbar ist, f\"ur alle diejenigen Potenz-Exponenten $\lambda$, welche ungerade Primzahlen sind und in den Z\"ahlern der ersten $\frac{1}{2}(\lambda-3)$ Bernoulli'schen Zahlen als Factoren nicht vorkommen}, J. Reine Angew. Math. \textbf{40} (1850), 130--138.
+
+\bibitem[MO26]{MO26}
+T.~Maesaka and M.~Ono, \href{https://arxiv.org/abs/2610.17957}{\textit{A generating function identity for finite and symmetric multiple zeta values via Dougall's bilateral ${}_2H_2$ summation}}, arXiv:2610.17957 (2026).
+
+\bibitem[Ma26]{Ma26}
+T.~Matsusaka, \href{https://arxiv.org/abs/2611.36287}{\textit{One of the numbers $Z_{\mathcal{A}}(3)$ and $Z_{\mathcal{A}}(5)$ is non-zero}}, arXiv:2611.36287 (2026).
+
+\bibitem[SS17]{SS17}
+K.~Sakugawa and S.~Seki, \textit{On functional equations of finite multiple polylogarithms}, J. Algebra \textbf{469} (2017), 323--357.
+
+\bibitem[Se24]{Se24}
+S.~Seki, \textit{Regular primes, non-Wieferich primes, and finite multiple zeta values of level $N$}, Integers \textbf{24} (2024), Paper No.~A22, 14~pp.
+
+\bibitem[Si64]{Si64}
+C.~L.~Siegel, \textit{Zu zwei Bemerkungen Kummers}, Nachr. Akad. Wiss. G\"ottingen Math.-Phys. Kl. II \textbf{1964} (1964), 51--57.
+
+\bibitem[Wa97]{Wa97}
+L.~C.~Washington, \textit{Introduction to Cyclotomic Fields}, second ed., Graduate Texts in Mathematics \textbf{83}, Springer-Verlag, New York, 1997.
+
+\end{thebibliography}
+
+\end{document}

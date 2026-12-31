@@ -1,0 +1,61 @@
+{
+  "miki_identity_verified": "119/119 (2<=n<=120)",
+  "wolstenholme_miki_pole_mp": "64/64 (5<=p<=317)",
+  "miki_cross_period_bridge": "1237/1237 (all 1<=k<=m_p-1)",
+  "irregular_pairs_cyc_kummer_derivative": "155/155 (100% match & 100% nonzero for 5<=p<=2000)",
+  "kummer_derivative_fermat_quotient_dft": "28/28 primes (all a=1..p-1)",
+  "double_prime_miki_interference_verified": "169/169 (local integrality + mod p + mod q)",
+  "countermodel_V_broken_by_miki_interference": "169/169 (100%)",
+  "three_body_hypergraph_pole_resonance": "1544/1544 (100%)",
+  "prefix_product_CN_regular_denom_closed_form": "100/100 (100%)",
+  "pade_third_order_ledger": [
+    {
+      "N": 10,
+      "ln_height_V": 51.2,
+      "analytic_gain": 15.8244,
+      "theo_2N_ln2": 15.8246,
+      "ln_residual": 35.37,
+      "ratio_height_over_gain": 3.24
+    },
+    {
+      "N": 20,
+      "ln_height_V": 1144.92,
+      "analytic_gain": 29.6875,
+      "theo_2N_ln2": 29.6875,
+      "ln_residual": 1115.23,
+      "ratio_height_over_gain": 38.57
+    },
+    {
+      "N": 40,
+      "ln_height_V": 8290.39,
+      "analytic_gain": 57.4134,
+      "theo_2N_ln2": 57.4134,
+      "ln_residual": 8232.98,
+      "ratio_height_over_gain": 144.4
+    },
+    {
+      "N": 60,
+      "ln_height_V": 23688.43,
+      "analytic_gain": 85.1393,
+      "theo_2N_ln2": 85.1393,
+      "ln_residual": 23603.29,
+      "ratio_height_over_gain": 278.23
+    },
+    {
+      "N": 80,
+      "ln_height_V": 48614.42,
+      "analytic_gain": 112.8652,
+      "theo_2N_ln2": 112.8652,
+      "ln_residual": 48501.56,
+      "ratio_height_over_gain": 430.73
+    },
+    {
+      "N": 95,
+      "ln_height_V": 74113.84,
+      "analytic_gain": 133.6596,
+      "theo_2N_ln2": 133.6596,
+      "ln_residual": 73980.19,
+      "ratio_height_over_gain": 554.5
+    }
+  ]
+}

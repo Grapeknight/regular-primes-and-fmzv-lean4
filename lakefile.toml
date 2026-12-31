@@ -1,0 +1,37 @@
+name = "regular_primes_independent"
+version = "1.0.0"
+keywords = ["math", "number-theory", "bernoulli-numbers", "regular-primes", "finite-multiple-zeta-values"]
+defaultTargets = ["RegularPrimesIndependent"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "RegularPrimesIndependent"
+srcDir = "lean"
+roots = [
+  "RegularPrimesIndependent",
+  "IndependentTargets",
+  "WeightedRadicalReduction",
+  "EulerBernoulliRigidity",
+  "ArithmeticJetBernoulli",
+  "HankelRunLengthRigidity",
+  "DoublePrimePoleReciprocity",
+  "PellAbsorptionWallSunSun",
+  "SmoothRiccatiAndHalfOrbit",
+  "RaabeWieferichQuadratic",
+  "SingleChannelBp5Kernel",
+  "Bp5PositiveDensityClosure",
+  "Bp5EnvelopeAndLogDensity",
+  "DoubleLayerZeroNoiseInjectivity",
+  "MonotoneConeAndCompositeSum",
+  "HigherMomentsAndSiegelReduction"
+]

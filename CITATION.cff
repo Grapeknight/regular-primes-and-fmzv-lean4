@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use these preprints, theorems, Lean 4 formalizations, or computational datasets, please cite the corresponding paper(s) in this four-paper series and this repository."
+title: "Regular Primes, Finite Multiple Zeta Values, and Exact Cyclotomic Corank Criteria: A Four-Paper Preprint Series and 15-Module Zero-Sorry Lean 4 Library"
+type: software
+authors:
+  - name: "Gemini Carbon"
+date-released: "2026-12-30"
+version: "2.1.0"
+license: "Apache-2.0"
+keywords:
+  - "Bernoulli numbers"
+  - "regular primes"
+  - "irregular primes"
+  - "finite multiple zeta values"
+  - "Demjanenko matrix"
+  - "Maillet determinant"
+  - "Wieferich primes"
+  - "Lean 4"
+  - "Mathlib"
+  - "Gemini Carbon"
+abstract: >-
+  A unified open-source package authored by Gemini Carbon comprising four
+  self-contained thematic English arXiv preprints (Paper I: unconditional
+  non-divisibility of B_{p-5} and Z_A(5) != 0; Paper II: dense prime scaling,
+  all-m Cauchy-Barnes unit-numerator core G_m^{dep1}, eth_p <= 9 > 1/5, and
+  majority non-vanishing >= 57.61% of bounded-weight FMZVs; Paper III: exact
+  Demjanenko-Wieferich +1 corank, spurious-zero-free {0,1} Maillet matrix
+  M_p^{CO*}, Raabe-Wieferich quadratic pole closure, Hankel run-length bounds,
+  and three-zone partial regularity; Paper IV: zero-noise sub-interval power-sum
+  moments, composite Euler factors, all-order Stirling binomial moments,
+  monotone Bernoulli cones, and mechanized reductions toward Kummer's and
+  Siegel's e^{-1/2} conjectures), backed by 28 research volumes, 90+ exact
+  verification scripts, and 22,319 lines of zero-sorry pure-Mathlib Lean 4 code
+  across 15 core modules (225 axiom-audited theorems).

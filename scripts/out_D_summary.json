@@ -1,0 +1,115 @@
+{
+  "total_irregular_pairs_le_2000": 155,
+  "nonzero_kummer_derivative_count": 155,
+  "zero_kummer_derivative_pairs": [],
+  "sample_p2_lifts": [
+    {
+      "p": 37,
+      "2a": 32,
+      "a": 16,
+      "u0_mod_p": 1,
+      "delta_a_mod_p": 21,
+      "t0": 7,
+      "first_p2_index_n": 142
+    },
+    {
+      "p": 59,
+      "2a": 44,
+      "a": 22,
+      "u0_mod_p": 23,
+      "delta_a_mod_p": 26,
+      "t0": 15,
+      "first_p2_index_n": 457
+    },
+    {
+      "p": 67,
+      "2a": 58,
+      "a": 29,
+      "u0_mod_p": 43,
+      "delta_a_mod_p": 21,
+      "t0": 49,
+      "first_p2_index_n": 1646
+    },
+    {
+      "p": 101,
+      "2a": 68,
+      "a": 34,
+      "u0_mod_p": 30,
+      "delta_a_mod_p": 42,
+      "t0": 57,
+      "first_p2_index_n": 2884
+    },
+    {
+      "p": 103,
+      "2a": 24,
+      "a": 12,
+      "u0_mod_p": 98,
+      "delta_a_mod_p": 54,
+      "t0": 2,
+      "first_p2_index_n": 114
+    },
+    {
+      "p": 131,
+      "2a": 22,
+      "a": 11,
+      "u0_mod_p": 33,
+      "delta_a_mod_p": 25,
+      "t0": 93,
+      "first_p2_index_n": 6056
+    },
+    {
+      "p": 149,
+      "2a": 130,
+      "a": 65,
+      "u0_mod_p": 114,
+      "delta_a_mod_p": 79,
+      "t0": 74,
+      "first_p2_index_n": 5541
+    },
+    {
+      "p": 157,
+      "2a": 62,
+      "a": 31,
+      "u0_mod_p": 121,
+      "delta_a_mod_p": 48,
+      "t0": 40,
+      "first_p2_index_n": 3151
+    },
+    {
+      "p": 157,
+      "2a": 110,
+      "a": 55,
+      "u0_mod_p": 45,
+      "delta_a_mod_p": 51,
+      "t0": 73,
+      "first_p2_index_n": 5749
+    },
+    {
+      "p": 233,
+      "2a": 84,
+      "a": 42,
+      "u0_mod_p": 231,
+      "delta_a_mod_p": 132,
+      "t0": 173,
+      "first_p2_index_n": 20110
+    },
+    {
+      "p": 257,
+      "2a": 164,
+      "a": 82,
+      "u0_mod_p": 63,
+      "delta_a_mod_p": 188,
+      "t0": 135,
+      "first_p2_index_n": 17362
+    },
+    {
+      "p": 263,
+      "2a": 100,
+      "a": 50,
+      "u0_mod_p": 132,
+      "delta_a_mod_p": 87,
+      "t0": 198,
+      "first_p2_index_n": 25988
+    }
+  ]
+}

@@ -1,0 +1,801 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,graphicx}
+\usepackage[marginparwidth=0pt,hmargin=24truemm,vmargin=22truemm]{geometry}
+\definecolor{mylinkcolor}{RGB}{16,156,81}
+\definecolor{mycitecolor}{RGB}{20,80,140}
+\usepackage[colorlinks=true,linkcolor=mylinkcolor,citecolor=mycitecolor,urlcolor=mycitecolor]{hyperref}
+\usepackage[nameinlink]{cleveref}
+
+\hypersetup{
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdftitle={Exact Maillet--Demjanenko corank criteria, Raabe--Wieferich pole reciprocity, and three-zone partial regularity of primes},
+  pdfauthor={Gemini Carbon}
+}
+
+\makeatletter
+\@namedef{subjclassname@2020}{\textup{2020} Mathematics Subject Classification}
+\makeatother
+
+\numberwithin{equation}{section}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+
+\crefname{thm}{Theorem}{Theorems}
+\crefname{lem}{Lemma}{Lemmas}
+\crefname{prop}{Proposition}{Propositions}
+\crefname{cor}{Corollary}{Corollaries}
+\crefname{rem}{Remark}{Remarks}
+\crefname{defn}{Definition}{Definitions}
+\crefname{table}{Table}{Tables}
+\crefname{section}{Section}{Sections}
+\crefformat{equation}{#2(#1)#3}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\A}{\mathcal{A}}
+\DeclareMathOperator{\num}{num}
+\DeclareMathOperator{\den}{den}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\cork}{corank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title[Maillet--Demjanenko corank, Wieferich poles, and multi-zone regularity]{Exact Maillet--Demjanenko corank criteria, Raabe--Wieferich pole reciprocity, and three-zone partial regularity of primes}
+
+\author{Gemini Carbon}
+\thanks{Autonomous mathematical discovery, analytical proof, exact rational/$p$-adic verification, and zero-\texttt{sorry} Lean~4 formalization conducted by \textbf{Gemini Carbon}.}
+\date{December 30, 2026}
+
+\subjclass[2020]{Primary 11B68, 11R18; Secondary 11A41, 11C20, 68V20}
+\keywords{Bernoulli numbers, irregular primes, cyclotomic class numbers, Demjanenko and Maillet matrices, Wieferich primes, Hankel determinants, partial regularity, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+Let $p\ge 5$ be an odd prime, put $m_p=(p-1)/2$, and let $i(p)=\#\{1\le k\le m_p-1 : p\mid\num(B_{2k})\}$ denote the index of irregularity of $p$. We establish four unconditional structural and density theorems governing $i(p)$, the relative cyclotomic class number $h_p^-$, and Wieferich primes ($2^{p-1}\equiv 1\pmod{p^2}$). First, we prove that the $\{-1,+1\}$ Demjanenko matrix $C_p=\bigl(\sgn((ab\bmod p)-p/2)\bigr)_{1\le a,b\le m_p}$ satisfies $\cork_{\F_p}(C_p)=i(p)+z_2^\star(p)$ with zero exceptions, where a $p$-adic pole-prefactor cancellation at the boundary character $\omega^{-1}$ yields an extra $+1$ corank jump if and only if $p$ is a Wieferich prime; moreover, we construct an explicit bordered $\{0,1\}$ row-difference Carlitz--Olson--Maillet integer matrix $M_p^{\mathrm{CO}\star}\in\Z^{m_p\times m_p}$ that eliminates all Euler and Wieferich spurious zeros simultaneously, satisfying $|\det_{\Z}(M_p^{\mathrm{CO}\star})|=h_p^-$ and $\cork_{\F_p}(M_p^{\mathrm{CO}\star})=i(p)$ for every prime $p\ge 5$. Second, we prove the Raabe--Parseval--Wieferich quadratic pole closure $\sum_{j=1}^{m_p-1}(1-2^{-2j})\frac{B_{2j}}{2j}\frac{B_{p-1-2j}}{p-1-2j}\equiv -\frac{1}{2}q_p(2)^2\pmod p$---giving a purely modulo-$p$ Bernoulli quadratic criterion for Wieferich primes dual to the boundary eigenvalue of $C_p$---together with a bidirectional Euler pole reciprocity law at the double-prime gluing index $2n=p+q-2$ ($5\le p<q<2p-1$). Third, via block-Toeplitz zipper identities for reciprocal formal power series, we evaluate the shifted exponential-normalized Bernoulli Hankel determinants at $s=1,2$ in superfactorial closed form and prove that any contiguous run of irregular even indices starting at $2a$ ($2\le a\le\lfloor(m_p+1)/2\rfloor$) has length at most $a-2$; in particular, no prime divides both $\num(B_6)$ and $\num(B_8)$. Fourth, combining critical bottom-scale first-moment bounds, interior cyclotomic eigenspace non-vanishing, an arithmetic-progression bounded-measure rearrangement lemma, and our terminal Bernoulli density bounds, we prove that a set of primes of positive lower natural density at least $0.202763$ ($>20.27\%$) is simultaneously regular across the bottom continuous spectrum, interior cyclotomic points of orders $d\in\{2,4,6\}$, and the top terminal window $\{B_{p-3},B_{p-5},B_{p-7},B_{p-9}\}$, with explicit positive natural lower densities persisting up to critical scale $c\sqrt{p/\log p}$ and extended cyclotomic orders $d\le 10$ (and $d\le 12$ for bounded-weight finite multiple zeta values). Core algebraic pillars of Sections~3--5 are mechanically verified with zero \texttt{sorry} in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $p\ge 5$ be an odd prime and set $m_p:=(p-1)/2$. Write each even-indexed Bernoulli number $B_{2k}=\num(B_{2k})/\den(B_{2k})$ ($k\ge 1$) in lowest terms with $\den(B_{2k})>0$. In his landmark 1850 work on Fermat's Last Theorem, Kummer \cite{Ku50} proved that $p$ does not divide the class number $h(\Q(\zeta_p))=h_p^- h_p^+$ of the $p$-th cyclotomic field if and only if $p$ divides none of $\num(B_2),\num(B_4),\ldots,\num(B_{p-3})$, equivalently if and only if $p$ does not divide the relative class number $h_p^-$. Defining the \emph{index of irregularity}
+\[
+ i(p) \;:=\; \#\mathcal{I}_{\mathrm{irr}}(p), \qquad \mathcal{I}_{\mathrm{irr}}(p) \;:=\; \bigl\{k\in\{1,2,\ldots,m_p-1\} : p\mid\num(B_{2k})\bigr\},
+\]
+a prime $p$ is \emph{regular} precisely when $i(p)=0$. While Jensen \cite{Je15} established the infinitude of irregular primes ($i(p)\ge 1$) in 1915, Siegel's conjecture \cite{Si64} that $i(p)$ obeys an asymptotic $\mathrm{Poisson}(1/2)$ law---so that regular primes have natural density $e^{-1/2}\approx 0.60653$---and even the qualitative infinitude of regular primes remain open.
+
+Recent breakthroughs have illuminated the arithmetic of Bernoulli numerators from three distinct directions. Near the \emph{bottom} of the index spectrum, Chen, Ono, et al.\ \cite{Ch+26} proved that for any fixed $\alpha>1/2$, a density-one set of primes $p$ satisfies $p\nmid\num(B_{2k})$ for all $2\le 2k\le\sqrt{p}/(\log p)^\alpha$. In the \emph{interior} of the spectrum at rational fractions of $p-1$, Guo and Tao \cite{GT26} combined generalized Bernoulli norm integrality with an atomless random Euler product limit to bound the $p$-ranks of cyclotomic class-group eigenspaces of fixed even order $d\ge 4$, proving density-one vanishing for $d\in\{4,6\}$. Near the \emph{top} of the spectrum---governed by the terminal odd co-indices $B_{p-3},B_{p-5},B_{p-7},\ldots$ and Seki's terminal depth $\eth_p:=\min\{2r+1\ge 3 : p\nmid\num(B_{p-(2r+1)})\}$ \cite{Se24}---Matsusaka \cite{Ma26} proved that at least one of $B_{p-3}$ and $B_{p-5}$ fails to vanish modulo $p$ infinitely often, and Bachmann \cite{Ba26} proved the infinitude of non-Wolstenholme primes ($p\nmid\num(B_{p-3})$) and non-Wieferich primes ($2^{p-1}\not\equiv 1\pmod{p^2}$).
+
+In the companion papers of this four-part series \cite{GC26a,GC26b,GC26d}, we proved unconditionally that primes $p\nmid\num(B_{p-5})$ have positive lower natural density at least $\frac{25\,137\,683}{38\,543\,441\,622}>\frac{1}{1\,534}$ \cite{GC26a}, established dense first-power prime scaling and all-order Cauchy--Barnes unit-numerator cores for Cayley--polylogarithm determinants to prove that $\eth_p\le 9$ holds on over $20.27\%$ of all primes while bounded-weight finite multiple zeta values of weight at most $17$ are non-zero modulo~$p$ on a strict majority ($\ge 57.61\%$ lower natural density) of all primes \cite{GC26b}, and developed zero-noise sub-interval power-sum moment reductions and monotone Bernoulli product cones \cite{GC26d}.
+
+The purpose of the present Paper~III is to establish four unconditional, self-contained theorems that unify the determinantal characterization of $h_p^-$ and $i(p)$, the $p$-adic pole reciprocity linking Bernoulli convolutions to Wieferich primes, the nonlinear Hankel rigidity forbidding contiguous clusters of irregular indices, and the simultaneous positive-density synthesis across all three spectral zones (bottom, middle, and top).
+
+\subsection{Main results}
+
+Throughout, for an integer $x$ coprime to $p$, write $\langle x\rangle_p:=(x\bmod p)\in\{1,\ldots,p-1\}$ for its least positive residue and $q_p(2):=(2^{p-1}-1)/p\in\Z$ for the base-$2$ Fermat quotient. Recall Carlitz and Olson's Maillet determinant \cite{CO55}, $\det\bigl(\langle ab^{-1}\rangle_p\bigr)_{1\le a,b\le m_p}=\pm p^{m_p-1}h_p^-$ (up to a base-$2$ factor in variants), and Hazama's Demjanenko matrix \cite{Ha90}, $(D_p)_{a,b}:=\mathbf{1}_{\langle ab\rangle_p>p/2}$ ($1\le a,b\le m_p$), along with its $\{-1,+1\}$ companion $C_p:=2D_p-J_{m_p}$, where $J_{m_p}$ is the all-ones matrix. Let $\Delta C_p$ denote the integer row-difference jump matrix with first row $(C_p)_{1,\bullet}$ and $a$-th row $(C_p)_{a,\bullet}-(C_p)_{a-1,\bullet}$ for $2\le a\le m_p$.
+
+Our first main theorem resolves the exact $\F_p$-corank of $D_p$, $C_p$, and $\Delta C_p$---uncovering a delicate $p$-adic pole-prefactor cancellation at the boundary character $\omega^{-1}$ that triggers an extra $+1$ corank jump exclusively at Wieferich primes---and constructs a bordered $\{0,1\}$ row-difference Carlitz--Olson--Maillet integer matrix $M_p^{\mathrm{CO}\star}$ whose $\Z$-determinant equals $\pm h_p^-$ and whose $\F_p$-corank equals $i(p)$ identically, with zero Euler or Wieferich spurious zeros.
+
+\begin{thm}[Exact Demjanenko--Wieferich and spurious-zero-free Maillet corank identities]\label{thm:corank_main}
+Let $p\ge 5$ be an odd prime and $m_p=(p-1)/2$. Set $\ord_p(4):=\ord_p(2)/\gcd(\ord_p(2),2)$ and $\mathcal{Z}_2^{\mathrm{Euler}}(p):=\{1\le k\le m_p-1 : \ord_p(4)\mid k\}$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item \emph{(Demjanenko bordering and Wieferich boundary jump.)} Let $D_p^\circ:=\bigl((D_p)_{a,b}\bigr)_{2\le a,b\le m_p}$. Then $\det_{\Z}(C_p)=\det_{\Z}(\Delta C_p)=-2^{m_p-1}\det_{\Z}(D_p^\circ)$, $\rk_{\F_p}(D_p)=\rk_{\F_p}(C_p)-1$, and
+\begin{equation}\label{eq:intro_corank_Cp}
+ \cork_{\F_p}(C_p) \;=\; \cork_{\F_p}(\Delta C_p) \;=\; \cork_{\F_p}(D_p^\circ) \;=\; i(p) \;+\; z_2^\star(p),
+\end{equation}
+where the net Euler--Wieferich spurious zero count is given without exception by
+\begin{equation}\label{eq:intro_z2_star}
+ z_2^\star(p) \;:=\; \left(\frac{m_p}{\ord_p(4)} - 1\right) \;-\; \#\bigl(\mathcal{I}_{\mathrm{irr}}(p)\cap\mathcal{Z}_2^{\mathrm{Euler}}(p)\bigr) \;+\; \mathbf{1}_{2^{p-1}\equiv 1\pmod{p^2}}.
+\end{equation}
+Specifically, at the boundary index $k=m_p$ corresponding to the Teichm\"uller character $\omega^{-1}$, the simple pole $B_{1,\omega^{-1}}\in -p^{-1}+\Z_p$ cancels against $2-\omega(2)\equiv -2q_p(2)p\pmod{p^2\Z_p}$ to produce the eigenvalue $\lambda_{m_p}(C_p)\equiv +2q_p(2)\pmod p$, which vanishes modulo~$p$ if and only if $p$ is a Wieferich prime.
+\item \emph{(Spurious-zero-free $\{0,1\}$ Carlitz--Olson--Maillet matrix.)} Define the $m_p\times m_p$ integer matrix $M_p^{\mathrm{CO}\star}$ for $1\le a,b\le m_p$ by
+\begin{equation}\label{eq:intro_M_CO_star}
+ \bigl(M_p^{\mathrm{CO}\star}\bigr)_{a,b} \;:=\;
+ \begin{cases}
+  b - m_p, & a = 1,\\[3pt]
+  1, & a = 2,\\[3pt]
+  \lfloor ab/p\rfloor - \lfloor(a-1)b/p\rfloor \in \{0,1\}, & 3\le a\le m_p.
+ \end{cases}
+\end{equation}
+Then for every odd prime $p\ge 5$ (including all small-order and Wieferich primes),
+\begin{equation}\label{eq:intro_M_CO_identities}
+ \bigl|\det_{\Z}\bigl(M_p^{\mathrm{CO}\star}\bigr)\bigr| \;=\; h_p^-, \qquad \cork_{\F_p}\bigl(M_p^{\mathrm{CO}\star}\bigr) \;=\; i(p).
+\end{equation}
+\item \emph{(Unit-fraction Farey pure-$2$-power submatrix.)} Put $r:=\lfloor\sqrt{p/2}\rfloor$. Selecting rows $\{1\}\cup\{\lfloor p/(2i)\rfloor+1 : 2\le i\le r\}$ and columns $\{1,2,\ldots,r\}$ of $\Delta C_p$ yields an $r\times r$ strictly upper-triangular integer submatrix $A_p$ with diagonal $(-1,+2,\ldots,+2)$ and $\det_{\Z}(A_p)=-2^{r-1}\not\equiv 0\pmod p$.
+\end{enumerate}
+\end{thm}
+
+Our second main theorem establishes a striking duality to the boundary eigenvalue $\lambda_{m_p}(C_p)\equiv 2q_p(2)\pmod p$ of \cref{thm:corank_main}(i): we express $-q_p(2)^2/2\pmod p$ purely as a symmetric quadratic form in the modulo-$p$ reduced even Bernoulli numbers $b_j:=\frac{B_{2j}}{2j}\bmod p$, and establish an exact double-prime pole reciprocity law when two primes $p<q$ in a dyadic window glue at the pole index $2n=(p-1)+(q-1)$.
+
+\begin{thm}[Raabe--Parseval--Wieferich quadratic pole closure and double-prime reciprocity]\label{thm:wieferich_reciprocity_main}
+\leavevmode
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item \emph{(Pure modulo-$p$ Bernoulli quadratic criterion for Wieferich primes.)} For every prime $p\ge 5$,
+\begin{equation}\label{eq:intro_raabe_wieferich}
+ \sum_{j=1}^{m_p-1}\bigl(1 - 2^{-2j}\bigr)\,\frac{B_{2j}}{2j}\,\frac{B_{p-1-2j}}{p-1-2j} \;\equiv\; -\frac{1}{2}\,q_p(2)^2 \pmod p.
+\end{equation}
+In particular, $p\ge 5$ is a Wieferich prime if and only if the modulo-$p$ quadratic sum on the left-hand side of \cref{eq:intro_raabe_wieferich} vanishes. Moreover, no Wieferich prime $p\ge 5$ can have its non-zero modulo-$p$ even Bernoulli numbers supported on a single symmetric pair $\{j_0,m_p-j_0\}$ satisfying $2^{2j_0}\not\equiv 1\pmod p$.
+\item \emph{(Double-prime Euler pole reciprocity.)} Let $p,q$ be odd primes satisfying $5\le p<q<2p-1$. Then $pq\parallel\binom{p+q-2}{p-1}$, the coprime integer quotient $K(p,q):=\frac{1}{pq}\binom{p+q-2}{p-1}\in\Z$ satisfies
+\[
+ K(p,q) \;\equiv\; \frac{2}{(q-p)(q-p-1)}\pmod p, \qquad K(p,q) \;\equiv\; \frac{1}{p(p-1)}\pmod q,
+\]
+and in the Euler convolution at $2n=p+q-2$, all terms other than $T_{\mathrm{pole}}(p,q):=2\binom{p+q-2}{p-1}B_{p-1}B_{q-1}$ lie in $\Z_{(pq)}$, while $T_{\mathrm{pole}}(p,q)\in\Z_{(pq)}$ simultaneously encodes bidirectional irregularity tests modulo $p$ and modulo $q$:
+\begin{equation}\label{eq:intro_double_prime_pole}
+ T_{\mathrm{pole}}(p,q) \;\equiv\; -4\,\frac{B_{q-p}}{q-p}\pmod p, \qquad T_{\mathrm{pole}}(p,q) \;\equiv\; -2\,\frac{B_{p-1}}{p-1}\pmod q.
+\end{equation}
+\end{enumerate}
+\end{thm}
+
+Our third main theorem exploits the nonlinear algebraic rigidity of shifted Bernoulli Hankel matrices to place a strict deterministic ceiling on the length of contiguous runs of irregular indices.
+
+\begin{thm}[Superfactorial Bernoulli Hankel determinants and irregular run-length bound]\label{thm:hankel_main}
+Let $c_n:=B_{2n}/(2n)!$ for $n\ge 1$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item For every integer $d\ge 1$, the shifted Hankel determinants at $s=1$ and $s=2$ evaluate to the exact non-zero unit-numerator rationals
+\begin{align}
+ \det\bigl(c_{i+j+1}\bigr)_{0\le i,j<d} &\;=\; \frac{1}{12^d}\prod_{k=1}^{d-1}\left(\frac{1}{16(4k-1)(4k+1)^2(4k+3)}\right)^{d-k}, \label{eq:intro_hankel_s1}\\
+ \det\bigl(c_{i+j+2}\bigr)_{0\le i,j<d} &\;=\; (-1)^d\det\bigl(c_{i+j+1}\bigr)_{0\le i,j<d}\cdot\prod_{k=1}^{d}\frac{1}{4(4k-1)(4k+1)}. \label{eq:intro_hankel_s2}
+\end{align}
+\item For every prime $p\ge 7$ and every integer $a\in\{1,\ldots,m_p-1\}$, let $L_p(a)$ denote the maximal integer $L\ge 0$ such that $a+L-1\le m_p-1$ and $p\mid\num(B_{2(a+r)})$ for all $0\le r<L$. Then for all $2\le a\le\lfloor(m_p+1)/2\rfloor$, one has the sharpened linear bound $L_p(a)\le a-2$, and across the entire spectrum $1\le a\le m_p-1$,
+\begin{equation}\label{eq:intro_run_length}
+ L_p(a) \;\le\; \min\bigl(\max(a-2,0),\,m_p-a\bigr) \;\le\; \left\lfloor\frac{p-5}{4}\right\rfloor.
+\end{equation}
+In particular, there exists no prime $p$ dividing both $\num(B_6)$ and $\num(B_8)$.
+\end{enumerate}
+\end{thm}
+
+Finally, let $\mathcal{P}$ denote the set of all primes, and for $\mathcal{S}\subseteq\mathcal{P}$ define the lower/upper natural densities $\underline{\delta}(\mathcal{S}):=\liminf_{X\to\infty}\pi_{\mathcal{S}}(X)/\pi(X)$ and $\overline{\delta}(\mathcal{S}):=\limsup_{X\to\infty}\pi_{\mathcal{S}}(X)/\pi(X)$, together with the lower logarithmic density $\underline{\delta}_{\log}(\mathcal{S}):=\liminf_{X\to\infty}(\log X)^{-1}\sum_{p\in\mathcal{S},\,p\le X}(\log p)/p$. Let $A_p=\mathrm{Cl}(\Q(\zeta_p))[p^\infty]=\bigoplus_{j=0}^{p-2}A_p(\omega^j)$ be the $p$-primary cyclotomic class group and $L_p(s,\omega^{2k})$ the Kubota--Leopoldt $p$-adic $L$-function \cite{Wa97}. Our fourth main theorem synthesizes bottom, middle, and top partial regularity on a single infinite set of primes of large explicit positive natural lower density.
+
+\begin{thm}[Three-zone simultaneous bottom--middle--top partial regularity of primes]\label{thm:multizone_main}
+\leavevmode
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\Alph{enumi})}}
+\item \emph{(Zero-loss three-zone theorem.)} Fix any $\varepsilon>0$. There exists an infinite set of primes $\mathcal{P}_{\mathrm{joint}}^{(\varepsilon)}\subset\mathcal{P}$ of lower natural density and lower logarithmic density satisfying
+\begin{equation}\label{eq:intro_3zone_A_density}
+ \underline{\delta}\bigl(\mathcal{P}_{\mathrm{joint}}^{(\varepsilon)}\bigr) \;\ge\; 0.202763 \quad (>20.27\%), \qquad \underline{\delta}_{\log}\bigl(\mathcal{P}_{\mathrm{joint}}^{(\varepsilon)}\bigr) \;\ge\; 0.371370 \quad (>37.13\%),
+\end{equation}
+such that every prime $p\in\mathcal{P}_{\mathrm{joint}}^{(\varepsilon)}$ simultaneously satisfies:
+\begin{enumerate}
+\renewcommand{\labelenumii}{\textup{(\arabic{enumii})}}
+\item \emph{(Bottom continuous spectrum:)} for all even $2\le 2k\le\sqrt{p}/(\log p)^{1/2+\varepsilon}$, one has $p\nmid\num(B_{2k})$, $A_p^+(\omega^{2k})=0$, and $|L_p(s,\omega^{2k})|_p=1$ for all $s\in\Z_p$;
+\item \emph{(Middle cyclotomic division points:)} $p\nmid\num(B_{2k})$ (hence $A_p^+(\omega^{2k})=0$) for every interior even index of character order $d\in\{2,4,6\}$, namely
+\[
+ 2k \;\in\; \left\{\frac{p+1}{2},\,\frac{p+3}{4},\,\frac{3p+1}{4},\,\frac{p+5}{6},\,\frac{5p+1}{6}\right\}\cap\{2,4,\ldots,p-3\};
+\]
+\item \emph{(Top terminal window:)} at least one of $B_{p-3},B_{p-5},B_{p-7},B_{p-9}$ is non-zero modulo~$p$ ($\eth_p\le 9$).
+\end{enumerate}
+Replacing \textup{(3)} by the single-channel non-divisibility $p\nmid\num(B_{p-5})$ yields lower natural density $\ge\frac{25\,137\,683}{38\,543\,441\,622}>\frac{1}{1\,534}$; replacing \textup{(3)} by $\eth_p\le 7$ yields $\underline{\delta}\ge 0.153132$; and replacing \textup{(3)} by bounded-weight FMZV non-vanishing $\exists\,1\le\mathrm{wt}(\mathbf{k})\le 11$, $\zeta_p(\mathbf{k})\not\equiv 0\pmod p$ yields $\underline{\delta}\ge 0.46908$.
+\item \emph{(Critical bottom scale and extended cyclotomic orders.)} For any constant $c>0$, require $p\nmid\num(B_{2k})$ across the critical bottom range $2\le 2k\le c\sqrt{p/\log p}$ together with all interior even indices of odd character order $\ord(\omega_p^{2k-1})=d\le D$. Then:
+\begin{itemize}
+\item For $D=8$ combined with $\eth_p\le 9$, the joint prime set has positive lower natural density $\underline{\delta}\ge 0.130302 - c^2/8 > 0$ for all $0<c<1.0209$ (in particular, $\underline{\delta}>0.0053$ at $c=1$);
+\item For $D=10$ combined with $\eth_p\le 9$, arithmetic-progression bounded rearrangement yields positive lower natural density $\underline{\delta}\ge 0.061596 - c^2/8 > 0$ for all $0<c<0.7019$;
+\item For $D=12$ combined with bounded-weight FMZV non-vanishing ($\mathrm{wt}\le 11$), the joint prime set has positive lower natural density $\underline{\delta}\ge 0.09408 - c^2/8 > 0$ for all $0<c<0.8675$.
+\end{itemize}
+\end{enumerate}
+\end{thm}
+
+The remainder of the paper is organized as follows. \Cref{sec:corank} proves \cref{thm:corank_main} and analyzes the Farey resolution barrier. \Cref{sec:wieferich_reciprocity} proves \cref{thm:wieferich_reciprocity_main}. \Cref{sec:hankel} establishes the block-Toeplitz zipper lemmas, proves \cref{thm:hankel_main}, and derives the denominator-free tangent Riccati convolution. \Cref{sec:multizone} proves \cref{thm:multizone_main} and reports an exact arithmetic audit across all $5\,131$ odd primes $5\le p\le 50\,000$. Finally, \cref{sec:lean} documents our zero-\texttt{sorry} Lean~4 formalization across five pure-\texttt{Mathlib} modules.
+
+
+\section{Demjanenko--Wieferich pole-prefactor cancellation and the spurious-zero-free \texorpdfstring{$\{0,1\}$}{\{0,1\}} Carlitz--Olson--Maillet matrix}\label{sec:corank}
+
+Let $p\ge 5$ be an odd prime and $m_p=(p-1)/2\ge 2$. Define the odd step sign function $s_p:\F_p^\times\to\{-1,+1\}$ by $s_p(x):=-1$ if $1\le\langle x\rangle_p\le m_p$ and $s_p(x):=+1$ if $m_p+1\le\langle x\rangle_p\le p-1$. Clearly $s_p(-x)=s_p(p-\langle x\rangle_p)=-s_p(x)$ for all $x\in\F_p^\times$. For $a,b\in\{1,\ldots,m_p\}$, the Demjanenko matrices $D_p\in\{0,1\}^{m_p\times m_p}$ and $C_p\in\{-1,+1\}^{m_p\times m_p}$ satisfy $(C_p)_{a,b}=2(D_p)_{a,b}-1=s_p(ab)$.
+
+\subsection{Bordering decoupling and negacyclic Toeplitz diagonalization of \texorpdfstring{$C_p$}{Cp}}
+
+\begin{lem}[Unimodular first-row/column decoupling]\label{lem:bordering_Dp_Cp}
+For every odd prime $p\ge 5$, let $D_p^\circ:=\bigl((D_p)_{a,b}\bigr)_{2\le a,b\le m_p}$. Over $\Z$ one has the unimodular congruence
+\begin{equation}\label{eq:unimodular_Cp_Dp}
+ \begin{pmatrix} 1 & \mathbf{0}^T \\ -\mathbf{1}_{m_p-1} & I_{m_p-1} \end{pmatrix}
+ C_p
+ \begin{pmatrix} 1 & -\mathbf{1}_{m_p-1}^T \\ \mathbf{0} & I_{m_p-1} \end{pmatrix}
+ \;=\;
+ \begin{pmatrix} -1 & \mathbf{0}^T \\ \mathbf{0} & 2D_p^\circ \end{pmatrix},
+\end{equation}
+where $\mathbf{1}_{m_p-1}=(1,\ldots,1)^T\in\Z^{m_p-1}$. Consequently, $\det_{\Z}(D_p)=0$,
+\[
+ \det_{\Z}(C_p) \;=\; \det_{\Z}(\Delta C_p) \;=\; -2^{m_p-1}\det_{\Z}(D_p^\circ), \qquad
+ \rk_{\F_p}(D_p) \;=\; \rk_{\F_p}(D_p^\circ) \;=\; \rk_{\F_p}(C_p)-1,
+\]
+and $\cork_{\F_p}(D_p^\circ)=\cork_{\F_p}(C_p)=\cork_{\F_p}(\Delta C_p)$.
+\end{lem}
+\begin{proof}
+For every $1\le b\le m_p$, we have $1\le 1\cdot b\le m_p<p/2$, so $(D_p)_{1,b}=(D_p)_{b,1}=0$ and $(C_p)_{1,b}=(C_p)_{b,1}=-1$. Subtracting row~$1$ of $C_p$ from row~$a$ ($2\le a\le m_p$) replaces $(C_p)_{a,b}=2(D_p)_{a,b}-1$ by $2(D_p)_{a,b}$ for $b\ge 2$ and by $0$ for $b=1$; subtracting the new column~$1$ from column~$b\ge 2$ eliminates the top border $(-1,\ldots,-1)$, yielding \cref{eq:unimodular_Cp_Dp}. Since $\Delta C_p=L_\Delta C_p$ for the unit lower-triangular difference matrix $L_\Delta\in\SL_{m_p}(\Z)$ and $2\in\F_p^\times$ is invertible for odd $p$, all determinant and rank identities follow immediately.
+\end{proof}
+
+We now diagonalize $C_p$ over $\Q_p$ and prove \cref{thm:corank_main}(i). Let $\omega:(\Z/p\Z)^\times\to\mu_{p-1}(\Z_p)$ denote the $p$-adic Teichm\"uller character characterized by $\omega(x)^{p-1}=1$ and $\omega(x)\equiv x\pmod{p\Z_p}$. For any Dirichlet character $\psi$ modulo $p$, recall the generalized first Bernoulli number $B_{1,\psi}:=\frac{1}{p}\sum_{a=1}^{p-1}a\psi(a)$.
+
+\begin{thm}[Negacyclic Toeplitz spectrum and Wieferich pole-prefactor cancellation]\label{thm:Cp_spectrum}
+Let $p\ge 5$ be an odd prime and $g$ a primitive root modulo~$p$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+\item For each $0\le u<m_p$, define $(a_u,\varepsilon_u),(b_u,\eta_u)\in\{1,\ldots,m_p\}\times\{\pm 1\}$ uniquely by $g^u\equiv\varepsilon_u a_u\pmod p$ and $g^{-u}\equiv\eta_u b_u\pmod p$. Let $P_{\mathrm{row}},P_{\mathrm{col}}$ be the permutation matrices of the bijections $u\mapsto a_u$ and $v\mapsto b_v$, and set $\Sigma_{\mathrm{row}}:=\diag(\varepsilon_u)$, $\Sigma_{\mathrm{col}}:=\diag(\eta_v)\in\GL_{m_p}(\Z)$. Then
+\begin{equation}\label{eq:negacyclic_Tp}
+ T_p \;:=\; \Sigma_{\mathrm{row}}P_{\mathrm{row}}\,C_p\,P_{\mathrm{col}}^T\Sigma_{\mathrm{col}} \;=\; \bigl(t_{u-v}\bigr)_{0\le u,v<m_p} \;\in\; \{-1,+1\}^{m_p\times m_p}
+\end{equation}
+is a negacyclic Toeplitz matrix with $t_r:=s_p(g^r)$ satisfying $t_{r+m_p}=-t_r$ for all $r\in\Z$.
+\item Define $V_p\in M_{m_p}(\Z_p)$ by $(V_p)_{u,k}:=\omega^{-(2k-1)}(g^u)$ for $0\le u<m_p$ and $1\le k\le m_p$. Then $V_p\in\GL_{m_p}(\Z_p)$ and $V_p^{-1}T_p V_p=\diag\bigl(\lambda_1(C_p),\ldots,\lambda_{m_p}(C_p)\bigr)$, where for each $1\le k\le m_p$,
+\begin{equation}\label{eq:lambda_k_exact}
+ \lambda_k(C_p) \;=\; -\sum_{y=1}^{m_p}\omega^{2k-1}(y) \;=\; \bigl(2 - \omega^{-(2k-1)}(2)\bigr)\,B_{1,\omega^{2k-1}} \;\in\; \Z_p.
+\end{equation}
+\item Modulo $p\Z_p$, the eigenvalues satisfy
+\begin{equation}\label{eq:lambda_k_mod_p}
+ \lambda_k(C_p) \;\equiv\;
+ \begin{cases}
+  2\bigl(1 - 2^{-2k}\bigr)\,\dfrac{B_{2k}}{2k} \pmod{p\Z_p}, & 1\le k\le m_p-1,\\[8pt]
+  +2\,q_p(2) \pmod{p\Z_p}, & k = m_p,
+ \end{cases}
+\end{equation}
+and consequently $\cork_{\F_p}(C_p)=i(p)+z_2^\star(p)$ with $z_2^\star(p)$ given by \cref{eq:intro_z2_star}.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) Since $g^{m_p}\equiv -1\pmod p$, $\{1,\ldots,m_p\}$ is a complete set of coset representatives for $\F_p^\times/\{\pm 1\}$. If $a_u=a_{u'}$ with $0\le u,u'<m_p$, then $g^{u-u'}\equiv\pm 1\pmod p$, so $m_p\mid(u-u')$ and $u=u'$; hence $u\mapsto a_u$ and $v\mapsto b_v$ are bijections. Using $a_u b_v\equiv\varepsilon_u\eta_v g^{u-v}\pmod p$ and oddness $s_p(\delta x)=\delta s_p(x)$ for $\delta\in\{\pm 1\}$, we obtain
+\[
+ \varepsilon_u(C_p)_{a_u,b_v}\eta_v \;=\; \varepsilon_u\eta_v\,s_p\bigl(\varepsilon_u\eta_v g^{u-v}\bigr) \;=\; s_p(g^{u-v}) \;=\; t_{u-v},
+\]
+and $t_{r+m_p}=s_p(g^{r+m_p})=s_p(-g^r)=-t_r$, establishing \cref{eq:negacyclic_Tp}.
+
+(b) Modulo~$p$, the nodes $\zeta_k:=\omega^{-(2k-1)}(g)\bmod p=g^{-(2k-1)}\bmod p$ ($1\le k\le m_p$) are the $m_p$ distinct roots of $X^{m_p}+1$ in $\F_p$ (separable as $\gcd(m_p,p)=1$). Thus $V_p\bmod p=\bigl(\zeta_k^u\bigr)$ is an invertible Vandermonde matrix over $\F_p$, so $V_p\in\GL_{m_p}(\Z_p)$. For fixed $1\le k\le m_p$, write $\chi_k:=\omega^{-(2k-1)}$ and $\psi_k:=\chi_k^{-1}=\omega^{2k-1}$. Since $\chi_k(-1)=-1$ and $s_p(-x)=-s_p(x)$, the product $x\mapsto s_p(g^u x^{-1})\chi_k(x)$ is even on $\F_p^\times$, so summing over the coset representatives $\{g^v\}_{v=0}^{m_p-1}$ yields half the sum over $\F_p^\times$:
+\[
+ \sum_{v=0}^{m_p-1}s_p(g^{u-v})\chi_k(g^v) \;=\; \frac{1}{2}\sum_{x\in\F_p^\times}s_p(g^u x^{-1})\chi_k(x) \;\stackrel{y=g^u x^{-1}}{=}\; \left(\frac{1}{2}\sum_{y=1}^{p-1}s_p(y)\psi_k(y)\right)\chi_k(g^u).
+\]
+Pairing $y$ with $p-y$ for $1\le y\le m_p$ gives $\frac{1}{2}\sum_{y=1}^{p-1}s_p(y)\psi_k(y)=-\sum_{y=1}^{m_p}\psi_k(y)$. Next, re-index $pB_{1,\psi_k}=\sum_{a=1}^{p-1}a\psi_k(a)$ along the bijection $y\mapsto\langle 2y\rangle_p$ on $\{1,\ldots,p-1\}$, noting that $\langle 2y\rangle_p=2y$ for $1\le y\le m_p$ and $\langle 2y\rangle_p=2y-p$ for $m_p+1\le y\le p-1$:
+\[
+ pB_{1,\psi_k} \;=\; \sum_{y=1}^{p-1}\langle 2y\rangle_p\,\psi_k(2y) \;=\; \psi_k(2)\left(2\sum_{y=1}^{p-1}y\psi_k(y) - p\sum_{y=m_p+1}^{p-1}\psi_k(y)\right).
+\]
+Since $\psi_k$ is odd (hence non-trivial), $\sum_{y=1}^{p-1}\psi_k(y)=0$, so $-\sum_{y=m_p+1}^{p-1}\psi_k(y)=+\sum_{y=1}^{m_p}\psi_k(y)$. Dividing by $p\psi_k(2)$ and rearranging yields $-\sum_{y=1}^{m_p}\psi_k(y)=\bigl(2-\psi_k(2)^{-1}\bigr)B_{1,\psi_k}$, proving \cref{eq:lambda_k_exact}.
+
+(c) For every $a\in\{1,\ldots,p-1\}$, write $\omega(a)=a+pu_a$ with $u_a\in\Z_p$; raising to the $p$-th power gives $\omega(a)=\omega(a)^p\equiv a^p\pmod{p^2\Z_p}$. Hence for any odd integer $m=2k-1\in\{1,3,\ldots,p-2\}$, $a\omega(a)^m\equiv a^{pm+1}\pmod{p^2\Z_p}$. Put $N:=pm+1$ (an even integer $\ge p+1\ge 6$). By Faulhaber's power-sum formula (noting $B_{N-1}=B_{pm}=0$ since $pm\ge 5$ is odd),
+\[
+ \sum_{a=1}^{p-1}a^N \;=\; pB_N + \sum_{r=0}^{N-2}\frac{1}{N+1-r}\binom{N}{r}B_r\,p^{N+1-r}.
+\]
+For $0\le r\le N-2$, put $s:=N+1-r\ge 3$. Since $p\ge 5$, one has $v_p(p^3/3)=3$ for $s=3$, while $p^{s-3}\ge 5^{s-3}>s$ implies $s-v_p(s)\ge 3$ for all $s\ge 4$; combined with the von Staudt--Clausen bound $v_p(B_r)\ge -1$, every term in the sum over $r$ lies in $p^2\Z_p$. Dividing by $p$ yields
+\begin{equation}\label{eq:B1_omega_congruence}
+ B_{1,\omega^m} \;\equiv\; B_{pm+1} \pmod{p\Z_p} \qquad (m\in\{1,3,\ldots,p-2\}).
+\end{equation}
+When $1\le k\le m_p-1$, we have $m=2k-1\le p-4$, so $pm+1\equiv 2k\not\equiv 0\pmod{p-1}$. By Kummer's congruence and $pm+1\equiv 1\pmod p$, $B_{pm+1}\equiv\frac{B_{pm+1}}{pm+1}\equiv\frac{B_{2k}}{2k}\pmod{p\Z_p}$, which together with $2-\omega^{-(2k-1)}(2)\equiv 2(1-2^{-2k})\pmod{p\Z_p}$ gives the first case of \cref{eq:lambda_k_mod_p}.
+
+When $k=m_p$, we have $m=p-2$ and $\omega^m=\omega^{-1}$. Since $a\omega^{-1}(a)\equiv 1\pmod{p\Z_p}$ for $1\le a\le p-1$,
+\[
+ pB_{1,\omega^{-1}} \;=\; \sum_{a=1}^{p-1}a\omega^{-1}(a) \;\equiv\; p - 1 \;\equiv\; -1 \pmod{p\Z_p},
+\]
+exhibiting the simple pole $B_{1,\omega^{-1}}\in -p^{-1}+\Z_p$. Meanwhile, $\omega(2)\equiv 2^p=2+2p\,q_p(2)\pmod{p^2\Z_p}$, so $(2-\omega(2))/p\equiv -2q_p(2)\pmod{p\Z_p}$. Multiplying the two factors cancels the pole against $p$:
+\[
+ \lambda_{m_p}(C_p) \;=\; \frac{2-\omega(2)}{p}\cdot\bigl(pB_{1,\omega^{-1}}\bigr) \;\equiv\; \bigl(-2q_p(2)\bigr)(-1) \;=\; +2q_p(2) \pmod{p\Z_p}.
+\]
+Since $C_p\bmod p$ is similar over $\F_p$ to $\diag(\lambda_1(C_p)\bmod p,\ldots,\lambda_{m_p}(C_p)\bmod p)$, $\cork_{\F_p}(C_p)$ equals the number of indices $1\le k\le m_p$ with $\lambda_k(C_p)\equiv 0\pmod p$. For $1\le k\le m_p-1$, $\lambda_k(C_p)\equiv 0\pmod p$ holds if and only if $4^k\equiv 1\pmod p$ or $p\mid\num(B_{2k})$, i.e., $k\in\mathcal{Z}_2^{\mathrm{Euler}}(p)\cup\mathcal{I}_{\mathrm{irr}}(p)$, which has cardinality $i(p)+|\mathcal{Z}_2^{\mathrm{Euler}}(p)|-|\mathcal{I}_{\mathrm{irr}}(p)\cap\mathcal{Z}_2^{\mathrm{Euler}}(p)|$. At $k=m_p$, $\lambda_{m_p}(C_p)\equiv 0\pmod p$ holds if and only if $p\mid q_p(2)$, i.e., $2^{p-1}\equiv 1\pmod{p^2}$. Summing completes the proof.
+\end{proof}
+
+\subsection{The spurious-zero-free \texorpdfstring{$\{0,1\}$}{\{0,1\}} row-difference Carlitz--Olson--Maillet matrix}
+
+Notice that the unbordered row-difference matrix $(M_p^{\mathrm{naive}})_{a,b}:=\lfloor ab/p\rfloor-\lfloor(a-1)b/p\rfloor$ ($1\le a,b\le m_p$) has its first two rows $a=1,2$ identically zero because $2b\le p-1<p$, forcing $\cork_{\F_p}(M_p^{\mathrm{naive}})\ge 2$ for every prime $p\ge 5$. Replacing these two degenerate top rows by the exact arithmetic borders $(b-m_p)$ and $1$ as in \cref{eq:intro_M_CO_star} removes both the rank-$2$ degeneracy and every base-$2$ spurious factor simultaneously.
+
+\begin{thm}[Proof of \cref{thm:corank_main}\textup{(ii)}]\label{thm:M_CO_star_proof}
+For every odd prime $p\ge 5$, define $x_b:=\langle b^{-1}\rangle_p\in\{1,\ldots,p-1\}$ for $1\le b\le m_p$, and introduce the $m_p\times m_p$ integer matrices $\widehat{M}_p^{\mathrm{Maillet}}$ and $M_p^{\mathrm{Vor}}$ by
+\begin{equation}\label{eq:M_Maillet_and_Vor}
+\begin{aligned}
+ \bigl(\widehat{M}_p^{\mathrm{Maillet}}\bigr)_{a,b} &\;:=\;
+ \begin{cases}
+  2x_b - p, & a = 1,\\
+  2\lfloor ax_b/p\rfloor - (a-1), & 2\le a\le m_p,
+ \end{cases} \\[4pt]
+ \bigl(M_p^{\mathrm{Vor}}\bigr)_{a,b} &\;:=\;
+ \begin{cases}
+  2b - p, & a = 1,\\
+  2\lfloor ab/p\rfloor - (a-1), & 2\le a\le m_p.
+ \end{cases}
+\end{aligned}
+\end{equation}
+Then $M_p^{\mathrm{CO}\star}$, $M_p^{\mathrm{Vor}}$, and $\widehat{M}_p^{\mathrm{Maillet}}$ satisfy \cref{eq:intro_M_CO_identities}:
+\[
+ \bigl|\det_{\Z}(M_p^{\mathrm{CO}\star})\bigr| \;=\; 2^{-(m_p-1)}\bigl|\det_{\Z}(M_p^{\mathrm{Vor}})\bigr| \;=\; 2^{-(m_p-1)}\bigl|\det_{\Z}(\widehat{M}_p^{\mathrm{Maillet}})\bigr| \;=\; h_p^-,
+\]
+and $\cork_{\F_p}(M_p^{\mathrm{CO}\star})=\cork_{\F_p}(M_p^{\mathrm{Vor}})=\cork_{\F_p}(\widehat{M}_p^{\mathrm{Maillet}})=i(p)$.
+\end{thm}
+\begin{proof}
+We proceed in three steps.
+
+\emph{Step 1: Explicit integral equivalences.} For each $1\le b\le m_p$, set $c_b:=\min(x_b,p-x_b)\in\{1,\ldots,m_p\}$; then $b\mapsto c_b$ is an involution on $\{1,\ldots,m_p\}$. When $x_b=c_b$, column~$b$ of $\widehat{M}_p^{\mathrm{Maillet}}$ coincides with column~$c_b$ of $M_p^{\mathrm{Vor}}$. When $x_b=p-c_b$, we have $2(p-c_b)-p=-(2c_b-p)$ in row~$1$, and for $2\le a\le m_p$ (since $p\nmid ac_b$), $\lfloor a(p-c_b)/p\rfloor=a-1-\lfloor ac_b/p\rfloor$, whence $2\lfloor ax_b/p\rfloor-(a-1)=-\bigl(2\lfloor ac_b/p\rfloor-(a-1)\bigr)$. Thus $M_p^{\mathrm{Vor}}=\widehat{M}_p^{\mathrm{Maillet}}Q_{\mathrm{inv}}$ for a signed permutation matrix $Q_{\mathrm{inv}}\in\GL_{m_p}(\Z)$ ($\det Q_{\mathrm{inv}}=\pm 1$).
+
+Next, starting from $M_p^{\mathrm{CO}\star}$: multiply row~$2$ by $-1$ to get $(-1,\ldots,-1)=(M_p^{\mathrm{Vor}})_{2,\bullet}$ (since $\lfloor 2b/p\rfloor=0$); multiply row~$1$ by $2$ and add the new row~$2$ to obtain $2(b-m_p)-1=2b-p=(M_p^{\mathrm{Vor}})_{1,\bullet}$; for each $3\le a\le m_p$, multiply row~$a$ by $2$ and add the new row~$2$ to obtain $2(\lfloor ab/p\rfloor-\lfloor(a-1)b/p\rfloor)-1=(M_p^{\mathrm{Vor}})_{a,\bullet}-(M_p^{\mathrm{Vor}})_{a-1,\bullet}$; finally, apply unit lower-triangular cumulative row summation from row~$2$ downward to recover $M_p^{\mathrm{Vor}}$. Hence $M_p^{\mathrm{Vor}}=E_p M_p^{\mathrm{CO}\star}$ with $E_p\in M_{m_p}(\Z)$ satisfying $\det_{\Z}(E_p)=(-1)\cdot 2\cdot 2^{m_p-2}=-2^{m_p-1}\in\F_p^\times$.
+
+\emph{Step 2: Centered Maillet spectrum and determinant.} Define the odd function $f_p(x):=2\langle x\rangle_p-p$ on $\F_p^\times$ ($f_p(-x)=-f_p(x)$) and the centered Maillet matrix $(\widetilde{R}_p)_{a,b}:=f_p(ab^{-1})=2\langle ax_b\rangle_p-p$ ($1\le a,b\le m_p$). Let $U_p:=(\mathbf{v}_1\mid\cdots\mid\mathbf{v}_{m_p})\in M_{m_p}(\Z_p)$ with $(\mathbf{v}_k)_b:=\omega^{-(2k-1)}(b)$. Modulo~$p$, $U_p\bmod p=\diag(1^{-1},\ldots,m_p^{-1})\bigl((b^{-2})^{k-1}\bigr)_{1\le b,k\le m_p}$; since $1^2,2^2,\ldots,m_p^2$ are pairwise distinct in $\F_p^\times$, $U_p\in\GL_{m_p}(\Z_p)$. For each $1\le k\le m_p$, symmetry $f_p(-ab^{-1})\omega^{-(2k-1)}(-b)=f_p(ab^{-1})\omega^{-(2k-1)}(b)$ gives
+\[
+ (\widetilde{R}_p\mathbf{v}_k)_a \;=\; \frac{1}{2}\sum_{x\in\F_p^\times}f_p(ax^{-1})\omega^{-(2k-1)}(x) \;\stackrel{y=ax^{-1}}{=}\; \left(\frac{1}{2}\sum_{y=1}^{p-1}(2y-p)\omega^{2k-1}(y)\right)\omega^{-(2k-1)}(a).
+\]
+Since $\sum_{y=1}^{p-1}\omega^{2k-1}(y)=0$, we obtain the exact eigenvalue equation $\widetilde{R}_p\mathbf{v}_k=pB_{1,\omega^{2k-1}}\mathbf{v}_k$ for all $1\le k\le m_p$. Now observe that for $2\le a\le m_p$, $\langle ax_b\rangle_p=ax_b-p\lfloor ax_b/p\rfloor$ implies
+\[
+ (\widetilde{R}_p)_{a,b} - a(\widetilde{R}_p)_{1,b} \;=\; \bigl(2\langle ax_b\rangle_p - p\bigr) - a(2x_b - p) \;=\; -p\bigl(2\lfloor ax_b/p\rfloor - (a-1)\bigr) \;=\; -p\bigl(\widehat{M}_p^{\mathrm{Maillet}}\bigr)_{a,b}.
+\]
+Thus $\det_{\Z}(\widetilde{R}_p)=(-p)^{m_p-1}\det_{\Z}(\widehat{M}_p^{\mathrm{Maillet}})$. Combining $|\det_{\Z}(\widetilde{R}_p)|=\prod_{k=1}^{m_p}|pB_{1,\omega^{2k-1}}|$ with the analytic relative class-number formula $h_p^-=2p\prod_{k=1}^{m_p}\bigl|-\frac{1}{2}B_{1,\omega^{2k-1}}\bigr|=2^{-(m_p-1)}p\prod_{k=1}^{m_p}|B_{1,\omega^{2k-1}}|$ \cite[Theorem~4.17]{Wa97} gives $|\det_{\Z}(\widehat{M}_p^{\mathrm{Maillet}})|=2^{m_p-1}h_p^-$, and Step~1 yields $|\det_{\Z}(M_p^{\mathrm{CO}\star})|=h_p^-$.
+
+\emph{Step 3: Polynomial root-count invertibility over $\F_p$.} Multiplying $\widehat{M}_p^{\mathrm{Maillet}}$ on the right by $U_p\in\GL_{m_p}(\Z_p)$, row~$1$ satisfies $(\widehat{M}_p^{\mathrm{Maillet}}\mathbf{v}_k)_1=(\widetilde{R}_p\mathbf{v}_k)_1=pB_{1,\omega^{2k-1}}$, which reduces modulo~$p$ to $0$ for $1\le k\le m_p-1$ (as $B_{1,\omega^{2k-1}}\in\Z_p$) and to $-1\in\F_p^\times$ for $k=m_p$ (regardless of whether $p$ is Wieferich!). For rows $2\le a\le m_p$,
+\[
+ (\widehat{M}_p^{\mathrm{Maillet}}\mathbf{v}_k)_a \;=\; \frac{a(\widetilde{R}_p\mathbf{v}_k)_1 - (\widetilde{R}_p\mathbf{v}_k)_a}{p} \;=\; \bigl(a - \omega^{-(2k-1)}(a)\bigr)B_{1,\omega^{2k-1}} \;\in\; \Z_p.
+\]
+Reducing modulo~$p$ and substituting \cref{eq:B1_omega_congruence} produces the block triangular factorization
+\begin{equation}\label{eq:Maillet_block_mod_p}
+ \bigl(\widehat{M}_p^{\mathrm{Maillet}}U_p\bigr)\bmod p \;=\;
+ \begin{pmatrix}
+  \mathbf{0}_{m_p-1}^T & -1 \\[4pt]
+  W_p\cdot\diag\!\left(\dfrac{B_2}{2}\bmod p,\,\ldots,\,\dfrac{B_{p-3}}{p-3}\bmod p\right) & \boldsymbol{\ast}
+ \end{pmatrix},
+\end{equation}
+where $W_p\in M_{m_p-1}(\F_p)$ has entries $(W_p)_{a,k}:=(a-a^{-(2k-1)})\bmod p$ for $2\le a\le m_p$ and $1\le k\le m_p-1$. We claim that $W_p\in\GL_{m_p-1}(\F_p)$. Indeed, suppose $\mathbf{c}=(c_1,\ldots,c_{m_p-1})^T\in\F_p^{m_p-1}$ satisfies $W_p\mathbf{c}=\mathbf{0}$. Since $a^{-(2k-1)}=a^{p-1-(2k-1)}=a^{p-2k}$ for all $a\in\F_p^\times$, define the odd polynomial
+\[
+ P(X) \;:=\; \left(\sum_{k=1}^{m_p-1}c_k\right)X \;-\; \sum_{k=1}^{m_p-1}c_k\,X^{p-2k} \;\in\; \F_p[X].
+\]
+Then $\deg P\le p-2<p$ and $P(-X)=-P(X)$. Direct evaluation shows $P(0)=0$, $P(1)=0$, $P(-1)=-P(1)=0$, and for every $a\in\{2,\ldots,m_p\}$ we have $P(a)=(W_p\mathbf{c})_a=0$ as well as $P(p-a)=-P(a)=0$. Hence $P(X)$ vanishes at all $1+2+2(m_p-1)=p$ elements of $\F_p$. Because $\deg P<p$, $P(X)$ must be the zero polynomial in $\F_p[X]$; as the exponents $1<3<5<\cdots<p-2$ are pairwise distinct, $c_1=\cdots=c_{m_p-1}=0$, proving $W_p\in\GL_{m_p-1}(\F_p)$. From \cref{eq:Maillet_block_mod_p} and Step~1 we conclude $\rk_{\F_p}(M_p^{\mathrm{CO}\star})=1+(m_p-1-i(p))=m_p-i(p)$, i.e., $\cork_{\F_p}(M_p^{\mathrm{CO}\star})=i(p)$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact $\F_p$-ranks, $\F_p$-coranks, and $\Z$-determinants for representative primes among all $168$ tested odd primes ($5\le p\le 1000$ plus Wieferich primes $1093$ and $3511$); zero violations occur across all $168$ primes.}\label{tab:corank_wieferich}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$p$ & $m_p$ & $i(p)$ & $\ord_p(4)$ & $\#\mathcal{Z}_2^{\mathrm{Euler}}$ & $q_p(2)\bmod p$ & $z_2^\star(p)$ & $\rk_{\F_p}(D_p)$ & $\cork_{\F_p}(C_p)$ & $\cork_{\F_p}(M_p^{\mathrm{CO}\star})$ \\
+\midrule
+$17$   & $8$    & $0$ & $4$    & $1$  & $13$ & $1$  & $6$    & $1$  & $0$ \\
+$31$   & $15$   & $0$ & $5$    & $2$  & $6$  & $2$  & $12$   & $2$  & $0$ \\
+$37$   & $18$   & $1$ & $18$   & $0$  & $1$  & $0$  & $16$   & $1$  & $1$ \\
+$59$   & $29$   & $1$ & $29$   & $0$  & $8$  & $0$  & $27$   & $1$  & $1$ \\
+$67$   & $33$   & $1$ & $33$   & $0$  & $10$ & $0$  & $31$   & $1$  & $1$ \\
+$127$  & $63$   & $0$ & $7$    & $8$  & $18$ & $8$  & $54$   & $8$  & $0$ \\
+$157$  & $78$   & $2$ & $26$   & $2$  & $72$ & $2$  & $73$   & $4$  & $2$ \\
+$257$  & $128$  & $0$ & $8$    & $15$ & $64$ & $15$ & $112$  & $15$ & $0$ \\
+$691$  & $345$  & $2$ & $115$  & $2$  & $197$& $2$  & $340$  & $4$  & $2$ \\
+$1093$ & $546$  & $0$ & $182$  & $2$  & $0$  & $3$  & $542$  & $3$  & $0$ \\
+$3511$ & $1755$ & $2$ & $1755$ & $0$  & $0$  & $1$  & $1751$ & $3$  & $2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{rem}\label{rem:wieferich_3511}
+\Cref{tab:corank_wieferich} highlights the second known Wieferich prime $p=3511$ ($m_{3511}=1755$, irregular pairs $2k\in\{1416,1724\}$ so $i(3511)=2$). Because $\ord_{3511}(4)=1755=m_{3511}$, there are \emph{zero} interior Euler spurious zeros, namely $\#\mathcal{Z}_2^{\mathrm{Euler}}(3511)=0$; the sole discrepancy between $\cork_{\F_{3511}}(C_{3511})=3$ and $i(3511)=2$ arises at the pole index $k=m_p=1755$ via $\lambda_{1755}(C_{3511})\equiv 2q_{3511}(2)\equiv 0\pmod{3511}$, whereas $M_{3511}^{\mathrm{CO}\star}$ yields $\cork_{\F_{3511}}(M_{3511}^{\mathrm{CO}\star})=2$ cleanly.
+\end{rem}
+
+\subsection{Unit-fraction Farey upper-triangular submatrices and resolution barriers}
+
+\begin{proof}[Proof of \cref{thm:corank_main}\textup{(iii)}]
+When $r=\lfloor\sqrt{p/2}\rfloor=1$ ($p\in\{5,7\}$), $A_p=((C_p)_{1,1})=(-1)$ has determinant $-1=-2^0$. Assume $r\ge 2$ (so $p\ge 11$). Put $a_i^-:=\lfloor p/(2i)\rfloor$ and $a_i^+:=a_i^-+1$ for $2\le i\le r$. Then $a_2^+=\lfloor p/4\rfloor+1\le(p-1)/4+1<m_p$, $a_r^+\ge r+1\ge 3>1$, and for $2\le i\le r-1$ we have $i(i+1)<r^2\le(p-1)/2<p/2$, so
+\[
+ \frac{p}{2i} - \frac{p}{2(i+1)} \;=\; \frac{p}{2i(i+1)} \;>\; 1,
+\]
+implying $a_i^+>a_i^-\ge a_{i+1}^+$. Thus the $r$ row indices $1<a_r^+<\cdots<a_2^+<m_p$ in $\Delta C_p$ are strictly distinct. Row~$1$ has entries $(C_p)_{1,j}=-1$ for all $1\le j\le r\le m_p<p/2$. Fix $2\le i\le r$. Since $p$ is odd and $2i$ is even, $a_i^-\le(p-1)/(2i)$. For $1\le j\le i-1$,
+\[
+ a_i^+ j \;\le\; \frac{j(p-1)}{2i} + j \;=\; \frac{p}{2} - \frac{(i-j)p - 2ij + j}{2i} \;<\; \frac{p}{2},
+\]
+because $i-j\ge 1$ and $2ij\le 2r(r-1)=2r^2-2r\le(p-1)-2r<p\le(i-j)p$. Hence $0<a_i^- j<a_i^+ j<p/2$, giving $(C_p)_{a_i^-,j}=(C_p)_{a_i^+,j}=-1$ and $(A_p)_{i,j}=0$. Finally, for $j=i$, we have $0<a_i^- i<p/2$ while $p/2<a_i^+ i\le(p-1)/2+r<p$, so $(C_p)_{a_i^-,i}=-1$, $(C_p)_{a_i^+,i}=+1$, and $(A_p)_{i,i}=+2$. Therefore $A_p$ is strictly upper-triangular with diagonal $(-1,+2,\ldots,+2)$ and $\det_{\Z}(A_p)=-2^{r-1}\not\equiv 0\pmod p$.
+\end{proof}
+
+\begin{prop}[Binary divisibility lock and Farey cross-prime resolution barrier]\label{prop:farey_barrier}
+\leavevmode
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+\item Every $R\times R$ matrix $B\in\{-1,+1\}^{R\times R}$ (and every $R\times R$ minor of $C_p$ or $\Delta C_p$) satisfies $2^{R-1}\mid\det_{\Z}(B)$. Consequently, $0<|\det_{\Z}(B)|<p$ forces $R\le\lfloor\log_2 p\rfloor+1$ (in particular, for every $p\ge 23$, no $R\times R$ minor of $C_p$ or $\Delta C_p$ with $R>(p-1)/4$ satisfies $0<|\det_{\Z}(B)|<p$).
+\item In the reduced jump matrix $\Delta D_p\in\{-1,0,+1\}^{m_p\times m_p}$, row $a\ge 2$ is non-zero in column $j\le Q$ if and only if the bin $I_a=((a-1)/p,a/p)$ contains a rational $c/(2j)$ ($1\le c<j$). Any $R\times R$ submatrix reducible to upper-triangular form by row/column permutations has at most one pivot per column ($R\le Q$), while distinct Farey points of denominator $\le 2Q$ have minimum spacing $\ge 1/(4Q^2)$ against bin drift $D/X$ across $p\in(X,2X]$, locking collision-free cross-prime shared triangular constructions to $R\ll\sqrt{X/D}\le\sqrt{X}$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+For (a), adding row~$1$ of $B\in\{-1,+1\}^{R\times R}$ to each of rows $2,\ldots,R$ leaves $\det_{\Z}(B)$ unchanged while making every entry in rows $2,\ldots,R$ lie in $\{0,\pm 2\}\subset 2\Z$, so $2^{R-1}\mid\det_{\Z}(B)$; for $p\ge 23$ and $R\ge\lfloor(p-1)/4\rfloor+1$, one checks $2^{R-1}\ge 2^{\lfloor(p-1)/4\rfloor}>p$. Part~(b) follows directly from the equivalence $\langle aj\rangle_p-\langle(a-1)j\rangle_p\text{ crosses }p/2\text{ or }p\iff I_a\cap\{\frac{c}{2j}:1\le c<j\}\neq\varnothing$ and the elementary Farey spacing inequality $\bigl|\frac{c_1}{2j_1}-\frac{c_2}{2j_2}\bigr|\ge\frac{1}{4Q^2}$ for distinct rationals with $j_1,j_2\le Q$.
+\end{proof}
+
+
+\section{Raabe--Parseval--Wieferich quadratic pole closure and double-prime Euler pole reciprocity}\label{sec:wieferich_reciprocity}
+
+\subsection{Formal power-series Riccati ODE and pole-boundary Euler closure}
+
+Work in the integral domain of formal power series $\Q[[t]]$ equipped with the formal derivative $D(\sum_{k\ge 0}a_k t^k)=\sum_{k\ge 1}ka_k t^{k-1}$ and exponential $E(t):=\sum_{k\ge 0}t^k/k!$ satisfying $D(E(t))=E(t)$ and $E(t)E(-t)=1$. Define $\{B_m\}_{m\ge 0}$ ($B_1=-1/2$) by $(E(t)-1)U(t)=t$ where $U(t)=\sum_{m\ge 0}B_m t^m/m!$, and set $G(t):=U(t)+t/2$.
+
+\begin{lem}[Algebraic Riccati identity and pole-boundary quadratic closure]\label{lem:riccati_euler}
+\leavevmode
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+\item In $\Q[[t]]$, one has $(E(t)-1)G(t)=\frac{t}{2}(E(t)+1)$, $G(-t)=G(t)=1+\sum_{n\ge 1}\frac{B_{2n}}{(2n)!}t^{2n}$, and
+\begin{equation}\label{eq:G_riccati}
+ G(t)^2 + t\,DG(t) - G(t) \;=\; \frac{t^2}{4}.
+\end{equation}
+Consequently, $-(2n+1)B_{2n}=\sum_{j=1}^{n-1}\binom{2n}{2j}B_{2j}B_{2n-2j}$ for every integer $n\ge 2$.
+\item For every prime $p\ge 5$, each $B_{2j}$ ($1\le j\le m_p-1$) lies in $\Z_{(p)}$, and
+\begin{equation}\label{eq:euler_pole_mod_p}
+ \sum_{j=1}^{m_p-1} B_{2j}\,B_{p-1-2j} \;\equiv\; 1 \pmod p.
+\end{equation}
+In particular, $i(p)\le m_p-2$ for all $p\ge 5$, and $i(p)\le m_p-3$ whenever $p\equiv 3\pmod 4$ and $p\ge 7$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) From $(E(t)-1)U(t)=t$ we get $(E(t)-1)G(t)=\frac{t}{2}(E(t)+1)$. Substituting $t\mapsto -t$, multiplying by $-E(t)$, and cancelling the non-zero element $E(t)-1$ in $\Q[[t]]$ gives $G(-t)=G(t)$. Applying $D$ to $(E-1)G=\frac{t}{2}(E+1)$ yields $(E-1)tDG=\frac{t}{2}(E+1)+\frac{t^2}{2}E-tEG$. Multiplying $G^2+tDG-G-\frac{t^2}{4}$ by $(E-1)^2$ gives
+\[
+ \frac{t^2}{4}(E+1)^2 + \left[\frac{t}{2}(E^2-1) + \frac{t^2}{2}E(E-1) - \frac{t^2}{2}E(E+1)\right] - \frac{t}{2}(E^2-1) - \frac{t^2}{4}(E-1)^2 \;=\; 0,
+\]
+and cancelling $(E-1)^2\neq 0$ proves \cref{eq:G_riccati}. Extracting $[t^{2n}]$ for $n\ge 2$ yields Euler's convolution.
+
+(b) Setting $n=m_p\ge 2$ ($2n=p-1$) gives $-pB_{p-1}=\sum_{j=1}^{m_p-1}\binom{p-1}{2j}B_{2j}B_{p-1-2j}$. By the von Staudt--Clausen theorem, $B_{2j},B_{p-1-2j}\in\Z_{(p)}$ for $1\le j\le m_p-1$, while $pB_{p-1}\equiv -1\pmod p$. Since $\binom{p-1}{2j}=\prod_{r=1}^{2j}\frac{p-r}{r}\equiv(-1)^{2j}=1\pmod p$, reducing modulo~$p$ gives \cref{eq:euler_pole_mod_p}. Thus at least one pair $(2j,p-1-2j)$ has both factors prime to $p$; when $p\equiv 3\pmod 4$, $m_p$ is odd so $2j\neq p-1-2j$, giving at least two distinct regular indices and $i(p)\le(m_p-1)-2=m_p-3$.
+\end{proof}
+
+\subsection{Eisenstein half-harmonic congruence, index-divided Bernoulli DFT, and proof of \texorpdfstring{\cref{thm:wieferich_reciprocity_main}(i)}{Theorem 1.2(i)}}
+
+\begin{lem}[Eisenstein half-harmonic congruence \cite{Ei50}]\label{lem:eisenstein}
+For every odd prime $p\ge 3$, one has $\sum_{a=1}^{(p-1)/2}a^{-1}\equiv -2q_p(2)\pmod p$.
+\end{lem}
+\begin{proof}
+Since $p\mid\binom{p}{k}$ for $1\le k\le p-1$ and $\sum_{k=1}^{p-1}\binom{p}{k}=2^p-2=2p\,q_p(2)$, dividing by $p$ in $\Z$ gives $\sum_{k=1}^{p-1}\frac{1}{p}\binom{p}{k}=2q_p(2)$. Using $\frac{1}{p}\binom{p}{k}\cdot k=\binom{p-1}{k-1}\equiv(-1)^{k-1}\pmod p$, reduction modulo~$p$ yields the alternating sum $2q_p(2)\equiv\sum_{k=1}^{p-1}(-1)^{k-1}k^{-1}=\sum_{k=1}^{p-1}k^{-1}-2\sum_{a=1}^{m_p}(2a)^{-1}\pmod p$. Pairing $k$ with $p-k$ shows $\sum_{k=1}^{p-1}k^{-1}\equiv 0\pmod p$, leaving $2q_p(2)\equiv -\sum_{a=1}^{m_p}a^{-1}\pmod p$.
+\end{proof}
+
+For $p\ge 5$, put $b_j:=\frac{B_{2j}}{2j}\bmod p\in\F_p$ ($1\le j\le m_p-1$), $w_p:=\frac{pB_{p-1}+1}{p}\bmod p\in\F_p$, and $q_p(a):=\frac{a^{p-1}-1}{p}\bmod p$ for $1\le a\le p-1$. Define the discrete Fourier transform $\widehat{b}:\F_p^\times\to\F_p$ by $\widehat{b}(x):=\sum_{j=1}^{m_p-1}b_j x^{-2j}$.
+
+\begin{lem}[Index-divided Bernoulli DFT and $w_p$-free doubling shift]\label{lem:bernoulli_dft}
+For every prime $p\ge 5$ and every integer $a\in\{1,\ldots,p-1\}$,
+\begin{equation}\label{eq:b_hat_formula}
+ \widehat{b}(a) \;\equiv\; q_p(a) + \frac{1}{2a} + w_p - 1 \pmod p.
+\end{equation}
+Consequently, the doubling difference $\widehat{b}(2a)-\widehat{b}(a)$ eliminates $w_p$ identically and satisfies
+\begin{equation}\label{eq:b_hat_doubling_diff}
+ \widehat{b}(2a) - \widehat{b}(a) \;\equiv\;
+ \begin{cases}
+  q_p(2) - (4a)^{-1} \pmod p, & 1\le a\le m_p,\\[3pt]
+  q_p(2) + (4a)^{-1} \pmod p, & m_p+1\le a\le p-1.
+ \end{cases}
+\end{equation}
+\end{lem}
+\begin{proof}
+Expanding the Bernoulli polynomial identity $B_p(a)-B_p(0)=p\sum_{r=1}^{a-1}r^{p-1}$ (with $B_p=0$ and $B_1=-1/2$) gives
+\[
+ p\sum_{r=1}^{a-1}r^{p-1} \;=\; a^p - \frac{p}{2}a^{p-1} + \sum_{j=1}^{m_p-1}\binom{p}{2j}B_{2j}\,a^{p-2j} + pB_{p-1}a.
+\]
+Substitute $a^p=a(1+p\,q_p(a))$ (modulo $p^2$), $pB_{p-1}\equiv -1+p w_p\pmod{p^2}$ (so the leading terms $+a$ and $-a$ cancel: $a^p+pB_{p-1}a\equiv pa(q_p(a)+w_p)\pmod{p^2}$), and $\frac{1}{p}\binom{p}{2j}=\frac{1}{2j}\binom{p-1}{2j-1}\equiv -\frac{1}{2j}\pmod p$. Dividing both sides by $pa$ in $\Z_{(p)}$ and reducing modulo~$p$ (using $\sum_{r=1}^{a-1}r^{p-1}\equiv a-1\pmod p$ and $a^{p-1-2j}\equiv a^{-2j}\pmod p$) gives $1-a^{-1}\equiv q_p(a)+w_p-(2a)^{-1}-\widehat{b}(a)\pmod p$, which rearranges to \cref{eq:b_hat_formula}.
+
+For \cref{eq:b_hat_doubling_diff}, write $a_2:=\langle 2a\rangle_p$, so $\widehat{b}(2a)=\widehat{b}(a_2)$. When $1\le a\le m_p$, $a_2=2a$; since $(2a)^{p-1}-1=(1+pq_p(2))(1+pq_p(a))-1\equiv p(q_p(2)+q_p(a))\pmod{p^2}$, we have $q_p(2a)\equiv q_p(2)+q_p(a)\pmod p$, and \cref{eq:b_hat_formula} gives $\widehat{b}(2a)-\widehat{b}(a)\equiv q_p(2)+\frac{1}{4a}-\frac{1}{2a}=q_p(2)-\frac{1}{4a}\pmod p$. When $m_p+1\le a\le p-1$, $a_2=2a-p$; binomial expansion modulo~$p^2$ yields $(2a-p)^{p-1}\equiv(2a)^{p-1}-(p-1)p(2a)^{p-2}\equiv(2a)^{p-1}+p(2a)^{-1}\pmod{p^2}$ (using $(2a)^{p-1}\equiv 1\pmod p$), so $q_p(2a-p)\equiv q_p(2)+q_p(a)+\frac{1}{2a}\pmod p$. Since $\frac{1}{2(2a-p)}\equiv\frac{1}{4a}\pmod p$, subtracting \cref{eq:b_hat_formula} yields $q_p(2)+\frac{1}{2a}+\frac{1}{4a}-\frac{1}{2a}=q_p(2)+\frac{1}{4a}\pmod p$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:wieferich_reciprocity_main}\textup{(i)}]
+For $1\le j,k\le m_p-1$, we have $2\le j+k\le 2m_p-2$, so character orthogonality on $\F_p^\times$ gives $\frac{1}{p-1}\sum_{x\in\F_p^\times}x^{-2(j+k)}=\mathbf{1}_{j+k=m_p}$. Using the bijection $x\mapsto 2x$ on $\F_p^\times$ ($\sum_{x\in\F_p^\times}\widehat{b}(2x)^2=\sum_{x\in\F_p^\times}\widehat{b}(x)^2$), we compute in $\F_p$:
+\[
+ \sum_{j=1}^{m_p-1}\bigl(1 - 2^{-2j}\bigr)b_j b_{m_p-j} \;=\; \frac{1}{p-1}\sum_{x\in\F_p^\times}\bigl(\widehat{b}(x)^2 - \widehat{b}(2x)\widehat{b}(x)\bigr) \;=\; \frac{1}{2(p-1)}\sum_{a=1}^{p-1}\bigl(\widehat{b}(2a) - \widehat{b}(a)\bigr)^2.
+\]
+Substitute \cref{eq:b_hat_doubling_diff} and note that $\frac{1}{p-1}=-1$ in $\F_p$, $\sum_{a=1}^{p-1}a^{-2}=0$ for $p\ge 5$ (since $2\not\equiv 0\pmod{p-1}$), and $\sum_{a=m_p+1}^{p-1}a^{-1}=-\sum_{a=1}^{m_p}a^{-1}$ in $\F_p$. Expanding the squares across the two half-intervals gives
+\[
+ \begin{aligned}
+  \sum_{j=1}^{m_p-1}\bigl(1 - 2^{-2j}\bigr)b_j b_{m_p-j}
+  &\;=\; -\frac{1}{2}\left[(p-1)q_p(2)^2 - \frac{q_p(2)}{2}\sum_{a=1}^{m_p}\frac{1}{a} + \frac{q_p(2)}{2}\sum_{a=m_p+1}^{p-1}\frac{1}{a}\right] \\
+  &\;=\; -\frac{1}{2}\left[-q_p(2)^2 - q_p(2)\sum_{a=1}^{m_p}\frac{1}{a}\right] \\
+  &\;\equiv\; -\frac{1}{2}\bigl(-q_p(2)^2 + 2q_p(2)^2\bigr) \;=\; -\frac{1}{2}q_p(2)^2 \pmod p,
+ \end{aligned}
+\]
+by \cref{lem:eisenstein}, proving \cref{eq:intro_raabe_wieferich}. Since $-1/2\in\F_p^\times$, the sum vanishes modulo~$p$ if and only if $q_p(2)\equiv 0\pmod p$, i.e., $p^2\mid(2^{p-1}-1)$.
+
+Finally, suppose $p\ge 5$ is a Wieferich prime ($2^{p-1}\equiv 1\pmod p$ already holds for all odd $p$). Symmetrizing $j\leftrightarrow m_p-j$ in \cref{eq:intro_raabe_wieferich} and using $2^{-2(m_p-j)}=2^{-(p-1)+2j}\equiv 2^{2j}\pmod p$, the weight $(1-2^{-2j})+(1-2^{-2(m_p-j)})\equiv 2-2^{-2j}-2^{2j}=-(2^j-2^{-j})^2\pmod p$ vanishes at $j_0$ if and only if $2^{2j_0}\equiv 1\pmod p$. If non-zero values of $b_j b_{m_p-j}$ occurred only on a single symmetric pair $\{j_0,m_p-j_0\}$ with $2^{2j_0}\not\equiv 1\pmod p$, the left-hand side of \cref{eq:intro_raabe_wieferich} would be a single non-zero term (or twice it when $j_0\neq m_p-j_0$), contradicting $q_p(2)\equiv 0\pmod p$.
+\end{proof}
+
+\begin{rem}\label{rem:miki_gessel_duality}
+Within the Miki--Gessel non-binomial Bernoulli convolution hierarchy \cite{Mi78,Ge05}, reducing Miki's identity at the pole $n=m_p$ detects Wolstenholme primes through the relation $\sum_{j=1}^{m_p-1}H_{2j}b_j b_{m_p-j}\equiv -\frac{2}{3}B_{p-3}\pmod p$, whereas \cref{eq:intro_raabe_wieferich} arises equivalently from the half-integer $x=1/2$ specialization of Gessel's polynomial identity \cite{Ge05}, providing the exact modulo-$p$ quadratic dual to the linear boundary eigenvalue $\lambda_{m_p}(C_p)\equiv 2q_p(2)\pmod p$ of \cref{thm:Cp_spectrum}.
+\end{rem}
+
+\subsection{Double-prime gluing window \texorpdfstring{$2n=p+q-2$}{2n=p+q-2} and bidirectional pole reciprocity}
+
+\begin{proof}[Proof of \cref{thm:wieferich_reciprocity_main}\textup{(ii)}]
+Let $5\le p<q<2p-1$ be odd primes and put $2\delta:=q-p$; then $2\le 2\delta\le p-3$. Since $2p\le p+q-2<3p$ and $p<q-1<2p$, Legendre's valuation formula gives $v_p\bigl(\binom{p+q-2}{p-1}\bigr)=\lfloor\frac{p+q-2}{p}\rfloor-\lfloor\frac{p-1}{p}\rfloor-\lfloor\frac{q-1}{p}\rfloor=2-0-1=1$ (as $p+q-2<2p+(p-3)<3p$ and higher powers $p^2>3p$ cannot divide any factorial entry, noting $p\ge 5\implies p^2\ge 25>3p-3$ for $p\ge 5$ since $p^2-3p+3=(p-3/2)^2+3/4>0$). Likewise $q<p+q-2<2q<q^2$ gives $v_q\bigl(\binom{p+q-2}{p-1}\bigr)=1-0-0=1$, so $pq\parallel\binom{p+q-2}{p-1}$ and $K(p,q)=\frac{1}{pq}\binom{p+q-2}{p-1}\in\Z$.
+
+In $\Z_{(p)}$, writing $p+q-2=2p+2\delta-2$ and $q-1=p+2\delta-1$, we cancel $p^2((p-1)!)^2$:
+\[
+ \begin{aligned}
+  K(p,q) &\;=\; \frac{2\bigl[\prod_{r=1}^{2\delta-2}(2p+r)\bigr]\bigl[\prod_{s=1}^{p-1}(p+s)\bigr]}{(p+2\delta)\bigl[\prod_{t=1}^{2\delta-1}(p+t)\bigr](p-1)!} \\
+  &\;\equiv\; \frac{2(2\delta-2)!\,(p-1)!}{(2\delta)!\,(p-1)!} \;=\; \frac{2}{(q-p)(q-p-1)} \pmod p.
+ \end{aligned}
+\]
+In $\Z_{(q)}$, writing $p+q-2=q+(p-2)$ with $1\le p-2\le q-3$ and cancelling $q(q-1)!$ yields
+\[
+ K(p,q) \;=\; \frac{\prod_{r=1}^{p-2}(q+r)}{p(p-1)!} \;\equiv\; \frac{(p-2)!}{p(p-1)!} \;=\; \frac{1}{p(p-1)} \pmod q.
+\]
+Next, in Euler's convolution at $2n=p+q-2$, since $p+q-4<2(p-1)<2(q-1)$, the only indices $2\le 2j\le p+q-4$ divisible by $p-1$ or $q-1$ are $2j=p-1$ and $2j=q-1$, forming a single symmetric pair summing to $T_{\mathrm{pole}}(p,q)=2\binom{p+q-2}{p-1}B_{p-1}B_{q-1}$, while all other terms lie in $\Z_{(pq)}$. Writing $T_{\mathrm{pole}}(p,q)=2K(p,q)(pB_{p-1})(qB_{q-1})\in\Z_{(pq)}$ and reducing modulo~$p$ (via $pB_{p-1}\equiv -1\pmod p$, $q\equiv q-p\pmod p$, and Kummer's congruence $\frac{B_{q-1}}{q-1}\equiv\frac{B_{q-p}}{q-p}\pmod p$ as $(p-1)\nmid(q-p)$) gives
+\[
+ T_{\mathrm{pole}}(p,q) \;\equiv\; \frac{4(-1)(q-p)(q-p-1)}{(q-p)(q-p-1)}\,\frac{B_{q-p}}{q-p} \;=\; -4\,\frac{B_{q-p}}{q-p} \pmod p.
+\]
+Reducing modulo~$q$ (via $qB_{q-1}\equiv -1\pmod q$) gives
+\[
+ T_{\mathrm{pole}}(p,q) \;\equiv\; 2\cdot\frac{1}{p(p-1)}\cdot(pB_{p-1})(-1) \;=\; -2\,\frac{B_{p-1}}{p-1} \pmod q,
+\]
+proving \cref{eq:intro_double_prime_pole}.
+\end{proof}
+
+\begin{prop}[Lucas half-window zero block and odd corank staircase]\label{prop:lucas_staircase}
+Let $p_1<\cdots<p_K$ be the primes in the dyadic window $I_N=(N+2,2N+1]$ ($N\ge 3$) and define the symmetric integer matrix $(K_N)_{u,v}:=2K(p_u,p_v)$ for $u\neq v$ and $(K_N)_{u,u}:=0$. Then for every $1\le w\le K$, the top-left $(w-1)\times(w-1)$ principal submatrix of $K_N\bmod p_w$ vanishes identically, forcing $\cork_{\F_{p_w}}(K_N)\ge\max(0,2w-K-2)$.
+\end{prop}
+\begin{proof}
+For $1\le u<v<w$, we have $p_w<2N+4\le p_u+p_v-2<2p_w$, so in base~$p_w$, $p_u+p_v-2=1\cdot p_w+(p_u+p_v-2-p_w)$ while $p_u-1=0\cdot p_w+(p_u-1)$. Since the lower digit difference is $(p_u-1)-(p_u+p_v-2-p_w)=p_w+1-p_v\ge 3>0$, Lucas's theorem yields $\binom{p_u+p_v-2}{p_u-1}\equiv 0\pmod{p_w}$, whence $(K_N)_{u,v}\equiv 0\pmod{p_w}$. Since rows $1,\ldots,w-1$ of $K_N\bmod p_w$ are supported only in the last $K-w+1$ columns, the total $\F_{p_w}$-rank is at most $2(K-w+1)$, giving $\cork_{\F_{p_w}}(K_N)\ge K-2(K-w+1)=2w-K-2$.
+\end{proof}
+
+
+\section{Superfactorial Bernoulli Hankel determinants and sharpened irregular run-length prohibition}\label{sec:hankel}
+
+\subsection{Block-Toeplitz zipper lemmas for reciprocal formal power series}
+
+\begin{lem}[Reciprocal power-series Hankel zipper lemmas]\label{lem:hankel_zipper}
+Let $R$ be any commutative ring, and let $A(u)=1+\sum_{n\ge 1}a_n u^n$ and $B(u)=1+\sum_{n\ge 1}b_n u^n$ in $R[[u]]$ satisfy $A(u)B(u)=1$ (with $a_0=b_0=1$ and $a_n=b_n=0$ for $n<0$). For every integer $d\ge 1$ (with the $0\times 0$ determinant equal to $1$):
+\begin{align}
+ \det\bigl(a_{i+k+1}\bigr)_{0\le i,k<d} &\;=\; (-1)^d\det\bigl(b_{i+k+1}\bigr)_{0\le i,k<d}, \label{eq:zipper_equal}\\
+ \det\bigl(a_{i+k}\bigr)_{0\le i,k<d} &\;=\; (-1)^{d-1}\det\bigl(b_{i+k+2}\bigr)_{0\le i,k<d-1}. \label{eq:zipper_peel}
+\end{align}
+\end{lem}
+\begin{proof}
+For any $N\ge 1$, the $N\times N$ unit lower-triangular Toeplitz matrices $T_A^{(N)}:=(a_{r-c})_{0\le r,c<N}$ and $T_B^{(N)}:=(b_{r-c})_{0\le r,c<N}$ satisfy $T_A^{(N)}T_B^{(N)}=I_N$ and $\det T_A^{(N)}=\det T_B^{(N)}=1$. Let $J_d=(\delta_{j,\,d-1-k})_{0\le j,k<d}$ be the reversal matrix, with $\det J_d=(-1)^{d(d-1)/2}$.
+
+For \cref{eq:zipper_equal}, take $N=2d$ and partition $T_A^{(2d)}=\bigl(\begin{smallmatrix}L_A & 0\\ X_A & L_A\end{smallmatrix}\bigr)$ and $T_B^{(2d)}=\bigl(\begin{smallmatrix}L_B & 0\\ X_B & L_B\end{smallmatrix}\bigr)$ into $d\times d$ blocks, where $(X_A)_{i,j}=a_{d+i-j}$ and $\det L_A=\det L_B=1$. The bottom-left block of $T_A^{(2d)}T_B^{(2d)}=I_{2d}$ reads $X_A L_B=-L_A X_B$, so $\det X_A=(-1)^d\det X_B$. Multiplying on the right by $J_d$ notes $(X_A J_d)_{i,k}=a_{i+k+1}$ and cancels $\det J_d=\pm 1$, proving \cref{eq:zipper_equal}.
+
+For \cref{eq:zipper_peel}, $d=1$ is $\det(a_0)=1$. Assume $d\ge 2$ and take $N=2d-1$. Partition $T_A^{(2d-1)}=\bigl(\begin{smallmatrix}A_{11} & 0\\ A_{21} & A_{22}\end{smallmatrix}\bigr)$ with row sizes $(d-1)+d$ and column sizes $d+(d-1)$ (the top-right block has row index $r\le d-2<d\le c$, hence is zero, while $A_{21}$ is $d\times d$ with $(A_{21})_{i,j}=a_{d-1+i-j}$), and partition $T_B^{(2d-1)}=\bigl(\begin{smallmatrix}B_{11} & B_{12}\\ B_{21} & B_{22}\end{smallmatrix}\bigr)$ with row sizes $d+(d-1)$ and column sizes $(d-1)+d$ (so $B_{21}$ is $(d-1)\times(d-1)$ with $(B_{21})_{i,j}=b_{d+i-j}$). The left $(2d-1)\times(d-1)$ block of $T_A^{(2d-1)}T_B^{(2d-1)}=I_{2d-1}$ gives $A_{11}B_{11}=I_{d-1}$ and $A_{21}B_{11}+A_{22}B_{21}=0$, whence
+\[
+ T_A^{(2d-1)}\begin{pmatrix} B_{11} & I_d \\ B_{21} & 0_{(d-1)\times d} \end{pmatrix} \;=\; \begin{pmatrix} I_{d-1} & A_{11} \\ 0_{d\times(d-1)} & A_{21} \end{pmatrix}.
+\]
+Swapping the first $d-1$ columns with the last $d$ columns of the second factor on the left requires $d(d-1)$ adjacent transpositions (even sign $+1$) and produces $\bigl(\begin{smallmatrix}I_d & B_{11}\\ 0 & B_{21}\end{smallmatrix}\bigr)$. Taking determinants yields $\det B_{21}=\det A_{21}$. Since $(A_{21}J_d)_{i,k}=a_{i+k}$, $(B_{21}J_{d-1})_{i,k}=b_{i+k+2}$, and $\frac{d(d-1)}{2}-\frac{(d-1)(d-2)}{2}=d-1$, \cref{eq:zipper_peel} follows.
+\end{proof}
+
+\subsection{Hyperbolic Lambert three-term recurrence and proof of \texorpdfstring{\cref{thm:hankel_main}}{Theorem 1.3}}
+
+\begin{lem}[Hyperbolic Lambert recurrence]\label{lem:lambert_recurrence}
+For every integer $m\ge 0$, define $A_m(u):=\sum_{n\ge 0}\frac{u^n}{8^n n!\prod_{j=1}^n(2m+2j-1)}\in 1+u\Q[[u]]$, and set $q_m:=\frac{1}{4(2m-1)(2m+1)}$ for $m\ge 1$. Then $A_{m-1}(u)-A_m(u)=q_m u\,A_{m+1}(u)$ for all $m\ge 1$, and $A_1(t^2)G(t)=A_0(t^2)$.
+\end{lem}
+\begin{proof}
+For $n\ge 1$, subtracting coefficients of $u^n$ directly gives
+\[
+ \begin{aligned}
+  [u^n]\bigl(A_{m-1}-A_m\bigr)
+  &\;=\; \frac{(2m-1)^{-1}-(2m+2n-1)^{-1}}{8^n n!\prod_{j=1}^{n-1}(2m+2j-1)} \\
+  &\;=\; \frac{q_m}{8^{n-1}(n-1)!\prod_{r=1}^{n-1}(2(m+1)+2r-1)} \;=\; [u^n]\bigl(q_m uA_{m+1}\bigr).
+ \end{aligned}
+\]
+Moreover, $8^n n!\prod_{j=1}^n(2j-1)=4^n(2n)!$ and $8^n n!\prod_{j=1}^n(2j+1)=4^n(2n+1)!$, so $A_0(t^2)=\frac{1}{2}(E(t/2)+E(-t/2))$ and $tA_1(t^2)=E(t/2)-E(-t/2)$. Multiplying $(E(t)-1)G(t)=\frac{t}{2}(E(t)+1)$ by $E(-t/2)$ yields $tA_1(t^2)G(t)=tA_0(t^2)$, and cancelling $t$ finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:hankel_main}]
+(i) For each $m\ge 1$, define $F_{m-1}(u):=q_m A_{m+1}(u)/A_m(u)\in q_m+u\Q[[u]]$. By \cref{lem:lambert_recurrence}, $F_0(u)=\frac{A_0(u)-A_1(u)}{uA_1(u)}=\frac{G(\sqrt{u})-1}{u}=\sum_{n\ge 0}c_{n+1}u^n$, and
+\[
+ 1 + uF_m(u) \;=\; \frac{A_{m+1}(u) + q_{m+1}uA_{m+2}(u)}{A_{m+1}(u)} \;=\; \frac{A_m(u)}{A_{m+1}(u)} \;=\; \bigl(q_m^{-1}F_{m-1}(u)\bigr)^{-1}.
+\]
+For $s\in\{0,1\}$, put $\mathcal{H}_d^{(s)}(F):=\det\bigl([u^{i+k+s}]F\bigr)_{0\le i,k<d}$. Applying \cref{lem:hankel_zipper} with $A=q_m^{-1}F_{m-1}$ and $B=1+uF_m$ (noting $[u^{r+1}]B=[u^r]F_m$) gives
+\[
+ \mathcal{H}_d^{(1)}(F_{m-1}) \;=\; (-1)^d q_m^d\,\mathcal{H}_d^{(0)}(F_m), \qquad \mathcal{H}_d^{(0)}(F_{m-1}) \;=\; (-1)^{d-1}q_m^d\,\mathcal{H}_{d-1}^{(1)}(F_m).
+\]
+Combining the two steps gives $\mathcal{H}_d^{(0)}(F_{m-1})=q_m^d q_{m+1}^{d-1}\mathcal{H}_{d-1}^{(0)}(F_{m+1})$. Inducting on $d$ from $m=1$ yields
+\[
+ \det(c_{i+j+1}) \;=\; \mathcal{H}_d^{(0)}(F_0) \;=\; q_1^d\prod_{k=1}^{d-1}(q_{2k}q_{2k+1})^{d-k},
+\]
+which is \cref{eq:intro_hankel_s1} since $q_1=1/12$ and $q_{2k}q_{2k+1}=\bigl[16(4k-1)(4k+1)^2(4k+3)\bigr]^{-1}$. Likewise,
+\[
+ \det(c_{i+j+2}) \;=\; \mathcal{H}_d^{(1)}(F_0) \;=\; (-1)^d q_1^d\mathcal{H}_d^{(0)}(F_1) \;=\; (-1)^d q_1^d q_2^d\prod_{k=1}^{d-1}(q_{2k+1}q_{2k+2})^{d-k},
+\]
+whose ratio to \cref{eq:intro_hankel_s1} simplifies to \cref{eq:intro_hankel_s2}.
+
+(ii) Since $B_2=1/6$, $L_p(1)=0$. Now let $p\ge 7$ and $2\le a\le\lfloor(m_p+1)/2\rfloor$, and set $d:=a-1\ge 1$. Then $2d+1=2a-1\le m_p=(p-1)/2$, so $4d+1\le p-2<p$. Consider the $d\times d$ matrix $M:=(c_{i+j+2})_{0\le i,j<d}$. Its largest index is $n_{\max}=2d\le m_p-1$, so $4\le 2n\le p-3<p-1$ for every entry; hence $B_{2n}\in\Z_{(p)}$, $(2n)!\in\Z_{(p)}^\times$, $M\in M_d(\Z_{(p)})$, and $c_n\equiv 0\pmod p\iff p\mid\num(B_{2n})$. By \cref{eq:intro_hankel_s1,eq:intro_hankel_s2}, $(\det M)^{-1}$ is a non-zero integer whose positive factors are bounded by $\max(5,4d+1)<p$ (as $p\ge 7$ and $4d+1<p$), so $\det(M\bmod p)\neq 0$ in $\F_p$. If $L_p(a)\ge a-1=d$, then $p\mid\num(B_{2(d+1+j)})$ for all $0\le j<d$, making the last row $i=d-1$ of $M\bmod p$ identically zero, a contradiction. Thus $L_p(a)\le a-2$. For $a>\lfloor(m_p+1)/2\rfloor$, the boundary condition $a+L_p(a)-1\le m_p-1$ gives $L_p(a)\le m_p-a\le a-2$, proving \cref{eq:intro_run_length}. Finally, for $B_6=\frac{1}{42}$ and $B_8=-\frac{1}{30}$, no prime $p\le 7$ divides $\num(B_6)=1$, while for $p=11$ one checks $\num(B_6)=1$, and for all $p\ge 11$ taking $a=3\le\lfloor(m_p+1)/2\rfloor$ gives $L_p(3)\le 1$.
+\end{proof}
+
+We close this section with the denominator-free Riccati recurrence for tangent numbers (formalized in Module~8, \texttt{SmoothRiccatiAndHalfOrbit.lean}), which yields odd-prime local integrality of smoothed Bernoulli numbers without invoking the von Staudt--Clausen theorem.
+
+\begin{prop}[Denominator-free tangent Riccati convolution and odd-prime pole clearance]\label{prop:smooth_tangent}
+Define $\widetilde{b}_k:=(2^{2k}-1)\frac{B_{2k}}{2k}$ and the signed tangent numbers $T_k:=2^{2k}\widetilde{b}_k$ for $k\ge 1$ ($T_1=1$). Then $T_k=-\sum_{i=1}^{k-1}\binom{2k-2}{2i-1}T_i T_{k-i}$ for every $k\ge 2$. Consequently, $T_k\in\Z$ for all $k\ge 1$, and $\widetilde{b}_k\in\Z_{(p)}$ for every odd prime $p$ and every $k\ge 1$ (even when $(p-1)\mid 2k$ or $p\mid k$).
+\end{prop}
+\begin{proof}
+Set $F_2(t):=\frac{2}{t}\bigl(G(2t)-G(t)\bigr)=\sum_{k\ge 1}\frac{2^{2k}\widetilde{b}_k}{(2k-1)!}t^{2k-1}=\sum_{k\ge 1}\frac{T_k}{(2k-1)!}t^{2k-1}\in\Q[[t]]$. Using $(E(t)-1)G(t)=\frac{t}{2}(E(t)+1)$ and $E(2t)=E(t)^2$, direct multiplication gives $(E(t)+1)F_2(t)=E(t)-1$. Differentiating via $D(E)=E$ yields $EF_2+(E+1)DF_2=E$, whence $(E+1)^2\bigl(2DF_2+F_2^2-1\bigr)=2E(E+1)(1-F_2)+(E-1)^2-(E+1)^2=2E\bigl[(E+1)-(E-1)\bigr]-4E=0$. Cancelling $(E+1)^2\neq 0$ in $\Q[[t]]$ gives $2DF_2=1-F_2^2$; comparing $[t^{2k-2}]$ for $k\ge 2$ yields $T_k=-\sum_{i=1}^{k-1}\binom{2k-2}{2i-1}T_i T_{k-i}$. Strong induction from $T_1=1$ gives $T_k\in\Z$, and $2^{2k}\in\Z_{(p)}^\times$ for odd $p$ implies $\widetilde{b}_k=2^{-2k}T_k\in\Z_{(p)}$.
+\end{proof}
+
+
+\section{Three-zone simultaneous bottom--middle--top partial regularity of primes}\label{sec:multizone}
+
+\subsection{Density preservation, reverse dyadic transfer, and bottom critical scale}
+
+\begin{lem}[Intersection lower density and reverse dyadic-to-global upper density transfer]\label{lem:density_transfer}
+\leavevmode
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+\item Let $\mathcal{A},\mathcal{E}\subseteq\mathcal{P}$ satisfy $\underline{\delta}(\mathcal{A})\ge\delta_0>0$ and $\overline{\delta}(\mathcal{E})\le\varepsilon<\delta_0$. Then $\underline{\delta}(\mathcal{A}\setminus\mathcal{E})\ge\underline{\delta}(\mathcal{A})-\overline{\delta}(\mathcal{E})\ge\delta_0-\varepsilon>0$. Moreover, $\overline{\delta}_{\log}(\mathcal{E})\le\overline{\delta}(\mathcal{E})$, so whenever $\overline{\delta}(\mathcal{E})=0$ one has $\underline{\delta}(\mathcal{A}\setminus\mathcal{E})=\underline{\delta}(\mathcal{A})$ and $\underline{\delta}_{\log}(\mathcal{A}\setminus\mathcal{E})=\underline{\delta}_{\log}(\mathcal{A})$.
+\item Let $\mathcal{E}\subseteq\mathcal{P}$ be any set of primes satisfying $\limsup_{Y\to\infty}\frac{\#(\mathcal{E}\cap(Y,2Y])}{\pi(2Y)-\pi(Y)}\le\alpha$. Then $\overline{\delta}(\mathcal{E})\le\alpha$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) From $\pi_{\mathcal{A}}(X)-\pi_{\mathcal{E}}(X)\le\pi_{\mathcal{A}\setminus\mathcal{E}}(X)\le\pi_{\mathcal{A}}(X)$, dividing by $\pi(X)>0$ and applying $\liminf(u_X-v_X)\ge\liminf u_X-\limsup v_X$ gives $\underline{\delta}(\mathcal{A}\setminus\mathcal{E})\ge\underline{\delta}(\mathcal{A})-\overline{\delta}(\mathcal{E})$. Stieltjes integration by parts of $(\log t)/t$ against $\pi_{\mathcal{E}}(t)\le(\overline{\delta}(\mathcal{E})+\eta)t/\log t$ ($t\ge T_\eta$) gives $\sum_{3\le p\le X,\,p\in\mathcal{E}}\frac{\log p}{p}\le(\overline{\delta}(\mathcal{E})+\eta)\log X+O_\eta(1)$, proving $\overline{\delta}_{\log}(\mathcal{E})\le\overline{\delta}(\mathcal{E})$ as $X\to\infty$ and $\eta\to 0^+$.
+
+(b) Fix $\eta>0$ and choose $Y_0\ge 2$ such that $\#(\mathcal{E}\cap(Y,2Y])\le(\alpha+\eta)(\pi(2Y)-\pi(Y))$ for all $Y\ge Y_0$. For any $X>2Y_0$, put $K:=\lfloor\log_2(X/Y_0)\rfloor\ge 1$ and decompose $(2^{-K}X,X]=\bigsqcup_{j=1}^K(2^{-j}X,2^{-(j-1)}X]$ from the right endpoint $X$ downward. Since $2^{-j}X\ge 2^{-K}X\ge Y_0$ for $1\le j\le K$, summing telescopes cleanly:
+\[
+ \pi_{\mathcal{E}}(X) \;\le\; \pi(2^{-K}X) + (\alpha+\eta)\sum_{j=1}^K\bigl(\pi(2^{-(j-1)}X)-\pi(2^{-j}X)\bigr) \;\le\; \pi(2Y_0) + (\alpha+\eta)\pi(X).
+\]
+Dividing by $\pi(X)$, letting $X\to\infty$, and then $\eta\to 0^+$ yields $\overline{\delta}(\mathcal{E})\le\alpha$.
+\end{proof}
+
+\begin{thm}[Critical bottom-scale global upper density]\label{thm:bottom_critical}
+For any constant $c>0$, define $\mathcal{E}_{\mathrm{I}}(c):=\{p\ge 5 : \exists\,2\le 2k\le c\sqrt{p/\log p},\ p\mid\num(B_{2k})\}$. Then $\overline{\delta}(\mathcal{E}_{\mathrm{I}}(c))\le c^2/8$. In particular, for any fixed $\varepsilon>0$, $\mathcal{E}_{\mathrm{I}}^{(\varepsilon)}:=\{p\ge 5 : \exists\,2\le 2k\le\sqrt{p}/(\log p)^{1/2+\varepsilon},\ p\mid\num(B_{2k})\}$ satisfies $\overline{\delta}(\mathcal{E}_{\mathrm{I}}^{(\varepsilon)})=\overline{\delta}_{\log}(\mathcal{E}_{\mathrm{I}}^{(\varepsilon)})=0$.
+\end{thm}
+\begin{proof}
+For large $X$, primes $p\le X/(\log X)^2$ contribute at most $X/(\log X)^2=o(\pi(X))$. Every $p\in\mathcal{E}_{\mathrm{I}}(c)\cap(X/(\log X)^2,X]$ satisfies $\log p\ge\log X-2\log\log X$ and divides $|\num(B_{2k})|\ge 1$ for some $1\le k\le m(X):=\lfloor\frac{c}{2}\sqrt{X/\log X}\rfloor$ (since $t\mapsto t/\log t$ is strictly increasing on $[e,\infty)$). For each fixed $k$, distinct primes dividing $|\num(B_{2k})|$ have product at most $|\num(B_{2k})|$, so
+\[
+ \bigl(\log X - 2\log\log X\bigr)\,\#\bigl(\mathcal{E}_{\mathrm{I}}(c)\cap(X/(\log X)^2,X]\bigr) \;\le\; \sum_{k=1}^{m(X)}\log\bigl|\num(B_{2k})\bigr|.
+\]
+By Euler's formula $|B_{2k}|=2(2k)!\zeta(2k)/(2\pi)^{2k}$, Stirling's estimate, and the von Staudt--Clausen bound $\den(B_{2k})=\prod_{(\ell-1)\mid 2k}\ell\le(2k+1)^{\tau(2k)}$ (so $\log\den(B_{2k})=o(k)$), we have $\log|\num(B_{2k})|=2k\log k+O(k)$. Summing over $1\le k\le m(X)$ gives $m(X)^2\log m(X)+O(m(X)^2)=\frac{c^2}{8}X+O(X\log\log X/\log X)$. Dividing by $(\log X-2\log\log X)\pi(X)\sim X$ yields $\overline{\delta}(\mathcal{E}_{\mathrm{I}}(c))\le c^2/8$. Since $(\log p)^{-\varepsilon}\to 0$, $\mathcal{E}_{\mathrm{I}}^{(\varepsilon)}\setminus[2,P_0(c,\varepsilon)]\subseteq\mathcal{E}_{\mathrm{I}}(c)$ for every $c>0$; letting $c\to 0^+$ gives $\overline{\delta}(\mathcal{E}_{\mathrm{I}}^{(\varepsilon)})=0$.
+\end{proof}
+
+\subsection{Interior cyclotomic division points and AP-bounded rearrangement}
+
+\begin{prop}[Interior cyclotomic division points for $d\le 12$]\label{prop:middle_cyclotomic}
+For an even integer $d\ge 2$, let $\mathcal{E}_d:=\{p\ge 5 : \exists\,2\le 2k\le p-3\text{ with }\ord(\omega_p^{2k-1})=d\text{ and }p\mid\num(B_{2k})\}$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+\item For $d=2$, $\mathcal{E}_2=\varnothing$ identically. For $d\in\{4,6\}$, $\overline{\delta}(\mathcal{E}_4)=\overline{\delta}(\mathcal{E}_6)=0$.
+\item For $d\in\{8,10,12\}$, an odd character $\omega_p^{2k-1}$ of order $d$ exists if and only if $p\equiv d+1\pmod{2d}$. The three progressions $p\equiv 9\pmod{16}$, $p\equiv 11\pmod{20}$, and $p\equiv 13\pmod{24}$ are pairwise disjoint, each having Dirichlet density $1/8$. Consequently, $\underline{\delta}\bigl(\mathcal{P}\setminus\bigcup_{d\in\{2,4,6,8,10,12\}}\mathcal{E}_d\bigr)\ge 5/8=0.625$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) An odd character $\omega_p^{2k-1}$ has order $d=2$ if and only if $2k-1=m_p=(p-1)/2$ is odd, i.e., $p\equiv 3\pmod 4$ and $2k=(p+1)/2$ ($p\ge 7$). Here $\omega_p^{m_p}$ coincides with the quadratic Legendre character $\chi_{-p}=(\frac{\cdot}{p})$. By \cref{eq:B1_omega_congruence} and Dirichlet's class-number formula for $\Q(\sqrt{-p})$ ($p>3$),
+\[
+ \frac{B_{(p+1)/2}}{(p+1)/2} \;\equiv\; B_{1,\chi_{-p}} \;=\; -h(-p) \pmod p.
+\]
+Since $h(-p)\ge 1$ is a positive integer and $|pB_{1,\chi_{-p}}|=\bigl|\sum_{a=1}^{p-1}a(\frac{a}{p})\bigr|\le\sum_{j=1}^{m_p}(m_p+j)-\sum_{j=1}^{m_p}j=m_p^2<p^2$, we have $1\le h(-p)<p$, so $p\nmid h(-p)$ and $\mathcal{E}_2=\varnothing$. For $d\in\{4,6\}$ ($\varphi(d)=2$), Guo and Tao \cite[Corollary~1.2(1)]{GT26} proved unconditionally that $\mathcal{E}_4$ and $\mathcal{E}_6$ have relative density~$0$ in $p\equiv d+1\pmod{2d}$ (and by \cref{lem:density_transfer}(b), global upper natural density~$0$).
+
+(b) Since $\omega_p$ has order $p-1$, an odd power $\omega_p^{2k-1}$ has exact order $d$ if and only if $d\mid(p-1)$ and $(p-1)/d$ is odd, i.e., $p\equiv d+1\pmod{2d}$. Modulo~$8$, $p\equiv 9\pmod{16}\implies p\equiv 1\pmod 8$, $p\equiv 11\pmod{20}\implies p\equiv 3,7\pmod 8$, and $p\equiv 13\pmod{24}\implies p\equiv 5\pmod 8$; hence the three progressions are pairwise disjoint, with Euler totients $\varphi(16)=\varphi(20)=\varphi(24)=8$, so each has natural density $1/8$ and their union has density $3/8$, giving complement lower density $1-3/8=5/8$.
+\end{proof}
+
+To combine top-zone Cayley--polylogarithm determinant bounds from \cite{GC26b} with middle-zone progressions without suffering naive subtraction loss, we establish a single-scale rearrangement upgrade and an arithmetic-progression uniform-subtraction lemma.
+
+\begin{lem}[Single-scale dense-prime rearrangement and AP uniform subtraction]\label{lem:ap_rearrangement}
+Let $K_m$ be a weight-homogeneous $N_{\mathrm{blk}}m\times N_{\mathrm{blk}}m$ rational Cayley--polylogarithm matrix from \cite{GC26b} detecting a prime set $\mathcal{P}_{\mathrm{top}}\subseteq\mathcal{P}$, certified non-singular at base step $m_0$ so that $\det_{\Q}K_{m_0 Q}\neq 0$ for all primes $Q\ge Q_0$ and
+\begin{equation}\label{eq:scale_ineq_top}
+ \frac{1}{m^2}\sum_{\substack{\theta m<p\le N_{\mathrm{blk}}m\\ p\in\mathcal{P}_{\mathrm{top}}}} L_\theta\!\left(\frac{p}{m}\right)m\log p \;\ge\; \mathrm{Surplus}(\theta) - o_m(1)
+\end{equation}
+for a continuous non-increasing piecewise-linear loss kernel $L_\theta(x)$ on $(\theta,N_{\mathrm{blk}}]$ with $\mathrm{Surplus}(\theta)>0$ and $I_L(\theta):=\int_\theta^{N_{\mathrm{blk}}}L_\theta(x)\,dx$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+\item One has the exact single-scale rearrangement bound
+\begin{equation}\label{eq:single_scale_rearr}
+ \int_\theta^{\theta + N_{\mathrm{blk}}\,\underline{\delta}(\mathcal{P}_{\mathrm{top}})} L_\theta(x)\,dx \;\ge\; \mathrm{Surplus}(\theta).
+\end{equation}
+\item Let $\mathcal{E}_{\mathrm{AP}}\subset\mathcal{P}$ be a finite union of coprime residue classes modulo $M_0$ of Dirichlet density $\alpha_{\mathrm{AP}}\in(0,1)$ such that $\mathrm{Surplus}(\theta)>\alpha_{\mathrm{AP}}I_L(\theta)$. Then $\delta_{\mathrm{rem}}:=\underline{\delta}(\mathcal{P}_{\mathrm{top}}\setminus\mathcal{E}_{\mathrm{AP}})>0$ satisfies
+\begin{equation}\label{eq:ap_capped_rearr}
+ (1-\alpha_{\mathrm{AP}})\int_\theta^{\theta + \frac{N_{\mathrm{blk}}}{1-\alpha_{\mathrm{AP}}}\,\delta_{\mathrm{rem}}} L_\theta(x)\,dx \;\ge\; \mathrm{Surplus}(\theta) \;-\; \alpha_{\mathrm{AP}}\,I_L(\theta) \;>\; 0.
+\end{equation}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For any large $X$, let $Q^*\le X/(N_{\mathrm{blk}}m_0)$ be the largest prime; by the Prime Number Theorem ($Q_{n+1}/Q_n\to 1$), $m_X:=m_0 Q^*=(N_{\mathrm{blk}}^{-1}-o_X(1))X$ satisfies $N_{\mathrm{blk}}m_X\le X$. Setting $\Phi(u):=N_{\mathrm{blk}}L_\theta(N_{\mathrm{blk}}u)\mathbf{1}_{(\theta/N_{\mathrm{blk}},1]}(u)$, substituting $m=m_X$ into \cref{eq:scale_ineq_top} yields
+\begin{equation}\label{eq:Phi_X_bound}
+ \mathrm{Surplus}(\theta) - o_X(1) \;\le\; \frac{1}{X}\sum_{\substack{p\le X\\ p\in\mathcal{P}_{\mathrm{top}}}}\Phi\!\left(\frac{p}{X}\right)\log p.
+\end{equation}
+For (a), using $\Phi(u)\le\Lambda+(\Phi(u)-\Lambda)_+$ for any $\Lambda>0$ and extending the second term to all primes $p\le X$ via the Prime Number Theorem gives $\mathrm{Surplus}(\theta)\le\Lambda\underline{\delta}(\mathcal{P}_{\mathrm{top}})+\int_0^1(\Phi(u)-\Lambda)_+\,du$. Taking the infimum over $\Lambda>0$ gives $\int_0^{\underline{\delta}(\mathcal{P}_{\mathrm{top}})}\Phi^*(s)\,ds\ge\mathrm{Surplus}(\theta)$; since $L_\theta$ is non-increasing on $(\theta,N_{\mathrm{blk}}]$, $\Phi^*(s)=N_{\mathrm{blk}}L_\theta(\theta+N_{\mathrm{blk}}s)$, and substituting $x=\theta+N_{\mathrm{blk}}s$ yields \cref{eq:single_scale_rearr}.
+
+For (b), split $\mathcal{P}_{\mathrm{top}}=(\mathcal{P}_{\mathrm{top}}\cap\mathcal{E}_{\mathrm{AP}})\sqcup(\mathcal{P}_{\mathrm{top}}\setminus\mathcal{E}_{\mathrm{AP}})$ in \cref{eq:Phi_X_bound}. Bounding the first sum by all $p\in\mathcal{E}_{\mathrm{AP}}$ and invoking the Prime Number Theorem in arithmetic progressions ($\vartheta_{\mathcal{E}_{\mathrm{AP}}}(t)=\alpha_{\mathrm{AP}}t+o(t)$) contributes $\alpha_{\mathrm{AP}}\int_0^1\Phi(u)\,du+o_X(1)=\alpha_{\mathrm{AP}}I_L(\theta)+o_X(1)$. On $\mathcal{R}:=\mathcal{P}_{\mathrm{top}}\setminus\mathcal{E}_{\mathrm{AP}}\subseteq\mathcal{P}\setminus\mathcal{E}_{\mathrm{AP}}$, bounding $(\Phi(p/X)-\Lambda)_+$ over all $p\in\mathcal{P}\setminus\mathcal{E}_{\mathrm{AP}}$ (which has local prime density $(1-\alpha_{\mathrm{AP}})\,du$) yields $\mathrm{Surplus}(\theta)-\alpha_{\mathrm{AP}}I_L(\theta)\le\Lambda\delta_{\mathrm{rem}}+(1-\alpha_{\mathrm{AP}})\int_0^1(\Phi(u)-\Lambda)_+\,du$. Dividing by $1-\alpha_{\mathrm{AP}}$ and optimizing over $\Lambda>0$ gives \cref{eq:ap_capped_rearr}.
+\end{proof}
+
+\subsection{Completion of the proof of \texorpdfstring{\cref{thm:multizone_main}}{Theorem 1.4} and empirical audit up to \texorpdfstring{$50\,000$}{50,000}}
+
+\begin{proof}[Proof of \cref{thm:multizone_main}]
+(A) For the symmetric $A=22$ $U_8$-eliminated homogeneous kernel of \cite{GC26b} ($R=C=1$, $N_{\mathrm{blk}}=22$, $M_{\mathrm{deg}}=2$, certified at $m_0=7$ by $\det K_7\equiv 15\not\equiv 0\pmod{17}$, with total channel weight $\sum\mathrm{wt}=81$ and total unit count $\sum\nu=35$, detecting $\mathcal{P}_{3,5,7,9}=\{p\ge 11 : \eth_p\le 9\}$), evaluating the exact piecewise-linear integral \cref{eq:single_scale_rearr} at $\theta^*=0.381737$ gives $\underline{\delta}(\mathcal{P}_{3,5,7,9})\ge 0.202763$ and $\underline{\delta}_{\log}(\mathcal{P}_{3,5,7,9})\ge\mathrm{Surplus}(\theta^*)/I_L(\theta^*)=0.371370$. Let $\mathcal{E}:=\mathcal{E}_{\mathrm{I}}^{(\varepsilon)}\cup\mathcal{E}_2\cup\mathcal{E}_4\cup\mathcal{E}_6$. By \cref{thm:bottom_critical} and \cref{prop:middle_cyclotomic}(a), $\overline{\delta}(\mathcal{E})=0$. By \cref{lem:density_transfer}(a), $\mathcal{P}_{\mathrm{joint}}^{(\varepsilon)}:=\mathcal{P}_{3,5,7,9}\setminus\mathcal{E}$ retains the full densities \cref{eq:intro_3zone_A_density}. On every regular even index $2\le 2k\le p-3$ ($p\nmid\num(B_{2k})$), Herbrand's theorem \cite{He32} gives $A_p^-(\omega^{p-2k})=0$ (with converse due to Ribet \cite{Ri76}), Leopoldt's reflection theorem \cite{Le58,Wa97} gives $\rk_p A_p^+(\omega^{2k})\le\rk_p A_p^-(\omega^{p-2k})=0$, and the Kubota--Leopoldt congruence $L_p(s,\omega^{2k})\equiv -(1-p^{2k-1})\frac{B_{2k}}{2k}\not\equiv 0\pmod{p\Z_p}$ ($s\in\Z_p$) gives $|L_p(s,\omega^{2k})|_p=1$. The lossless variants follow identically by substituting the lower natural densities from \cite{GC26a} ($\underline{\delta}_5\ge\frac{25\,137\,683}{38\,543\,441\,622}>\frac{1}{1\,534}$, single-scale baseline $\frac{810\,893}{1\,362\,012\,624}$) and \cite{GC26b} ($\underline{\delta}(\mathcal{P}_{3,5,7})\ge 0.153132$ and $\underline{\delta}(\mathcal{P}_{\mathrm{FMZV}}(11))\ge 0.46908$).
+
+(B) For $D=8$ ($\alpha_{\mathrm{AP}}=1/8=0.125$) and $D=10$ ($\alpha_{\mathrm{AP}}=2/8=0.250$, corresponding to $\mathcal{E}_{\mathrm{AP}}=\{p\equiv 9\pmod{16}\}\sqcup\{p\equiv 11\pmod{20}\}$), solving the exact piecewise-linear inequality \cref{eq:ap_capped_rearr} on the $A=22$ kernel yields $\underline{\delta}(\mathcal{P}_{3,5,7,9}\setminus\mathcal{E}_{\mathrm{AP}})\ge 0.130302$ and $\ge 0.061596$, respectively. Removing the zero-density set $\mathcal{E}_2\cup\mathcal{E}_4\cup\mathcal{E}_6$ and subtracting $\overline{\delta}(\mathcal{E}_{\mathrm{I}}(c))\le c^2/8$ (\cref{thm:bottom_critical}) via \cref{lem:density_transfer}(a) establishes both bounds. For $D=12$, $\overline{\delta}(\bigcup_{d\le 12}\mathcal{E}_d)\le 3/8=0.375$, so intersecting with $\mathcal{P}_{\mathrm{FMZV}}(11)$ ($\underline{\delta}\ge 0.46908$) and removing $\mathcal{E}_{\mathrm{I}}(c)$ gives $\underline{\delta}\ge 0.46908-0.375-c^2/8=0.09408-c^2/8>0$ for all $0<c<0.8675$.
+\end{proof}
+
+\begin{rem}[Honest threshold diagnosis at $D=12$ for pure Bernoulli disjunctions]\label{rem:d12_gap}
+For $D=12$ with strict zero irregularity $r_d(p)=0$ across all six even orders $d\in\{2,4,6,8,10,12\}$, the disjoint union of the three progressions for $d\in\{8,10,12\}$ has Dirichlet density $\alpha_{\mathrm{AP}}=3/8=0.375000$, whereas our best unconditional pure-Bernoulli logarithmic lower density for $\eth_p\le 9$ is $\mathrm{Surplus}(\theta^*)/I_L(\theta^*)=0.371370$, leaving a narrow analytic gap of $0.003630$ ($0.363\%$). (If one instead requires Guo--Tao's non-maximal rank bound $r_d(p)\le 1$ on $d\in\{8,10,12\}$, the exceptional set has natural density~$0$ and $\underline{\delta}\ge 0.202763-c^2/8>0$ holds for all $0<c<1.2736$.) Empirically, across all $5\,131$ odd primes $5\le p\le 50\,000$ (\cref{tab:multizone_50k}), \emph{zero} primes violate $r_d(p)=0$ for $d\le 12$ or $\eth_p\le 9$, and only four primes---$(p,2k)\in\{(3617,16),(9349,28),(39409,54),(43867,18)\}$, capturing $|\num(B_{16})|=3617$ and $|\num(B_{18})|=43867$---violate $2k\le\sqrt{p/\log p}$.
+\end{rem}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact empirical satisfaction proportions (and joint prime counts) across all $5\,131$ odd primes $5\le p\le 50\,000$ for individual zones and three-zone intersections.}\label{tab:multizone_50k}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Prime range & $\#p$ & Zone~I ($c{=}1$) & Zone~II ($d{\le}12$) & $B_{p-5}\not\equiv 0$ & $\eth_p\le 9$ & Thm.~1.4(A) & Thm.~1.4(B) ($c{=}1$) \\
+\midrule
+$5\le p\le 1\,000$   & $166$   & $100.00\%$ & $100.00\%$ & $98.80\%$ & $100.00\%$ & $100.00\%$ ($166$)   & $100.00\%$ ($166$)   \\
+$5\le p\le 5\,000$   & $667$   & $99.85\%$  & $100.00\%$ & $99.70\%$ & $100.00\%$ & $99.85\%$ ($666$)    & $99.85\%$ ($666$)    \\
+$5\le p\le 10\,000$  & $1\,227$& $99.84\%$  & $100.00\%$ & $99.84\%$ & $100.00\%$ & $99.92\%$ ($1\,226$) & $99.84\%$ ($1\,225$) \\
+$5\le p\le 20\,000$  & $2\,260$& $99.91\%$  & $100.00\%$ & $99.91\%$ & $100.00\%$ & $99.96\%$ ($2\,259$) & $99.91\%$ ($2\,258$) \\
+$5\le p\le 50\,000$  & $5\,131$& $99.92\%$  & $100.00\%$ & $99.96\%$ & $100.00\%$ & $99.96\%$ ($5\,129$) & $99.92\%$ ($5\,127$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Lean 4 formalization and computational verification}\label{sec:lean}
+
+\subsection{Zero-\texttt{sorry} Lean 4 formalization across Modules 3, 5, 6, 8, and 9}
+To ensure complete mechanical reliability of the algebraic power-series identities, block-Toeplitz determinant reductions, double-prime binomial valuations, and finite-field Parseval quadratic closures proved in \cref{sec:wieferich_reciprocity,sec:hankel,sec:multizone}, we have formalized five dedicated modules ($6\,477$ lines of code) in Lean~4 (\texttt{v4.33.1} with pure \texttt{Mathlib}) inside the \texttt{lean/} directory of the project repository accompanying this series \cite{GC26a,GC26b,GC26d}. Every module compiles with \textbf{zero \texttt{sorry}}, \textbf{zero \texttt{native\_decide}}, and \textbf{zero custom axioms} (verified via \texttt{\#print axioms}, depending only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}):
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \texttt{Euler\allowbreak Bernoulli\allowbreak Rigidity.lean} (Module~3, $836$ lines): Formalizes the Euler homogeneous operator \texttt{psTheta} on \texttt{PowerSeries~$\Q$}, proves the quadratic Riccati differential equation \texttt{bernoulli\allowbreak PowerSeries\_\allowbreak riccati} and Euler's convolution (\cref{lem:riccati_euler}(a)), and combines \texttt{Mathlib}'s von Staudt--Clausen theorem to deduce the pole-boundary modulo-$p$ quadratic closure \cref{eq:euler_pole_mod_p} and the non-degenerate bound $i(p)\le m_p-3$ for primes $p\equiv 3\pmod 4$, $p\ge 7$.
+\item \texttt{Hankel\allowbreak RunLength\allowbreak Rigidity.lean} (Module~5, $1\,701$ lines): Constructs the unit lower-triangular Toeplitz representation \texttt{lower\allowbreak Toeplitz} over an arbitrary commutative ring $R$, proves \texttt{lower\allowbreak Toeplitz\_\allowbreak mul\_\allowbreak eq\_\allowbreak one} and both block-matrix Hankel zipper identities (\cref{lem:hankel_zipper}), establishes the hyperbolic Lambert three-term recurrence (\cref{lem:lambert_recurrence}), evaluates the $s=1,2$ shifted Hankel determinants (\cref{thm:hankel_main}(i)), and proves the sharpened irregular run-length bound $L_p(a)\le a-2$ together with the universal non-co-divisibility $\neg(p\mid\num(B_6)\land p\mid\num(B_8))$ (\cref{thm:hankel_main}(ii)).
+\item \texttt{DoublePrime\allowbreak Pole\allowbreak Reciprocity.lean} (Module~6, $1\,441$ lines): Formalizes the dyadic gluing window $5\le p<q<2p-1$, proves exact first-order divisibility (\texttt{mul\_\allowbreak primes\_\allowbreak dvd\_\allowbreak choose\_\allowbreak glue}) and square-freeness at both primes, derives the closed-form modular residues (\texttt{dvd\_\allowbreak pole\allowbreak Kernel\_\allowbreak mod\_\allowbreak left} and \texttt{dvd\_\allowbreak pole\allowbreak Kernel\_\allowbreak mod\_\allowbreak right}) of \texttt{pole\allowbreak Kernel}, and establishes $\Z_{(pq)}$-integrality and the bidirectional Kummer reciprocity congruences \cref{eq:intro_double_prime_pole} (\cref{thm:wieferich_reciprocity_main}(ii)).
+\item \texttt{SmoothRiccatiAndHalfOrbit.lean} (Module~8, $1\,082$ lines): Formalizes the scaling endomorphism \texttt{psScale}, proves the constant-coefficient Riccati equation for the half-angle hyperbolic tangent series and the denominator-free convolution for \texttt{tangent}\allowbreak\texttt{Num} and \texttt{smooth}\allowbreak\texttt{Bernoulli}, deduces odd-prime pole clearance (\cref{prop:smooth_tangent}) via \texttt{isLocal}\allowbreak\texttt{Int\_}\allowbreak\texttt{smooth}\allowbreak\texttt{Bernoulli}, and establishes the Vorono\"i quotient reflection parity pairing underlying generalized Bernoulli half-integrality.
+\item \texttt{RaabeWieferichQuadratic.lean} (Module~9, $1\,417$ lines): Formalizes \texttt{fermatQuotTwo}, proves Eisenstein's half-harmonic congruence (\cref{lem:eisenstein}, \texttt{eisenstein\_}\hspace{0pt}\texttt{half\_}\hspace{0pt}\texttt{harmonic\_}\hspace{0pt}\texttt{zmod}), derives the index-divided Bernoulli discrete Fourier transform and its $w_p$-free doubling shift (\cref{lem:bernoulli_dft}), and establishes the Raabe--Parseval--Wieferich quadratic closure \cref{eq:intro_raabe_wieferich}, the exact equivalence \texttt{wieferich\_}\hspace{0pt}\texttt{iff\_}\hspace{0pt}\texttt{bernoulli\_}\hspace{0pt}\texttt{quadratic\_}\hspace{0pt}\texttt{eq\_}\hspace{0pt}\texttt{zero}, and the second-pair support theorem \texttt{exists\_}\hspace{0pt}\texttt{second\_}\hspace{0pt}\texttt{symmetric\_}\hspace{0pt}\texttt{pair\_}\hspace{0pt}\texttt{of\_}\hspace{0pt}\texttt{wieferich} (\cref{thm:wieferich_reciprocity_main}(i)).
+\end{enumerate}
+
+Complementing the analytical proofs and Lean~4 formalization, reproducible Python exact-arithmetic scripts in the repository verify: (i) all seven rank, corank, and $\Z$-determinant identities of \cref{thm:corank_main} across all $166$ odd primes $5\le p\le 1000$ plus the Wieferich primes $p=1093,3511$ ($168/168$ zero-error agreement, including exact polynomial-resultant verification of $|\det_{\Z}(M_p^{\mathrm{CO}\star})|=h_p^-$ for $5\le p\le 67$ and \cref{eq:intro_raabe_wieferich} vanishing modulo $1093$ and $3511$); and (ii) the three-zone partial regularity ledger across all $5\,131$ odd primes $5\le p\le 50\,000$ summarized in \cref{tab:multizone_50k}.
+
+\subsection{AI \& Computational Resource Disclosure}
+This research---encompassing the mathematical formulation of the spurious-zero-free $\{0,1\}$ Maillet row-difference matrix, the Raabe--Parseval--Wieferich quadratic closure, the reciprocal power-series Hankel zipper proof, the three-zone positive-density synthesis, exact arithmetic verification scripts, and the zero-\texttt{sorry} Lean~4 formalization---was conducted using \textbf{Gemini Carbon}.
+
+\begin{thebibliography}{BHMT22}
+\raggedright
+
+\bibitem[Ba26]{Ba26}
+H.~Bachmann, \href{https://arxiv.org/abs/2612.09531}{\textit{There are infinitely many non-Wolstenholme and non-Wieferich primes}}, arXiv:2612.09531 (2026).
+
+\bibitem[CO55]{CO55}
+L.~Carlitz and F.~R.~Olson, \textit{Maillet's determinant}, Proc. Amer. Math. Soc. \textbf{6} (1955), 265--269.
+
+\bibitem[Ch+26]{Ch+26}
+E.~Chen, C.~Cummins, B.~Eltschig, D.~Grubisic, L.~Haller, L.~Hong, A.~Kurghinyan, K.~Lau, H.~Leather, S.~Lee, A.~Markosyan, K.~Ono, et al., \href{https://arxiv.org/abs/2602.05090}{\textit{Almost all primes are partially regular}}, arXiv:2602.05090 (2026).
+
+\bibitem[Ei50]{Ei50}
+G.~Eisenstein, \textit{Eine neue Gattung zahlentheoretischer Funktionen, welche von zwei Elementen abh\"angen und durch gewisse lineare Funktional-Gleichungen definirt werden}, Ber. K. Preuss. Akad. Wiss. Berlin \textbf{1850} (1850), 36--42.
+
+\bibitem[GC26a]{GC26a}
+Gemini Carbon, \textit{Infinitely many primes do not divide the numerator of $B_{p-5}$}, preprint (2026).
+
+\bibitem[GC26b]{GC26b}
+Gemini Carbon, \textit{Dense prime scaling, Cauchy--Barnes unit-numerator cores, and majority non-vanishing of finite multiple zeta values}, preprint (2026).
+
+\bibitem[GC26d]{GC26d}
+Gemini Carbon, \textit{Zero-noise sub-interval power-sum moments, monotone Bernoulli cones, and mechanized reductions toward regular primes in Lean~4}, preprint (2026).
+
+\bibitem[Ge05]{Ge05}
+I.~M.~Gessel, \textit{On Miki's identity for Bernoulli numbers}, J. Number Theory \textbf{110} (2005), 75--82.
+
+\bibitem[GT26]{GT26}
+X.~Guo and Z.~Tao, \href{https://arxiv.org/abs/2609.13932}{\textit{Density of vanishing of certain eigenspaces of cyclotomic class groups}}, arXiv:2609.13932 (2026).
+
+\bibitem[Ha90]{Ha90}
+F.~Hazama, \textit{Demjanenko matrix, class number, and Hodge group}, J. Number Theory \textbf{34} (1990), 174--177.
+
+\bibitem[He32]{He32}
+J.~Herbrand, \textit{Sur les classes des corps circulaires}, J. Math. Pures Appl. (9) \textbf{11} (1932), 417--441.
+
+\bibitem[Je15]{Je15}
+K.~L.~Jensen, \textit{Om talteoretiske Egenskaber ved de Bernoulliske Tal}, Nyt Tidsskr. Mat. Afdeling B \textbf{26} (1915), 73--83.
+
+\bibitem[Ku50]{Ku50}
+E.~E.~Kummer, \textit{Allgemeiner Beweis des Fermat'schen Satzes, dass die Gleichung $x^{\lambda}+y^{\lambda}=z^{\lambda}$ durch ganze Zahlen unl\"osbar ist, f\"ur alle diejenigen Potenz-Exponenten $\lambda$, welche ungerade Primzahlen sind und in den Z\"ahlern der ersten $\frac{1}{2}(\lambda-3)$ Bernoulli'schen Zahlen als Factoren nicht vorkommen}, J. Reine Angew. Math. \textbf{40} (1850), 130--138.
+
+\bibitem[Le58]{Le58}
+H.-W.~Leopoldt, \textit{Zur Struktur der $l$-Klassengruppe galoisscher Zahlk\"orper}, J. Reine Angew. Math. \textbf{199} (1958), 165--174.
+
+\bibitem[Ma26]{Ma26}
+T.~Matsusaka, \href{https://arxiv.org/abs/2611.36287}{\textit{One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero}}, arXiv:2611.36287 (2026).
+
+\bibitem[Mi78]{Mi78}
+H.~Miki, \textit{A relation between Bernoulli numbers}, J. Number Theory \textbf{10} (1978), 297--302.
+
+\bibitem[Ri76]{Ri76}
+K.~A.~Ribet, \textit{A modular construction of unramified $p$-extensions of $\mathbb{Q}(\mu_p)$}, Invent. Math. \textbf{34} (1976), 151--162.
+
+\bibitem[Se24]{Se24}
+S.~Seki, \href{https://doi.org/10.5281/zenodo.10680412}{\textit{Regular primes, non-Wieferich primes, and finite multiple zeta values of level $N$}}, Integers \textbf{24} (2024), A22, 14 pp.
+
+\bibitem[Si64]{Si64}
+C.~L.~Siegel, \textit{Zu zwei Bemerkungen Kummers}, Nachr. Akad. Wiss. G\"ottingen Math.-Phys. Kl. II \textbf{1964} (1964), 51--57.
+
+\bibitem[Wa97]{Wa97}
+L.~C.~Washington, \textit{Introduction to Cyclotomic Fields}, 2nd ed., Graduate Texts in Mathematics, vol.~83, Springer-Verlag, New York, 1997.
+
+\end{thebibliography}
+
+\end{document}

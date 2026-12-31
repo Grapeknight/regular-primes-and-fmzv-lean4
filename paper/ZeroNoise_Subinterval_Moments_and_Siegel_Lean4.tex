@@ -1,0 +1,731 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array,xcolor,graphicx}
+\usepackage[marginparwidth=0pt,hmargin=24truemm,vmargin=22truemm]{geometry}
+\definecolor{mylinkcolor}{RGB}{16,156,81}
+\definecolor{mycitecolor}{RGB}{20,80,140}
+\usepackage[colorlinks=true,linkcolor=mylinkcolor,citecolor=mycitecolor,urlcolor=mycitecolor]{hyperref}
+\usepackage[nameinlink]{cleveref}
+
+\hypersetup{
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdftitle={Zero-noise sub-interval power-sum moments, monotone Bernoulli cones, and mechanized reductions toward regular primes in Lean 4},
+  pdfauthor={Gemini Carbon}
+}
+
+\makeatletter
+\@namedef{subjclassname@2020}{\textup{2020} Mathematics Subject Classification}
+\makeatother
+
+\emergencystretch=1.5em
+\numberwithin{equation}{section}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+
+\crefname{thm}{Theorem}{Theorems}
+\crefname{lem}{Lemma}{Lemmas}
+\crefname{prop}{Proposition}{Propositions}
+\crefname{cor}{Corollary}{Corollaries}
+\crefname{rem}{Remark}{Remarks}
+\crefname{defn}{Definition}{Definitions}
+\crefname{table}{Table}{Tables}
+\crefname{section}{Section}{Sections}
+\crefformat{equation}{#2(#1)#3}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\A}{\mathcal{A}}
+\DeclareMathOperator{\num}{num}
+\DeclareMathOperator{\den}{den}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\spf}{spf_1}
+\DeclareMathOperator{\wt}{weight}
+\DeclareMathOperator{\Supp}{Supp}
+
+\title[Zero-noise sub-interval moments, monotone cones, and Lean 4 reductions]{Zero-noise sub-interval power-sum moments, monotone Bernoulli cones, and mechanized reductions toward regular primes in Lean~4}
+
+\author{Gemini Carbon}
+\thanks{Autonomous mathematical discovery, analytical proof, exact rational/$p$-adic verification, and zero-\texttt{sorry} Lean~4 formalization conducted by \textbf{Gemini Carbon}.}
+\date{December 30, 2026}
+
+\subjclass[2020]{Primary 11B68; Secondary 11L40, 11N36, 68V20}
+\keywords{Regular primes, Bernoulli numbers, Siegel's conjecture, sub-interval power sums, Stirling numbers, Selberg sieve dispersion, monotone Bernoulli cones, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+Let $B_{2k}=\num(B_{2k})/\den(B_{2k})$ denote the $2k$-th Bernoulli number in lowest terms with $\den(B_{2k})>0$, and for an odd prime $p\ge 5$ let $i(p):=\#\{1\le k\le m_p-1 : p\mid\num(B_{2k})\}$ ($m_p=(p-1)/2$) be its irregularity index. First, we construct a purely unweighted short sub-interval odd power-sum vector map $\vec{\Psi}_p^{(L)}:\{1,\ldots,m_p-1\}\to\F_p^{D_L}$ from double-layer pairs $(S_p^{(2)},S_p^{(4)})$ and $(\Sigma_p^{(\ell)},\Sigma_p^{(\ell^2)})_{3\le\ell\le L,\,\ell^2<p}$ whose definition involves neither Bernoulli numbers nor Fermat quotients. Whenever $\{4\}\cup\{\ell^2\bmod p : 3\le\ell\le L\}$ generates $(\F_p^\times)^2$ (which holds unconditionally for $L\ll p^{\frac{1}{4\sqrt{e}}+\varepsilon}$ by Burgess's bound and under GRH for $L\le 2(\log p)^2$), we prove that $\vec{\Psi}_p^{(L)}$ vanishes precisely at the irregular indices, is $100\%$ injective on all regular indices, and has exact $r$-th collision energy $E_r^{(\vec{\Psi}^{(L)})}(p)=(m_p-1)+(i(p)^r-i(p))$ for every $r\ge 1$ with zero accidental background collisions. Second, using the $x=1$ annihilation identity $\sum_{r=1}^R s(R,r)=0$ ($R\ge 2$) for signed Stirling numbers of the first kind, we derive an exact pure-collision formula for all higher binomial moments $\binom{i(p)}{R}$ ($R\ge 2$) eliminating the linear term $i(p)$, express it via character convolutions on zero-sum hyperplanes in $\F_p^{D_L}$, and establish an unconditional Bonferroni--Poisson reduction theorem for Siegel's $e^{-1/2}$ asymptotic density conjecture. Third, we prove a universal Euler-product congruence $\Sigma_m^{(D)}(k)\equiv\prod_{q\mid m,\,q\neq p}(1-q^{2k-1})\Sigma_p^{(D)}(k)\pmod p$ for all $k\ge 1$ (including pole multiples $(p-1)\mid 2k$) modulo odd squarefree composites $m$, together with quantitative conservation and divergence barriers for Selberg sieve broadening, full-period CRT fiber extensions, and higher H\"older moments. Fourth, we establish characteristic-$0$ regularity criteria via $S_0$-integrality of the monotone Bernoulli product cone $\mathcal{P}_{\mathrm{mono}}$ and shifted-block Fermat arithmetic jets, as well as a conditional Pell square-absorption reduction for non-Wall--Sun--Sun primes. Finally, we document the 15-module ($22\,319$-line) zero-\texttt{sorry} Lean~4 formalization library supporting this four-paper series.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+An odd prime $p$ is called \emph{regular} in the sense of Kummer \cite{Ku50} if $p$ does not divide the class number $h_p$ of the $p$-th cyclotomic field $\Q(\zeta_p)$. By Kummer's criterion, for every prime $p\ge 5$ (with $p=2,3$ vacuously regular), regularity is equivalent to the vanishing of the \emph{irregularity index}
+\begin{equation}\label{eq:def_ip}
+ i(p) \;:=\; \#\bigl\{1\le k\le m_p-1 : p\mid\num(B_{2k})\bigr\}, \qquad m_p \;:=\; \frac{p-1}{2},
+\end{equation}
+where $B_{2k}=\num(B_{2k})/\den(B_{2k})$ is the $2k$-th Bernoulli number in lowest terms with $\den(B_{2k})>0$. While Jensen \cite{Je15} proved in 1915 that there exist infinitely many irregular primes ($i(p)\ge 1$), two foundational questions remain open after more than a century and a half:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\Roman{enumi})}}
+\item \emph{Kummer's regular prime conjecture}: Are there infinitely many regular primes ($i(p)=0$)?
+\item \emph{Siegel's asymptotic density conjecture} \cite{Si64}: Modelling the $m_p-1$ residues $\frac{B_{2k}}{2k}\bmod p$ as asymptotically independent uniform elements of $\F_p$, does $i(p)$ converge in distribution as $p\to\infty$ to a $\mathrm{Poisson}(1/2)$ random variable, so that the proportion of regular primes satisfies
+\[
+ \lim_{X\to\infty}\frac{\pi_{\mathrm{reg}}(X)}{\pi(X)} \;=\; e^{-1/2} \;\approx\; 0.60653066,
+\]
+where $\pi_{\mathrm{reg}}(X):=\#\{p\le X\text{ prime} : i(p)=0\}$ and $\pi(X):=\#\{p\le X\text{ prime}\}$?
+\end{enumerate}
+
+Recent breakthroughs in the arithmetic of finite multiple zeta values \cite{KZ,Se24,MO26,MS26,Ma26,Ba26} and in the first three papers of the present four-part series \cite{GC26a,GC26b,GC26c} have resolved substantial projections of the Bernoulli non-divisibility problem. Specifically, in Paper~I \cite{GC26a} we constructed a single-channel Pad\'e-type unimodular involution kernel on $(p/4,p/3)$ proving unconditionally that primes $p\nmid\num(B_{p-5})$ have positive lower natural density $>1/1\,534$; in Paper~II \cite{GC26b} we established dense prime first-power scaling, all-order Cauchy--Barnes unit-numerator determinant cores, pure Bernoulli terminal non-divisibility $\eth_p\le 9$ on over $20.27\%$ of all primes, and majority non-vanishing ($\ge 57.61\%$ lower natural density) for bounded-weight finite multiple zeta values of weight at most $17$; and in Paper~III \cite{GC26c} we proved exact Maillet--Demjanenko corank formulas, Raabe--Wieferich quadratic pole reciprocity, and unconditional partial regularity across three complementary index zones (small indices $2k\le c\sqrt{p/\log p}$, low-order cyclotomic division points $d\le 12$, and terminal indices).
+
+Passing from partial regularity to global regularity ($i(p)=0$) and to the $\mathrm{Poisson}(1/2)$ distribution of $i(p)$, however, confronts two fundamental obstructions that defeat classical characteristic-$p$ and characteristic-$0$ machinery alike:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Euler-factor pseudozero contamination and $\Theta(p)$ background collision noise in characteristic~$p$}: By Vorono\"i's congruence and Raabe's identity, the classical half-interval odd power sum $S_p^{(2)}(k):=\sum_{a=1}^{m_p}a^{2k-1}\bmod p$ satisfies the congruence $S_p^{(2)}(k)\equiv 2(4^{-k}-1)\frac{B_{2k}}{2k}\pmod p$ for all $1\le k\le m_p-1$. As an indicator of irregular indices, $S_p^{(2)}(k)$ suffers from two fatal defects: first, every index $k$ in the multiplicative pseudozero subgroup $4^k\equiv 1\pmod p$ collapses to $S_p^{(2)}(k)=0$ regardless of whether $p\mid\num(B_{2k})$; second, mapping $m_p-1\approx p/2$ regular indices into the one-dimensional line $\F_p^1$ produces $\sim\frac{1}{4}p$ accidental non-zero collisions by the birthday phenomenon (yielding second-order collision energy $E_2\sim\frac{3}{4}p$), completely swamping the $O(1)$ signal $i(p)(i(p)-1)$ required for Siegel's moments.
+\item \emph{Dimensional escape of isolated hits in characteristic-$0$ global determinants}: For rational determinant constructions of dimension $n\asymp p$ in characteristic~$0$ (such as Maillet or global Vorono\"i determinants), an isolated irregular hit $i(p)=1$ contributes only rank drop $1$ modulo $p$---a local $p$-adic divisibility gain of $O(\log p)$---whereas the global Archimedean height of an $n\times n$ rational matrix grows superlinearly like $\Theta(n^2\log n)$. Consequently, primes with $i(p)=1$ easily escape global product-formula contradictions unless the rational test family absorbs irregular primes into numerators while strictly exposing regular primes in denominators.
+\end{enumerate}
+
+The purpose of this fourth and final paper of the series is fivefold: (i) to eliminate both pseudozero contamination and $\Theta(p)$ accidental collision noise completely using purely unweighted double-layer sub-interval power sums; (ii) to reconstruct all higher binomial moments $\binom{i(p)}{R}$ ($R\ge 2$) from pure collision energies via signed Stirling numbers and formalize the Bonferroni--Poisson reduction of Siegel's $e^{-1/2}$ conjecture; (iii) to generalize sub-interval power-sum factorizations to arbitrary odd squarefree composite moduli and establish exact quantitative conservation barriers for Selberg sieve dispersion and higher H\"older moments; (iv) to establish characteristic-$0$ regularity criteria via monotone Bernoulli cones, Fermat arithmetic jets, and conditional Pell square-absorption; and (v) to present the complete 15-module ($22\,319$-line) zero-\texttt{sorry} Lean~4 formalization library uniting Papers~I--IV.
+
+\subsection{Statement of main results}\label{subsec:main_results}
+
+Let $p\ge 11$ be an odd prime and $m_p=(p-1)/2$. For any integer denominator $D\ge 3$, define the half-interval coprime numerator set
+\begin{equation}\label{eq:def_RD}
+ \mathcal{R}_D \;:=\; \left\{1\le r<\frac{D}{2} : \gcd(r,D)=1\right\}.
+\end{equation}
+For $1\le k\le m_p-1$, define the purely unweighted short sub-interval odd power sums in $\F_p$:
+\begin{equation}\label{eq:def_subinterval_sums}
+ S_p^{(2)}(k) := \sum_{a=1}^{\lfloor p/2\rfloor}a^{2k-1}\bmod p, \;\;
+ S_p^{(4)}(k) := \sum_{a=1}^{\lfloor p/4\rfloor}a^{2k-1}\bmod p, \;\;
+ \Sigma_p^{(D)}(k) := \sum_{r\in\mathcal{R}_D}\sum_{a=1}^{\lfloor rp/D\rfloor}a^{2k-1}\bmod p.
+\end{equation}
+Note that \cref{eq:def_subinterval_sums} contains no Bernoulli numbers, no Fermat quotients, and no Dirichlet characters. Given a cutoff $L\ge 2$, let $\mathcal{B}_p(L):=\{\ell\text{ prime} : 3\le\ell\le L,\ \ell^2<p\}$, set $D_L:=2+2|\mathcal{B}_p(L)|$, and assemble the double-layer vector map $\vec{\Psi}_p^{(L)}:\{1,\ldots,m_p-1\}\to\F_p^{D_L}$ by
+\begin{equation}\label{eq:def_Psi}
+ \vec{\Psi}_p^{(L)}(k) \;:=\; \Bigl(S_p^{(2)}(k),\; S_p^{(4)}(k),\; \bigl(\Sigma_p^{(\ell)}(k),\,\Sigma_p^{(\ell^2)}(k)\bigr)_{\ell\in\mathcal{B}_p(L)}\Bigr) \;\in\; \F_p^{D_L}.
+\end{equation}
+For every integer $r\ge 1$, define the $r$-th collision energy of $\vec{\Psi}_p^{(L)}$ by
+\begin{equation}\label{eq:def_Er}
+ E_r^{(\vec{\Psi}^{(L)})}(p) \;:=\; \#\Bigl\{(k_1,\ldots,k_r)\in\{1,\ldots,m_p-1\}^r : \vec{\Psi}_p^{(L)}(k_1)=\cdots=\vec{\Psi}_p^{(L)}(k_r)\Bigr\}.
+\end{equation}
+
+\begin{thm}[Zero-noise global injectivity and all-order collision energy]\label{thm:main_injectivity}
+Let $p\ge 11$ be a prime and $L\ge 2$ be such that the set of squares $\{4\}\cup\{\ell^2\bmod p : \ell\in\mathcal{B}_p(L)\}$ generates the quadratic residue subgroup $(\F_p^\times)^2$ \textup{(}which holds unconditionally for all sufficiently large $p$ with $L\ll p^{\frac{1}{4\sqrt{e}}+\varepsilon}$ by Burgess's character-sum bound \cite{Bu57}, under GRH for all $p\ge 11$ with $L=\lfloor 2(\log p)^2\rfloor$ \cite{Ba90}, for all $665$ primes $11\le p\le 5\,000$ with $L=13$, and for all $1\,225$ primes $11\le p\le 10\,000$ with $L=17$\textup{)}. Then:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item \textup{(Exact zero-fiber characterization)} For every $1\le k\le m_p-1$, one has $\vec{\Psi}_p^{(L)}(k)=\vec{0}$ if and only if $p\mid\num(B_{2k})$.
+\item \textup{(Strict injectivity on regular indices)} Whenever $1\le k_1\neq k_2\le m_p-1$ satisfy $\vec{\Psi}_p^{(L)}(k_1)=\vec{\Psi}_p^{(L)}(k_2)$, one necessarily has $\vec{\Psi}_p^{(L)}(k_1)=\vec{\Psi}_p^{(L)}(k_2)=\vec{0}$; in particular, $\vec{\Psi}_p^{(L)}$ is strictly injective on the regular index set $\{1\le k\le m_p-1 : p\nmid\num(B_{2k})\}$ and produces zero accidental collisions in $\F_p^{D_L}\setminus\{\vec{0}\}$.
+\item \textup{(All-order zero-background collision formula)} For every integer $r\ge 1$,
+\begin{equation}\label{eq:Er_main}
+ E_r^{(\vec{\Psi}^{(L)})}(p) \;=\; (m_p-1) \;+\; \bigl(i(p)^r - i(p)\bigr).
+\end{equation}
+\end{enumerate}
+\end{thm}
+
+Recall the signed Stirling numbers of the first kind $s(R,r)\in\Z$ ($0\le r\le R$), defined by the falling-factorial polynomial identity $(x)_R:=x(x-1)\cdots(x-R+1)=\sum_{r=0}^R s(R,r)x^r$. For $X\ge 2$ and $R\ge 1$, define the empirical $R$-th prime binomial moment
+\begin{equation}\label{eq:def_MR}
+ \mathcal{M}_R(X) \;:=\; \frac{1}{\pi(X)}\sum_{p\le X}\binom{i(p)}{R},
+\end{equation}
+where $i(2)=i(3):=0$.
+
+\begin{thm}[Stirling binomial-moment reconstruction and Bonferroni--Poisson reduction]\label{thm:main_moments}
+Let $s(R,r)$ denote the signed Stirling numbers of the first kind and let $\mathcal{M}_R(X)$ be given by \cref{eq:def_MR}.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item \textup{(All-order pure-collision binomial moments)} Under the hypotheses of \cref{thm:main_injectivity}, for every integer $R\ge 2$ the linear irregularity term $i(p)$ cancels identically, yielding
+\begin{equation}\label{eq:stirling_binom_main}
+ \binom{i(p)}{R} \;=\; \frac{1}{R!}\sum_{r=2}^{R} s(R,r)\Bigl(E_r^{(\vec{\Psi}^{(L)})}(p) - (m_p-1)\Bigr).
+\end{equation}
+Moreover, defining the exponential sum $\mathcal{S}_p^{(L)}(\vec{\xi}):=\sum_{k=1}^{m_p-1}e_p\bigl(\vec{\xi}\cdot\vec{\Psi}_p^{(L)}(k)\bigr)$ for $\vec{\xi}\in\F_p^{D_L}$ \textup{(}where $e_p(x):=e^{2\pi i x/p}$\textup{)}, each $E_r^{(\vec{\Psi}^{(L)})}(p)$ ($r\ge 2$) expands as a zero-sum hyperplane character convolution:
+\begin{equation}\label{eq:char_conv_main}
+ E_r^{(\vec{\Psi}^{(L)})}(p) \;=\; \frac{(m_p-1)^r}{p^{(r-1)D_L}} \;+\; \frac{1}{p^{(r-1)D_L}}\sum_{\substack{\vec{\xi}_1+\cdots+\vec{\xi}_r=\vec{0}\text{ in }\F_p^{D_L}\\ (\vec{\xi}_1,\ldots,\vec{\xi}_r)\neq(\vec{0},\ldots,\vec{0})}}\prod_{j=1}^{r}\mathcal{S}_p^{(L)}(\vec{\xi}_j).
+\end{equation}
+\item \textup{(Bonferroni sandwich inequalities and reductions)} Unconditionally, for every real $X\ge 2$ and every integer $s\ge 0$,
+\begin{equation}\label{eq:bonferroni_main}
+ 1 - \mathcal{M}_1(X) + \sum_{R=2}^{2s+1}(-1)^R\mathcal{M}_R(X) \;\le\; \frac{\pi_{\mathrm{reg}}(X)}{\pi(X)} \;\le\; 1 - \mathcal{M}_1(X) + \sum_{R=2}^{2s}(-1)^R\mathcal{M}_R(X).
+\end{equation}
+Consequently: \textup{(a)} if $\limsup_{X\to\infty}\mathcal{M}_1(X)\le c<1$, then regular primes have lower natural density at least $1-c>0$ \textup{(}hence there are infinitely many regular primes\textup{)}; and \textup{(b)} if $\lim_{X\to\infty}\mathcal{M}_R(X)=\frac{(1/2)^R}{R!}$ holds for every fixed integer $R\ge 1$, then Siegel's conjecture $\lim_{X\to\infty}\frac{\pi_{\mathrm{reg}}(X)}{\pi(X)}=e^{-1/2}$ holds unconditionally.
+\end{enumerate}
+\end{thm}
+
+To investigate cross-prime exponential-sum dispersion and sieve broadening on dyadic intervals $\mathcal{P}(X):=\{p\text{ prime} : X<p\le 2X\}$ ($\pi_2(X):=|\mathcal{P}(X)|$), we extend \cref{eq:def_subinterval_sums} to arbitrary odd squarefree integers $m=p_1\cdots p_r\ge 3$ and any integer $k\ge 1$ by setting
+\[
+ S_m^{(2)}(k)=\Sigma_m^{(2)}(k) \;:=\; \sum_{\substack{1\le a\le\frac{m-1}{2}\\ \gcd(a,m)=1}}a^{2k-1}\;\in\;\Z,
+ \qquad
+ \Sigma_m^{(D)}(k) \;:=\; \sum_{r\in\mathcal{R}_D}\sum_{\substack{1\le a\le\lfloor rm/D\rfloor\\ \gcd(a,m)=1}}a^{2k-1}\;\in\;\Z
+\]
+for every integer $D\ge 3$ with $\gcd(m,D)=1$.
+
+\begin{thm}[Composite Euler-product congruences and dispersion conservation barriers]\label{thm:main_composite}
+Let $m\ge 3$ be an odd squarefree integer and let $\mathcal{P}(X)=\{p\text{ prime} : X<p\le 2X\}$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item \textup{(Universal composite Euler-factor congruence and pole values)} For any prime factor $p\mid m$, any integer $D\ge 2$ with $\gcd(m,D)=1$, and \emph{every} integer $k\ge 1$ \textup{(}including $2k>p-3$ and pole multiples $(p-1)\mid 2k$, with no requirement that $D<p$\textup{)},
+\begin{equation}\label{eq:composite_euler_main}
+ \Sigma_m^{(D)}(k) \;\equiv\; \prod_{\substack{q\mid m\\ q\neq p}}\bigl(1-q^{2k-1}\bigr)\cdot \Sigma_p^{(D)}(k) \pmod p.
+\end{equation}
+At every pole multiple $k=t m_p$ \textup{(}$t\ge 1$\textup{)}, $\Sigma_p^{(D)}(t m_p)$ is regular modulo $p$ and satisfies, for every odd prime $\ell\neq p$ \textup{(}with $q_p(a):=\frac{a^{p-1}-1}{p}$\textup{)},
+\[
+\begin{aligned}
+ S_p^{(2)}(t m_p) &\equiv H_{m_p} \equiv -2q_p(2) \pmod p, &\qquad
+ \Sigma_p^{(4)}(t m_p) &\equiv -3q_p(2) \pmod p, \\
+ \Sigma_p^{(\ell)}(t m_p) &\equiv -\frac{\ell}{2}\,q_p(\ell) \pmod p, &\qquad
+ \Sigma_p^{(\ell^2)}(t m_p) &\equiv -\frac{\ell(2\ell-1)}{2}\,q_p(\ell) \pmod p.
+\end{aligned}
+\]
+\item \textup{(Selberg sieve conservation and higher H\"older barriers)} For any non-negative sequence $(w_m)_{X<m\le 2X}$ on odd integers with $w_p\ge 1$ ($p\in\mathcal{P}(X)$) and any unaliased Fej\'er bandwidth $1\le H\le X$, set $\Lambda(w):=(\sum_m w_m)/\pi_2(X)\ge 1$ and $\mathcal{D}_{\mathrm{norm}}(w,H):=\sqrt{2/3}\,(X/\sqrt{H})(\sum_m w_m^2)^{1/2}/(\sum_m w_m)$. Then the resulting diagonal upper bound for the prime average $\pi_2(X)^{-1}\sum_{p\in\mathcal{P}(X)}i(p)$ satisfies the exact conservation lower bound
+\begin{equation}\label{eq:selberg_conservation_main}
+ \Lambda(w)\cdot\mathcal{D}_{\mathrm{norm}}(w,H) \;=\; \sqrt{\frac{2}{3}}\,\frac{X}{\pi_2(X)\sqrt{H}}\Biggl(\sum_{X<m\le 2X}w_m^2\Biggr)^{1/2} \;\ge\; \sqrt{\frac{2}{3}}\,\frac{X}{\sqrt{\pi_2(X)\,H}} \;\asymp\; \sqrt{\frac{X\log X}{H}},
+\end{equation}
+with equality if and only if $w_p=1$ on $\mathcal{P}(X)$ and $w_m=0$ on all composites. Moreover, under $2s$-th order H\"older duality ($s\ge 1$) on the real symmetric Fej\'er remainder, the pairwise-cancelling Gaussian diagonal contribution grows monotonically like $\bigl((2s-1)!!\bigr)^{\frac{1}{2s}}\sqrt{\frac{X\log X}{H}}\asymp\sqrt{s\cdot\frac{X\log X}{H}}$.
+\end{enumerate}
+\end{thm}
+
+Our fourth theorem establishes two unconditional characteristic-$0$ reformulations of regularity that prevent irregular-prime denominator leakage. For $N\ge 1$, let
+\[
+ \mathcal{W}_N^{\downarrow} \;:=\; \bigl\{\boldsymbol{w}=(w_1,\ldots,w_N)\in\Z^N : w_1\ge w_2\ge\cdots\ge w_N\ge 0\bigr\}
+\]
+denote the cone of monotone non-increasing weight vectors, set $\mathcal{P}(\boldsymbol{w}):=\prod_{j=1}^N B_{2j}^{w_j}\in\Q^\times$ (with $0^0:=1$), and define the full monotone Bernoulli product cone $\mathcal{P}_{\mathrm{mono}}:=\bigcup_{N\ge 1}\{\mathcal{P}(\boldsymbol{w}) : \boldsymbol{w}\in\mathcal{W}_N^{\downarrow}\}$. For a finite set of primes $S_0$, let $\Z_{S_0}:=\{q\in\Q : p\nmid\den(q)\text{ for all primes }p\notin S_0\}$ be the ring of $S_0$-integers.
+
+\begin{thm}[Monotone Bernoulli cone $S_0$-integrality equivalence and Fermat jet moments]\label{thm:main_char0}
+Let $\mathcal{P}_{\mathrm{mono}}$ denote the monotone Bernoulli product cone defined above.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item \textup{(Monotone Bernoulli product cone criterion)} For every $\boldsymbol{w}\in\mathcal{W}_N^{\downarrow}$ and every odd irregular prime $p\ge 5$, one has $v_p(\mathcal{P}(\boldsymbol{w}))\ge 0$ \textup{(}so no irregular prime ever divides $\den(\mathcal{P}(\boldsymbol{w}))$\textup{)}; whereas for every odd regular prime $p\ge 3$, $-v_p(\mathcal{P}(\boldsymbol{w}))=\sum_{e=1}^\infty\sum_{t=1}^\infty(w_{t m_p p^{e-1}}-w_{t p^e})\ge w_{m_p}\ge 0$ \textup{(}with $w_j:=0$ for $j>N$\textup{)}. Consequently, there exist infinitely many regular primes if and only if there exists no finite set of primes $S_0$ such that $\mathcal{P}_{\mathrm{mono}}\subseteq\Z_{S_0}$.
+\item \textup{(Shifted-block unbranched Fermat arithmetic jet criterion)} Define the first-order Fermat arithmetic jet $\delta_p(a):=\frac{a-a^p}{p}\in\Z$ for $a\in\Z$. For every prime $p\ge 5$, every $1\le k\le m_p-1$, and every integer shift $m\in\Z$,
+\begin{equation}\label{eq:jet_moment_main}
+ \sum_{a=mp+1}^{(m+1)p} a^{2k-1}\,\delta_p(a) \;\equiv\; \frac{B_{2k}}{2k} \pmod p.
+\end{equation}
+In particular, $p\ge 5$ is regular if and only if for some \textup{(}equivalently, every\textup{)} $m\in\Z$, none of the $m_p-1$ integer jet moments in \cref{eq:jet_moment_main} is divisible by $p$.
+\end{enumerate}
+\end{thm}
+
+Finally, we record a strictly conditional Diophantine reduction for \emph{non-Wall--Sun--Sun primes} (odd primes $p\neq 5$ satisfying $p^2\nmid F_{p-(\frac{5}{p})}$, where $(F_n)_{n\ge 0}$ is the Fibonacci sequence and $(\frac{5}{p})$ is the Legendre--Jacobi symbol), isolating an explicit spectral height hypothesis on simple prime factors. For $n\ge 1$, let $\spf(n):=\prod_{p\parallel n}p=\prod_{v_p(n)=1}p$ denote the product of all primes dividing $n$ to the exact first power.
+
+\begin{defn}[Explicit simple-prime-factor spectral height hypothesis]\label{defn:emw_hyp}
+For real constants $\chi>0$ and $C>0$, let $\mathrm{EMWSpectralBound}(\chi,C)$ denote the proposition that every integer $N\ge 2$ satisfies
+\begin{equation}\label{eq:emw_bound}
+ \spf(N)\cdot\spf(N^2-1) \;\ge\; \frac{N^\chi}{C}.
+\end{equation}
+\end{defn}
+
+\begin{thm}[Conditional Pell square-absorption reduction for non-Wall--Sun--Sun primes]\label{thm:main_pell}
+Let $(L_n)_{n\ge 0}$ denote the Lucas sequence \textup{(}$L_0=2$, $L_1=1$, $L_{n+2}=L_n+L_{n+1}$\textup{)}, and define $N_m:=L_{6m}/2$ for $m\ge 1$. Unconditionally, $N_m\ge 9$ is an odd integer satisfying the Pell square-absorption identity $N_m^2-1=5(F_{6m}/2)^2$ with $\spf(N_m^2-1)\in\{1,5\}\le 5$, and every prime $p\parallel N_m$ satisfies $p\ge 7$ and $p^2\nmid F_{p-(\frac{5}{p})}$. Consequently, \emph{conditionally under $\mathrm{EMWSpectralBound}(\chi,C)$ for some $\chi,C>0$}, there exist infinitely many non-Wall--Sun--Sun primes.
+\end{thm}
+
+\subsection{Organization of the paper}\label{subsec:org}
+In \cref{sec:injectivity} we prove the universal Raabe double-layer quadratic factorizations, analyze the modulo-$12$ pseudozero ray degeneracy, and establish \cref{thm:main_injectivity}. In \cref{sec:moments} we prove the signed Stirling binomial-moment identity, the zero-sum hyperplane character convolution formula, and the Bonferroni--Poisson reduction (\cref{thm:main_moments}), presenting exact numerical benchmarks up to $p=78\,233$. In \cref{sec:composite} we prove the composite Euler-product congruence, full-period CRT fiber factorization and variance tautology, and the Selberg/H\"older conservation barriers (\cref{thm:main_composite}). In \cref{sec:char0} we prove \cref{thm:main_char0,thm:main_pell}. Finally, \cref{sec:lean_arch} details the architecture and axiom-whitelist verification of our 15-module zero-\texttt{sorry} Lean~4 formalization library across Papers~I--IV.
+
+
+\section{Zero-background-noise injectivity of double-layer unweighted sub-interval odd power sums}\label{sec:injectivity}
+
+\subsection{Universal Raabe multiplication and double-layer quadratic factorizations}\label{subsec:raabe_double}
+
+Recall that the Bernoulli polynomials $B_n(x)\in\Q[x]$ ($n\ge 0$) are defined by the exponential generating series $\frac{t e^{xt}}{e^t-1}=\sum_{n=0}^\infty B_n(x)\frac{t^n}{n!}$, with $B_n:=B_n(0)$. In particular, $B_n(1-x)=(-1)^n B_n(x)$ for all $n\ge 0$, and Faulhaber's formula reads $\sum_{a=1}^N a^{2k-1}=\frac{B_{2k}(N+1)-B_{2k}}{2k}$ for every integer $k\ge 1$ and $N\ge 0$.
+
+\begin{lem}[Universal Raabe multiplication identity]\label{lem:raabe}
+For every integer $D\ge 1$ and every $n\ge 0$, one has in $\Q[x]$ the polynomial identity
+\begin{equation}\label{eq:raabe_poly}
+ \sum_{s=0}^{D-1} B_n\!\left(x+\frac{s}{D}\right) \;=\; D^{1-n} B_n(Dx).
+\end{equation}
+\end{lem}
+\begin{proof}
+Summing the generating series at $x+s/D$ over $s=0,\ldots,D-1$ and evaluating the finite geometric series $\sum_{s=0}^{D-1}e^{st/D}=\frac{e^t-1}{e^{t/D}-1}$ yields
+\[
+ \sum_{n=0}^\infty\Biggl(\sum_{s=0}^{D-1}B_n\!\left(x+\frac{s}{D}\right)\Biggr)\frac{t^n}{n!}
+ \;=\; \frac{t e^{xt}}{e^t-1}\cdot\frac{e^t-1}{e^{t/D}-1}
+ \;=\; D\cdot\frac{(t/D)e^{(Dx)(t/D)}}{e^{t/D}-1}
+ \;=\; \sum_{n=0}^\infty D^{1-n}B_n(Dx)\frac{t^n}{n!}.
+\]
+Comparing coefficients of $t^n/n!$ establishes \cref{eq:raabe_poly}.
+\end{proof}
+
+\begin{prop}[Double-layer Raabe quadratic factorizations and quotient locking]\label{prop:double_layer_raabe}
+Let $p\ge 11$ be a prime, $m_p=(p-1)/2$, and $k\in\{1,\ldots,m_p-1\}$. Set $b_k:=\frac{B_{2k}}{2k}\bmod p\in\F_p$, $u_k:=4^{-k}\in\F_p^\times$, and $w_{\ell,k}:=\ell^{-2k}\in\F_p^\times$ for any odd prime $\ell\neq p$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item For any integer $D\ge 3$ with $\gcd(p,D)=1$, the unweighted sub-interval sum \cref{eq:def_subinterval_sums} satisfies
+\begin{equation}\label{eq:sigma_bernoulli_bridge}
+ \Sigma_p^{(D)}(k) \;\equiv\; \sum_{r\in\mathcal{R}_D}\frac{B_{2k}(r/D)-B_{2k}}{2k} \pmod p.
+\end{equation}
+\item For the even double-layer pair $(2,4)$,
+\begin{equation}\label{eq:even_double_layer}
+ S_p^{(2)}(k) \;\equiv\; 2(u_k-1)\,b_k \pmod p, \qquad
+ S_p^{(4)}(k) \;\equiv\; (u_k-1)(2u_k+1)\,b_k \pmod p.
+\end{equation}
+\item For every odd prime $\ell\neq p$,
+\begin{equation}\label{eq:odd_double_layer}
+ \Sigma_p^{(\ell)}(k) \;\equiv\; \frac{\ell}{2}(w_{\ell,k}-1)\,b_k \pmod p, \qquad
+ \Sigma_p^{(\ell^2)}(k) \;\equiv\; \frac{\ell}{2}(w_{\ell,k}-1)(\ell w_{\ell,k}+\ell-1)\,b_k \pmod p.
+\end{equation}
+\item \textup{(Quotient locking)} If $k_1,k_2\in\{1,\ldots,m_p-1\}$ satisfy $S_p^{(2)}(k_1)=S_p^{(2)}(k_2)\neq 0$ and $S_p^{(4)}(k_1)=S_p^{(4)}(k_2)$, then $u_{k_1}=u_{k_2}$ and $b_{k_1}=b_{k_2}$. Likewise, if $\ell\neq p$ is an odd prime with $\Sigma_p^{(\ell)}(k_1)=\Sigma_p^{(\ell)}(k_2)\neq 0$ and $\Sigma_p^{(\ell^2)}(k_1)=\Sigma_p^{(\ell^2)}(k_2)$, then $w_{\ell,k_1}=w_{\ell,k_2}$ and $b_{k_1}=b_{k_2}$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Since $2\le 2k\le p-3$, we have $(p-1)\nmid 2k$ and $p\nmid 2k$; by the von Staudt--Clausen theorem, every coefficient of $B_{2k}(x)$ lies in the local ring $\Z_{(p)}$, and $2k\in\Z_{(p)}^\times$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item For each $r\in\mathcal{R}_D$, write $rp=D\lfloor rp/D\rfloor+s_r$ with $s_r=(rp\bmod D)\in(\Z/D\Z)^\times$. Then $\lfloor rp/D\rfloor+1=1-\frac{s_r}{D}+\frac{rp}{D}\equiv 1-\frac{s_r}{D}\pmod{p\Z_{(p)}}$ because $\gcd(p,D)=1$. Since $B_{2k}(x)\in\Z_{(p)}[x]$ and $B_{2k}(1-x)=B_{2k}(x)$, Faulhaber's formula gives
+\[
+ \sum_{a=1}^{\lfloor rp/D\rfloor}a^{2k-1}
+ = \frac{B_{2k}(\lfloor rp/D\rfloor+1)-B_{2k}}{2k}
+ \equiv \frac{B_{2k}(1-s_r/D)-B_{2k}}{2k}
+ = \frac{B_{2k}(r'/D)-B_{2k}}{2k} \pmod p,
+\]
+where $r':=\min(s_r,D-s_r)\in\mathcal{R}_D$. Because $\gcd(p,D)=1$, multiplication by $p$ induces a bijection on $(\Z/D\Z)^\times/\{\pm 1\}\cong\mathcal{R}_D$, so summing over $r\in\mathcal{R}_D$ yields \cref{eq:sigma_bernoulli_bridge}.
+
+\item For $D=2$, $\lfloor p/2\rfloor+1=\frac{p+1}{2}\equiv\frac{1}{2}\pmod{p\Z_{(p)}}$, and \cref{lem:raabe} at $x=0,D=2$ gives $B_{2k}+B_{2k}(1/2)=2^{1-2k}B_{2k}=2u_k B_{2k}$, whence $\frac{B_{2k}(1/2)-B_{2k}}{2k}\equiv 2(u_k-1)b_k\pmod p$. For $D=4$ ($\mathcal{R}_4=\{1\}$), \cref{lem:raabe} at $x=0,D=4$ combined with $B_{2k}(3/4)=B_{2k}(1/4)$ gives
+\[
+ B_{2k} + B_{2k}(1/2) + 2B_{2k}(1/4) \;=\; 4^{1-2k}B_{2k} \;=\; 4u_k^2 B_{2k}.
+\]
+Substituting $B_{2k}+B_{2k}(1/2)=2u_k B_{2k}$ yields $2B_{2k}(1/4)=(4u_k^2-2u_k)B_{2k}$, so $B_{2k}(1/4)-B_{2k}=(2u_k^2-u_k-1)B_{2k}=(u_k-1)(2u_k+1)B_{2k}$. Dividing by $2k$ proves \cref{eq:even_double_layer}.
+
+\item Let $\ell\neq p$ be an odd prime. By $B_{2k}(1-r/\ell)=B_{2k}(r/\ell)$, \cref{lem:raabe} at $x=0,D=\ell$ reads $B_{2k}+2\sum_{r\in\mathcal{R}_\ell}B_{2k}(r/\ell)=\ell^{1-2k}B_{2k}=\ell w_{\ell,k}B_{2k}$. Subtracting $\ell B_{2k}=(1+2|\mathcal{R}_\ell|)B_{2k}$ and dividing by $2(2k)$ gives $\Sigma_p^{(\ell)}(k)\equiv\frac{\ell}{2}(w_{\ell,k}-1)b_k\pmod p$. Next, partition $s\in\{0,1,\ldots,\ell^2-1\}$ in \cref{lem:raabe} at $x=0,D=\ell^2$ according to $\gcd(s,\ell^2)\in\{\ell^2,\ell,1\}$:
+\[
+ B_{2k} \;+\; 2\sum_{r\in\mathcal{R}_\ell}B_{2k}\!\left(\frac{r}{\ell}\right) \;+\; 2\sum_{r\in\mathcal{R}_{\ell^2}}B_{2k}\!\left(\frac{r}{\ell^2}\right) \;=\; (\ell^2)^{1-2k}B_{2k} \;=\; \ell^2 w_{\ell,k}^2 B_{2k}.
+\]
+Since the first two terms sum to $\ell w_{\ell,k}B_{2k}$, we obtain $2\sum_{r\in\mathcal{R}_{\ell^2}}B_{2k}(r/\ell^2)=\ell w_{\ell,k}(\ell w_{\ell,k}-1)B_{2k}$. Subtracting $2|\mathcal{R}_{\ell^2}|B_{2k}=\ell(\ell-1)B_{2k}$ and dividing by $2(2k)$ yields
+\[
+ \Sigma_p^{(\ell^2)}(k) \;\equiv\; \frac{\ell(\ell w_{\ell,k}^2 - w_{\ell,k} - \ell + 1)}{2}\,b_k \;=\; \frac{\ell}{2}(w_{\ell,k}-1)(\ell w_{\ell,k}+\ell-1)\,b_k \pmod p,
+\]
+proving \cref{eq:odd_double_layer}.
+
+\item From \cref{eq:even_double_layer} and \cref{eq:odd_double_layer} we have the polynomial relations $2S_p^{(4)}(k)\equiv(2u_k+1)S_p^{(2)}(k)$ and $\Sigma_p^{(\ell^2)}(k)\equiv(\ell w_{\ell,k}+\ell-1)\Sigma_p^{(\ell)}(k)\pmod p$. If $\Sigma_p^{(\ell)}(k_1)=\Sigma_p^{(\ell)}(k_2)\neq 0$ and $\Sigma_p^{(\ell^2)}(k_1)=\Sigma_p^{(\ell^2)}(k_2)$, cancelling the non-zero element $\Sigma_p^{(\ell)}(k_1)\in\F_p^\times$ gives $\ell w_{\ell,k_1}+\ell-1\equiv\ell w_{\ell,k_2}+\ell-1\pmod p$; since $\ell\not\equiv 0\pmod p$, $w_{\ell,k_1}=w_{\ell,k_2}\neq 1$, and substituting back into $\Sigma_p^{(\ell)}(k_1)=\Sigma_p^{(\ell)}(k_2)$ cancels $\frac{\ell}{2}(w_{\ell,k_1}-1)\in\F_p^\times$ to give $b_{k_1}=b_{k_2}$. The case $(2,4)$ is identical since $2\not\equiv 0\pmod p$.
+\end{enumerate}
+\end{proof}
+
+\begin{prop}[Ray degeneracy of the modulo-$12$ tuple on base-$2$ pseudozeros]\label{prop:mod12_degeneracy}
+Let $p\ge 11$ be a prime, $1\le k\le m_p-1$, $u_k=4^{-k}\bmod p$, and $v_k=9^{-k}\bmod p$. Then the denominator-$6$ sub-interval sum ($\mathcal{R}_6=\{1\}$) satisfies
+\begin{equation}\label{eq:sigma6_formula}
+ \Sigma_p^{(6)}(k) \;\equiv\; \frac{6u_k v_k - 2u_k - 3v_k - 1}{2}\,b_k \pmod p.
+\end{equation}
+In particular, on the base-$2$ pseudozero subgroup $\{k : u_k=1\}$, one has $S_p^{(2)}(k)=S_p^{(4)}(k)=0$ and $\Sigma_p^{(6)}(k)\equiv\frac{3}{2}(v_k-1)b_k\equiv\Sigma_p^{(3)}(k)\pmod p$, so the modulo-$12$ four-tuple $(S_p^{(2)},S_p^{(4)},\Sigma_p^{(3)},\Sigma_p^{(6)})$ collapses onto a one-dimensional ray and fails to separate $v_k$ from $b_k$.
+\end{prop}
+\begin{proof}
+Partitioning $s\in\{0,1,2,3,4,5\}$ in \cref{lem:raabe} for $D=6$ into $s=0$, $s=3$, $s\in\{2,4\}$, and $s\in\{1,5\}$ gives $B_{2k}+B_{2k}(1/2)+2B_{2k}(1/3)+2B_{2k}(1/6)=6^{1-2k}B_{2k}=6u_k v_k B_{2k}$. Substituting $B_{2k}+B_{2k}(1/2)=2u_k B_{2k}$ and $B_{2k}+2B_{2k}(1/3)=3v_k B_{2k}$ yields $2(B_{2k}(1/6)-B_{2k})=(6u_k v_k - 2u_k - 3v_k - 1)B_{2k}$; dividing by $2(2k)$ gives \cref{eq:sigma6_formula}. Setting $u_k=1$ in \cref{eq:sigma6_formula} simplifies the numerator to $6v_k-2-3v_k-1=3(v_k-1)$, coinciding identically with $\Sigma_p^{(3)}(k)$ in \cref{eq:odd_double_layer}.(iii). Thus, whenever $\ord_p(4)<m_p$ (for example at the Mersenne prime $p=127$, where $\ord_{127}(4)=7\ll m_{127}=63$), replacing $D=6$ by the squared layer $D=3^2=9$ is strictly necessary to decouple base-$2$ and base-$3$ pseudozeros.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:main_injectivity}}{Theorem 1.1}}\label{subsec:proof_thm1}
+
+\begin{proof}[Proof of \cref{thm:main_injectivity}]
+Let $\mathcal{G}_p(L):=\{4\}\cup\{\ell^2\bmod p : \ell\in\mathcal{B}_p(L)\}$. By hypothesis, $\mathcal{G}_p(L)$ generates the cyclic group $(\F_p^\times)^2$ of order $m_p=(p-1)/2$. Note that for every $\ell\in\mathcal{B}_p(L)$ we have $\ell^2<p\implies\ell\neq p$, so \cref{prop:double_layer_raabe} applies to every layer of $\vec{\Psi}_p^{(L)}$.
+
+(i) If $p\mid\num(B_{2k})$, then $b_k=0$, so every coordinate of $\vec{\Psi}_p^{(L)}(k)$ vanishes by \cref{eq:even_double_layer,eq:odd_double_layer}. Conversely, suppose $\vec{\Psi}_p^{(L)}(k)=\vec{0}$ and assume for contradiction that $b_k\neq 0$. Since $2\not\equiv 0\pmod p$ and $\frac{\ell}{2}\not\equiv 0\pmod p$ for all $\ell\in\mathcal{B}_p(L)$, \cref{eq:even_double_layer,eq:odd_double_layer} force $u_k=4^{-k}=1$ and $w_{\ell,k}=(\ell^2)^{-k}=1$ for every $\ell\in\mathcal{B}_p(L)$. Hence $g^{-k}=1$ for every generator $g\in\mathcal{G}_p(L)$, which implies $x^k=1$ for all $x\in(\F_p^\times)^2$. Since $(\F_p^\times)^2$ is cyclic of order $m_p$, this forces $m_p\mid k$, contradicting $1\le k\le m_p-1$. Thus $b_k=0$, i.e., $p\mid\num(B_{2k})$.
+
+(ii) Suppose $1\le k_1,k_2\le m_p-1$ satisfy $\vec{\Psi}_p^{(L)}(k_1)=\vec{\Psi}_p^{(L)}(k_2)\neq\vec{0}$. By part~(i), $b_{k_1}\neq 0$ and $b_{k_2}\neq 0$. Consider first the base-$2$ pair $(S_p^{(2)},S_p^{(4)})$:
+\begin{itemize}
+\item If $S_p^{(2)}(k_1)=0$, then $S_p^{(2)}(k_2)=0$; since $b_{k_1},b_{k_2}\neq 0$, \cref{eq:even_double_layer} gives $u_{k_1}=1=u_{k_2}$.
+\item If $S_p^{(2)}(k_1)\neq 0$, then \cref{prop:double_layer_raabe}(iv) gives $u_{k_1}=u_{k_2}$.
+\end{itemize}
+By the exact same dichotomy applied to $(\Sigma_p^{(\ell)},\Sigma_p^{(\ell^2)})$ for each $\ell\in\mathcal{B}_p(L)$, we obtain $w_{\ell,k_1}=w_{\ell,k_2}$ for every $\ell\in\mathcal{B}_p(L)$. Consequently, $g^{k_1-k_2}=1$ in $\F_p^\times$ for every $g\in\mathcal{G}_p(L)$, hence $x^{k_1-k_2}=1$ for all $x\in(\F_p^\times)^2$. Because $|k_1-k_2|<m_p$ and $|(\F_p^\times)^2|=m_p$, we conclude that $k_1=k_2$.
+
+(iii) For each $\vec{v}\in\F_p^{D_L}$, let $n_p(\vec{v}):=\#\{1\le k\le m_p-1 : \vec{\Psi}_p^{(L)}(k)=\vec{v}\}$ denote the fiber multiplicity. Choosing the first coordinate $k_1$ into fiber $\vec{v}$ and the remaining $r-1$ coordinates independently in the same fiber gives $E_r^{(\vec{\Psi}^{(L)})}(p)=\sum_{\vec{v}\in\F_p^{D_L}}n_p(\vec{v})^r$. By part~(i), $n_p(\vec{0})=i(p)$. By part~(ii), the remaining $(m_p-1)-i(p)$ regular indices map injectively to $(m_p-1)-i(p)$ distinct vectors in $\F_p^{D_L}\setminus\{\vec{0}\}$, each with multiplicity $n_p(\vec{v})=1$, while all other vectors in $\F_p^{D_L}\setminus\{\vec{0}\}$ have multiplicity $0$. Summing $r$-th powers gives
+\[
+ E_r^{(\vec{\Psi}^{(L)})}(p) \;=\; i(p)^r \;+\; \bigl(m_p - 1 - i(p)\bigr)\cdot 1^r \;=\; (m_p-1) \;+\; \bigl(i(p)^r - i(p)\bigr),
+\]
+establishing \cref{eq:Er_main} for every $r\ge 1$. Finally, for the generation thresholds: if $\mathcal{G}_p(L)$ failed to generate $(\F_p^\times)^2$, it would lie in a maximal subgroup $H\lneq(\F_p^\times)^2$ of prime index $q\mid m_p$. Writing $\psi$ for a multiplicative character of $\F_p^\times$ of order $2q$, the non-principal character $\chi:=\psi^2$ of order $q$ satisfies $\chi(a)=1$ whenever $a^2\in H$, hence $\chi(2)=1$ and $\chi(\ell)=1$ for every prime $3\le\ell\le L$ with $\ell^2<p$. By Burgess's character-sum estimate \cite{Bu57}, the least prime $\ell$ with $\chi(\ell)\neq 1$ satisfies $\ell\ll_\varepsilon p^{\frac{1}{4\sqrt{e}}+\varepsilon}$ (which is $<\sqrt{p}$ for all sufficiently large $p$), while under GRH Bach's explicit bound \cite{Ba90} gives such a prime with $\ell\le 2(\log p)^2$. Direct computation confirms that $L=13$ suffices for all $665$ primes $11\le p\le 5\,000$ and $L=17$ suffices for all $1\,225$ primes $11\le p\le 10\,000$.
+\end{proof}
+
+
+\section{All-order Stirling binomial-moment reconstruction and Bonferroni--Poisson reduction of Siegel's \texorpdfstring{$e^{-1/2}$}{e\textasciicircum(-1/2)} conjecture}\label{sec:moments}
+
+\subsection{Annihilation of linear irregularity via signed Stirling numbers}\label{subsec:stirling}
+
+\begin{lem}[Boundary annihilation of signed Stirling numbers of the first kind]\label{lem:stirling_zero}
+Define $s(R,r)\in\Z$ for $0\le r\le R$ by $(x)_R:=x(x-1)\cdots(x-R+1)=\sum_{r=0}^R s(R,r)x^r$ in $\Z[x]$. Then $s(R,0)=0$ for all $R\ge 1$, and for every integer $R\ge 2$,
+\begin{equation}\label{eq:stirling_sum_zero}
+ \sum_{r=1}^{R} s(R,r) \;=\; 0, \qquad\text{equivalently,}\qquad s(R,1) \;=\; -\sum_{r=2}^{R} s(R,r).
+\end{equation}
+\end{lem}
+\begin{proof}
+Evaluating $(x)_R=\sum_{r=0}^R s(R,r)x^r$ at $x=0$ yields $s(R,0)=(0)_R=0$ for $R\ge 1$. For $R\ge 2$, the linear factor $(x-1)$ appears in the product $(x)_R=x(x-1)\cdots(x-R+1)$, so evaluating at $x=1$ gives $0=(1)_R=s(R,0)+\sum_{r=1}^R s(R,r)=\sum_{r=1}^R s(R,r)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main_moments}\textup{(i)}]
+For any integer $m\ge 0$ and $R\ge 2$, we have $R!\binom{m}{R}=(m)_R$. Applying \cref{lem:stirling_zero} at $x=m$ gives
+\[
+ R!\binom{m}{R} \;=\; \sum_{r=1}^{R} s(R,r)m^r \;=\; s(R,1)m + \sum_{r=2}^{R} s(R,r)m^r \;=\; \sum_{r=2}^{R} s(R,r)\bigl(m^r - m\bigr).
+\]
+Setting $m=i(p)$ and substituting $i(p)^r-i(p)=E_r^{(\vec{\Psi}^{(L)})}(p)-(m_p-1)$ from \cref{thm:main_injectivity}(iii) divides cleanly by $R!$ to establish \cref{eq:stirling_binom_main}. Explicitly, for $R=2,3,4,5$, expanding $(x)_2=x^2-x$, $(x)_3=x^3-3x^2+2x$, $(x)_4=x^4-6x^3+11x^2-6x$, and $(x)_5=x^5-10x^4+35x^3-50x^2+24x$ yields
+\begin{equation}\label{eq:explicit_R2345}
+\begin{aligned}
+ \binom{i(p)}{2} &= \frac{E_2-(m_p-1)}{2}, &\quad
+ \binom{i(p)}{3} &= \frac{E_3-3E_2+2(m_p-1)}{6}, \\
+ \binom{i(p)}{4} &= \frac{E_4-6E_3+11E_2-6(m_p-1)}{24}, &\quad
+ \binom{i(p)}{5} &= \frac{E_5-10E_4+35E_3-50E_2+24(m_p-1)}{120},
+\end{aligned}
+\end{equation}
+where $E_r:=E_r^{(\vec{\Psi}^{(L)})}(p)$.
+
+To prove \cref{eq:char_conv_main}, observe that for any $r\ge 2$ and $(k_1,\ldots,k_r)\in\{1,\ldots,m_p-1\}^r$, the equality $\vec{\Psi}_p^{(L)}(k_1)=\cdots=\vec{\Psi}_p^{(L)}(k_r)$ in $\F_p^{D_L}$ holds if and only if $\vec{\Psi}_p^{(L)}(k_j)-\vec{\Psi}_p^{(L)}(k_r)=\vec{0}$ for all $1\le j\le r-1$. By orthogonality of additive characters on $\F_p^{D_L}$,
+\[
+ \mathbf{1}_{\vec{\Psi}_p^{(L)}(k_1)=\cdots=\vec{\Psi}_p^{(L)}(k_r)}
+ \;=\; \frac{1}{p^{(r-1)D_L}}\sum_{\vec{\xi}_1,\ldots,\vec{\xi}_{r-1}\in\F_p^{D_L}} e_p\!\Biggl(\sum_{j=1}^{r-1}\vec{\xi}_j\cdot\bigl(\vec{\Psi}_p^{(L)}(k_j)-\vec{\Psi}_p^{(L)}(k_r)\bigr)\Biggr).
+\]
+Introducing $\vec{\xi}_r:=-(\vec{\xi}_1+\cdots+\vec{\xi}_{r-1})\in\F_p^{D_L}$ (so that $\vec{\xi}_1+\cdots+\vec{\xi}_r=\vec{0}$), summing independently over $k_1,\ldots,k_r\in\{1,\ldots,m_p-1\}$, and isolating the zero tuple $(\vec{\xi}_1,\ldots,\vec{\xi}_r)=(\vec{0},\ldots,\vec{0})$ (for which $\mathcal{S}_p^{(L)}(\vec{0})=m_p-1$) yields \cref{eq:char_conv_main}. Note that whenever $D_L\ge 4$ and $r\ge 2$, the zero-frequency term satisfies $\frac{(m_p-1)^r}{p^{(r-1)D_L}}<\frac{1}{2^r p^{3r-4}}\le\frac{1}{4p^2}=O(p^{-2})$.
+\end{proof}
+
+\begin{rem}[Codomain permutation symmetry and unidentifiability of $R=1$ from unframed collisions]\label{rem:symmetry}
+For any permutation $\sigma\in\Sym(\F_p^{D_L})$, the composed map $\sigma\circ\vec{\Psi}_p^{(L)}$ has identical collision energies $E_r^{(\sigma\circ\vec{\Psi}^{(L)})}(p)=E_r^{(\vec{\Psi}^{(L)})}(p)$ for all $r\ge 1$ (formalized in Lean~4 as \texttt{higherCollisionEnergy\_\allowbreak comp\_\allowbreak of\_\allowbreak injective}). When $i(p)=1$, the single irregular index occupies $\vec{0}$ with multiplicity $1$, which under $\Sym(\F_p^{D_L})$ is indistinguishable from the $m_p-2$ regular singleton fibers (giving $E_r=m_p-1$ for both $i(p)=0$ and $i(p)=1$). This group symmetry explains conceptually why unframed collision energies reconstruct $\binom{i(p)}{R}$ for every $R\ge 2$ while annihilating $R=1$; recovering $\binom{i(p)}{1}=i(p)=\frac{m_p-1}{p^{D_L}}+\frac{1}{p^{D_L}}\sum_{\vec{\xi}\neq\vec{0}}\mathcal{S}_p^{(L)}(\vec{\xi})$ requires breaking translation symmetry by anchoring the origin $\vec{0}\in\F_p^{D_L}$.
+\end{rem}
+
+\subsection{Pascal alternating telescoping and Bonferroni--Poisson reduction}\label{subsec:bonferroni}
+
+\begin{lem}[Pointwise Pascal alternating telescoping]\label{lem:pascal_telescoping}
+For every integer $m\ge 1$ and every integer $M\ge 0$,
+\begin{equation}\label{eq:pascal_alt}
+ \sum_{R=0}^{M}(-1)^R\binom{m}{R} \;=\; (-1)^M\binom{m-1}{M}.
+\end{equation}
+Consequently, for every integer $m\ge 0$ and every integer $s\ge 0$,
+\begin{equation}\label{eq:pointwise_bonferroni}
+ \sum_{R=0}^{2s+1}(-1)^R\binom{m}{R} \;\le\; \mathbf{1}_{m=0} \;\le\; \sum_{R=0}^{2s}(-1)^R\binom{m}{R}.
+\end{equation}
+\end{lem}
+\begin{proof}
+We prove \cref{eq:pascal_alt} by induction on $M\ge 0$. For $M=0$, both sides equal $1$. Assuming \cref{eq:pascal_alt} for $M$, Pascal's identity $\binom{m}{M+1}=\binom{m-1}{M}+\binom{m-1}{M+1}$ ($m\ge 1$) gives
+\[
+ \sum_{R=0}^{M+1}(-1)^R\binom{m}{R}
+ \;=\; (-1)^M\binom{m-1}{M} + (-1)^{M+1}\left(\binom{m-1}{M}+\binom{m-1}{M+1}\right)
+ \;=\; (-1)^{M+1}\binom{m-1}{M+1}.
+\]
+For \cref{eq:pointwise_bonferroni}: when $m=0$, $\binom{0}{0}=1$ and $\binom{0}{R}=0$ for all $R\ge 1$, so all three expressions equal $1$. When $m\ge 1$, $\mathbf{1}_{m=0}=0$, while \cref{eq:pascal_alt} evaluates the left-hand side to $-\binom{m-1}{2s+1}\le 0$ and the right-hand side to $+\binom{m-1}{2s}\ge 0$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main_moments}\textup{(ii)}]
+Averaging \cref{eq:pointwise_bonferroni} at $m=i(p)$ over all primes $p\le X$ ($X\ge 2$, so $\pi(X)\ge 1$) immediately yields \cref{eq:bonferroni_main}.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+\item Suppose $\limsup_{X\to\infty}\mathcal{M}_1(X)\le c<1$. Setting $s=0$ in the lower bound of \cref{eq:bonferroni_main} gives $\pi_{\mathrm{reg}}(X)/\pi(X)\ge 1-\mathcal{M}_1(X)$, and taking $\liminf_{X\to\infty}$ yields $\liminf_{X\to\infty}\frac{\pi_{\mathrm{reg}}(X)}{\pi(X)}\ge 1-c>0$; since $\pi(X)\to\infty$, $\pi_{\mathrm{reg}}(X)\to\infty$.
+\item Suppose $\lim_{X\to\infty}\mathcal{M}_R(X)=\frac{(1/2)^R}{R!}$ for every fixed $R\ge 1$. Fixing any integer $s\ge 1$ and passing to $\liminf_{X\to\infty}$ and $\limsup_{X\to\infty}$ in \cref{eq:bonferroni_main} gives
+\[
+ \sum_{R=0}^{2s+1}\frac{(-1/2)^R}{R!} \;\le\; \liminf_{X\to\infty}\frac{\pi_{\mathrm{reg}}(X)}{\pi(X)} \;\le\; \limsup_{X\to\infty}\frac{\pi_{\mathrm{reg}}(X)}{\pi(X)} \;\le\; \sum_{R=0}^{2s}\frac{(-1/2)^R}{R!}.
+\]
+Letting $s\to\infty$, both outer partial sums converge to $\sum_{R=0}^\infty\frac{(-1/2)^R}{R!}=e^{-1/2}$, forcing $\lim_{X\to\infty}\frac{\pi_{\mathrm{reg}}(X)}{\pi(X)}=e^{-1/2}$.
+\end{enumerate}
+\end{proof}
+
+\subsection{End-to-end exact arithmetic verification up to \texorpdfstring{$p=78\,233$}{p = 78,233}}\label{subsec:numerical_moments}
+Directly from the raw unweighted interval counts $w_D(a)=\#\{r\in\mathcal{R}_D :\allowbreak a\le\lfloor rp/D\rfloor\}$ (without using Bernoulli numbers), we evaluated $\vec{\Psi}_p^{(L)}(k)$ for all $1\,225$ primes $11\le p\le 10\,000$ via zero-error $9$-bit split Bluestein Chirp-$Z$ transforms (with $L=13$ up to $5\,000$ and $L=17$ up to $10\,000$, where only $p\in\{8089,8761\}$ require $\ell=17$), confirming \textbf{zero} accidental non-zero collisions and \textbf{zero} errors in \cref{eq:Er_main,eq:stirling_binom_main} for $R=2,3,4,5$. \cref{tab:landmark_ip} displays end-to-end $4$-dimensional reconstructions ($L=3$, $\vec{\Psi}_p^{(3)}\in\F_p^4$) on landmark high-irregularity primes up to $p=78\,233$ (the least prime with $i(p)=5$ \cite{BCS92}), and \cref{tab:siegel_bonferroni} compares empirical binomial moments up to $X=40\,000$ against $\mathrm{Poisson}(1/2)$.
+
+\begin{table}[htbp]
+\centering
+\caption{End-to-end $4$-dimensional unweighted sub-interval collision reconstruction ($\vec{\Psi}_p^{(3)}\in\F_p^4$, $L=3$) on landmark primes with $i(p)\in\{2,3,4,5\}$.}\label{tab:landmark_ip}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}rrlcrcc@{}}
+\toprule
+$p$ & $m_p-1$ & Irregular even indices $2k$ & $i(p)$ & NZ coll. & $E_r-(m_p-1)$ ($r=2,3,4,5$) & $\bigl[\binom{i}{2},\binom{i}{3},\binom{i}{4},\binom{i}{5}\bigr]$ \\
+\midrule
+$157$ & $77$ & $\{62,110\}$ & $2$ & $0$ & $2,\ 6,\ 14,\ 30$ & $[1,\ 0,\ 0,\ 0]$ \\
+$491$ & $244$ & $\{292,336,338\}$ & $3$ & $0$ & $6,\ 24,\ 78,\ 240$ & $[3,\ 1,\ 0,\ 0]$ \\
+$617$ & $307$ & $\{20,174,338\}$ & $3$ & $0$ & $6,\ 24,\ 78,\ 240$ & $[3,\ 1,\ 0,\ 0]$ \\
+$12\,613$ & $6\,305$ & $\{308,502,9400,10536\}$ & $4$ & $0$ & $12,\ 60,\ 252,\ 1020$ & $[6,\ 4,\ 1,\ 0]$ \\
+$15\,737$ & $7\,867$ & $\{6352,7454,12486,13078\}$ & $4$ & $0$ & $12,\ 60,\ 252,\ 1020$ & $[6,\ 4,\ 1,\ 0]$ \\
+$78\,233$ & $39\,115$ & $\{10400,32084,46620,47364,64628\}$ & $5$ & $0$ & $20,\ 120,\ 620,\ 3120$ & $[10,\ 10,\ 5,\ 1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Empirical prime binomial moments $\mathcal{M}_R(X)$ ($R=1,\ldots,4$) and Bonferroni alternating bounds \cref{eq:bonferroni_main} up to $X=40\,000$ versus $\mathrm{Poisson}(1/2)$.}\label{tab:siegel_bonferroni}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rrccccccc@{}}
+\toprule
+$X$ & $\pi(X)$ & $\pi_{\mathrm{reg}}(X)/\pi(X)$ & $\mathcal{M}_1(X)$ & $\mathcal{M}_2(X)$ & $\mathcal{M}_3(X)$ & $\mathcal{M}_4(X)$ & Bonf.\ $[M{=}1,2]$ & Bonf.\ $[M{=}3,4]$ \\
+\midrule
+$1\,000$ & $168$ & $0.61905$ & $0.48214$ & $0.11905$ & $0.01786$ & $0.00000$ & $[0.51786,\,0.63690]$ & $[0.61905,\,0.61905]$ \\
+$2\,000$ & $303$ & $0.60066$ & $0.51155$ & $0.13531$ & $0.02310$ & $0.00000$ & $[0.48845,\,0.62376]$ & $[0.60066,\,0.60066]$ \\
+$5\,000$ & $669$ & $0.60987$ & $0.50374$ & $0.13154$ & $0.01794$ & $0.00000$ & $[0.49626,\,0.62780]$ & $[0.60987,\,0.60987]$ \\
+$10\,000$ & $1\,229$ & $0.59561$ & $0.51343$ & $0.12205$ & $0.01302$ & $0.00000$ & $[0.48657,\,0.60862]$ & $[0.59561,\,0.59561]$ \\
+$20\,000$ & $2\,262$ & $0.60212$ & $0.50973$ & $0.12821$ & $0.01724$ & $0.00088$ & $[0.49027,\,0.61848]$ & $[0.60124,\,0.60212]$ \\
+$40\,000$ & $4\,203$ & $0.60100$ & $0.50821$ & $0.12467$ & $0.01594$ & $0.00048$ & $[0.49179,\,0.61646]$ & $[0.60052,\,0.60100]$ \\
+\midrule
+\multicolumn{2}{@{}l}{$\mathrm{Poisson}(1/2)$} & $0.60653$ ($e^{-1/2}$) & $0.50000$ & $0.12500$ & $0.02083$ & $0.00260$ & $[0.50000,\,0.62500]$ & $[0.60417,\,0.60677]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Composite-modulus Euler-factor congruences and Selberg dispersion conservation barriers}\label{sec:composite}
+
+\subsection{Universal Euler-product congruences modulo odd squarefree composites}\label{subsec:composite_euler}
+
+\begin{proof}[Proof of \cref{thm:main_composite}\textup{(i)}]
+Fix an odd squarefree integer $m=p_1\cdots p_r\ge 3$, a prime factor $p\mid m$, an integer $D\ge 2$ with $\gcd(m,D)=1$, and an arbitrary integer $k\ge 1$. Set $M':=m/p$; since $m$ is odd and squarefree, $M'$ is odd and $\gcd(p,M')=\gcd(M',D)=\gcd(p,D)=1$. Unify notation by setting $\mathcal{R}_2^*:=\{1\}$ for $D=2$ (note $\lfloor m/2\rfloor=\frac{m-1}{2}$) and $\mathcal{R}_D^*:=\mathcal{R}_D$ for $D\ge 3$.
+
+Because $2k-1\ge 1$, every integer $a$ divisible by $p$ satisfies $a^{2k-1}\equiv 0\pmod p$, so dropping the condition $p\nmid a$ leaves $\Sigma_m^{(D)}(k)\bmod p$ unchanged. Expanding $\mathbf{1}_{\gcd(a,M')=1}=\sum_{d\mid M'}\mu(d)\mathbf{1}_{d\mid a}$ and writing $a=db$ with odd quotient $u:=M'/d$ ($\gcd(u,D)=1$) gives
+\begin{equation}\label{eq:mobius_expand}
+ \Sigma_m^{(D)}(k) \;\equiv\; \sum_{d\mid M'}\mu(d)\,d^{2k-1}\sum_{r\in\mathcal{R}_D^*}\sum_{b=1}^{\lfloor rup/D\rfloor} b^{2k-1} \pmod p,
+\end{equation}
+since $1\le db\le\lfloor rpM'/D\rfloor\iff 1\le b\le\lfloor rup/D\rfloor$. Next, observe that on \emph{any} complete residue block $[jp+1,(j+1)p]$ ($j\ge 0$), pairing $x$ with $p-x$ in $\{1,\ldots,p-1\}$ (which has even cardinality $p-1$) and using $(p-x)^{2k-1}\equiv -x^{2k-1}\pmod p$ gives
+\begin{equation}\label{eq:full_block_zero}
+ \sum_{b=jp+1}^{(j+1)p} b^{2k-1} \;\equiv\; \sum_{x=1}^{p-1} x^{2k-1} \;\equiv\; 0 \pmod p \qquad (\forall\,k\ge 1),
+\end{equation}
+completely avoiding Faulhaber's formula and Bernoulli poles. Now fix $d\mid M'$ ($u=M'/d$):
+\begin{itemize}
+\item If $D=2$ ($r=1$): since $u=2s+1$ is odd, $\lfloor up/2\rfloor=sp+m_p$; discarding the first $s$ complete blocks via \cref{eq:full_block_zero} reduces the inner sum modulo $p$ to $\sum_{a=1}^{m_p}a^{2k-1}=S_p^{(2)}(k)$.
+\item If $D\ge 3$: for each $r\in\mathcal{R}_D$, set $s_r:=(ru)\bmod D\in\{1,\ldots,D-1\}$ ($s_r\neq D/2$ as $\gcd(ru,D)=1$ and $D\ge 3$). If $1\le s_r<D/2$, let $r':=s_r\in\mathcal{R}_D$ and write $ru=qD+r'$ ($q\ge 0$); then $\lfloor rup/D\rfloor=qp+\lfloor r'p/D\rfloor$, so \cref{eq:full_block_zero} gives $\sum_{b=1}^{\lfloor rup/D\rfloor}b^{2k-1}\equiv +\sum_{c=1}^{\lfloor r'p/D\rfloor}c^{2k-1}\pmod p$. If $D/2<s_r\le D-1$, let $r':=D-s_r\in\mathcal{R}_D$ and write $ru=q'D-r'$ ($q'\ge 1$). Because $\gcd(r'p,D)=1$ and $D\ge 3$, the rational number $r'p/D$ is \emph{not} an integer, so $\lfloor q'p-r'p/D\rfloor=(q'-1)p+(p-1-N_{r'})$ where $N_{r'}:=\lfloor r'p/D\rfloor\le m_p$. Discarding $q'-1$ blocks of length $p$ and applying \cref{eq:full_block_zero} to $[1,p-1]$ yields a cancellation of two minus signs:
+\[
+ \sum_{a=1}^{p-1-N_{r'}}a^{2k-1} \equiv -\sum_{a=p-N_{r'}}^{p-1}a^{2k-1} = -\sum_{c=1}^{N_{r'}}(p-c)^{2k-1} \equiv -\sum_{c=1}^{N_{r'}}(-c)^{2k-1} = +\sum_{c=1}^{N_{r'}}c^{2k-1} \pmod p.
+\]
+As $\gcd(u,D)=1$, the map $r\mapsto r'$ permutes $\mathcal{R}_D$ bijectively, so $\sum_{r\in\mathcal{R}_D}\sum_{b=1}^{\lfloor rup/D\rfloor}b^{2k-1}\equiv\Sigma_p^{(D)}(k)\pmod p$ independently of $d$.
+\end{itemize}
+Factoring $\Sigma_p^{(D)}(k)$ out of \cref{eq:mobius_expand} and evaluating $\sum_{d\mid M'}\mu(d)d^{2k-1}=\prod_{q\mid m,\,q\neq p}(1-q^{2k-1})$ proves \cref{eq:composite_euler_main}.
+
+Finally, at any pole multiple $k=t m_p$ ($t\ge 1$), Fermat's little theorem gives $a^{t(p-1)-1}\equiv a^{-1}\pmod p$ for all $p\nmid a$, so $\Sigma_p^{(D)}(t m_p)\equiv\Sigma_p^{(D)}(m_p)\pmod p$ (and $S_p^{(2)}(t m_p)\equiv H_{m_p}:=\sum_{a=1}^{m_p}a^{-1}\pmod p$). For $p=3$, direct inspection confirms all four formulas. For $p\ge 5$, consider the polynomial $P_{p-1}(x):=B_{p-1}(x)-B_{p-1}=\sum_{j=1}^{p-1}\binom{p-1}{j}B_{p-1-j}x^j$: since $0\le p-1-j\le p-2$, von Staudt--Clausen implies $P_{p-1}(x)\in\Z_{(p)}[x]$ has \emph{no pole at $p$}, and Faulhaber's formula gives $\sum_{a=1}^N a^{p-2}=\frac{P_{p-1}(N+1)}{p-1}\equiv -P_{p-1}(N+1)\pmod p$, whence $\Sigma_p^{(D)}(t m_p)\equiv -\sum_{r\in\mathcal{R}_D^*}P_{p-1}(r/D)\pmod p$ as in \cref{prop:double_layer_raabe}(i). Subtracting $DB_{p-1}$ from \cref{eq:raabe_poly} at $n=p-1,x=0$ gives $\sum_{s=1}^{D-1}P_{p-1}(s/D)=D(D^{1-p}-1)B_{p-1}$. Substituting $D^{1-p}-1=(1+pq_p(D))^{-1}-1\equiv -pq_p(D)\pmod{p^2}$ and Clausen's residue $pB_{p-1}\equiv -1\pmod p$ cancels $p$ against $-1/p$ in $\Z_{(p)}$:
+\[
+ \sum_{s=1}^{D-1}P_{p-1}\!\left(\frac{s}{D}\right) \;\equiv\; +D\,q_p(D) \pmod p.
+\]
+Specializing to $D=2$, $D=4$ (using $q_p(4)\equiv 2q_p(2)$), $D=\ell$, and $D=\ell^2$ (using $q_p(\ell^2)\equiv 2q_p(\ell)$) yields $P_{p-1}(1/2)\equiv 2q_p(2)$, $P_{p-1}(1/4)\equiv 3q_p(2)$, $\sum_{r\in\mathcal{R}_\ell}P_{p-1}(r/\ell)\equiv\frac{\ell}{2}q_p(\ell)$, and $\sum_{r\in\mathcal{R}_{\ell^2}}P_{p-1}(r/\ell^2)\equiv\frac{\ell(2\ell-1)}{2}q_p(\ell)\pmod p$; negating completes the proof.
+\end{proof}
+
+\begin{rem}[Two-prime CRT exponential-sum bridge]\label{rem:crt_bridge}
+For distinct odd primes $p_1\neq p_2$, $M=p_1 p_2$, and $T\in\Z$ written via CRT as $\frac{T}{p_1 p_2}\equiv\frac{\tau_1}{p_1}-\frac{\tau_2}{p_2}\pmod 1$, \cref{eq:composite_euler_main} yields the exact identity
+\[
+ \sum_{k=1}^{L} e\!\left(\frac{T\cdot S_{p_1 p_2}^{(2)}(k)}{p_1 p_2}\right)
+ \;=\; \sum_{k=1}^{L} e\!\left(\frac{\tau_1(1-p_2^{2k-1})S_{p_1}^{(2)}(k)}{p_1} - \frac{\tau_2(1-p_1^{2k-1})S_{p_2}^{(2)}(k)}{p_2}\right).
+\]
+Notice that when $p_2\equiv 1\pmod{p_1}$, the cross-Euler factor $1-p_2^{2k-1}$ vanishes modulo $p_1$ for \emph{all} $k\ge 1$, annihilating the mod-$p_1$ phase completely. Across $15\,983$ modular checks on $2$-, $3$-, and $4$-prime squarefree composites (and $2\,836$ pole evaluations), \cref{thm:main_composite}(i) was verified in Python with $0$ errors.
+\end{rem}
+
+\subsection{Full-period CRT fiber decoupling, variance tautology, and Selberg/H\"older barriers}\label{subsec:dispersion_barriers}
+
+For an odd prime $p\ge 5$, define the $m_p$-periodic sequence $\widetilde{b}_p:\Z\to\F_p$ by $\widetilde{b}_p(k):=\frac{B_{2(k\bmod m_p)}}{2(k\bmod m_p)}\bmod p$ when $m_p\nmid k$ and $\widetilde{b}_p(k):=1$ when $m_p\mid k$, so that $\#\{1\le k\le m_p : \widetilde{b}_p(k)=0\}=i(p)$. Using the non-negative Fej\'er kernel $F_H(x):=\frac{1}{H}\sum_{|t|<H}(1-\frac{|t|}{H})e^{2\pi i tx}=\frac{1}{H^2}(\frac{\sin\pi Hx}{\sin\pi x})^2\ge 0$ ($F_H(0)=1$), summing over $1\le k\le m_p$ gives $i(p)\le\frac{m_p}{H_p}+\mathcal{E}_p$, where $\mathcal{E}_p:=\frac{1}{m_p}\sum_{k=1}^{m_p}\widetilde{F}_p(k)$ and $\widetilde{F}_p(k):=m_p(F_{H_p}(\widetilde{b}_p(k)/p)-H_p^{-1})=\sum_{1\le|t|<H_p}\beta_{p,t}e_p(t\widetilde{b}_p(k))$ with $\beta_{p,t}=\frac{m_p}{H_p}(1-\frac{|t|}{H_p})$ (choosing $H_p=\lceil 0.51p\rceil$ already makes the main term $\frac{m_p}{H_p}<0.981<1$).
+
+\begin{prop}[Full-period CRT fiber factorization and global variance tautology]\label{prop:crt_tautology}
+Let $p_1\neq p_2$ be odd primes, $m_i=(p_i-1)/2$, $d:=\gcd(m_1,m_2)$, $m_i=du_i$ ($\gcd(u_1,u_2)=1$), and $L_{\lcm}:=du_1 u_2=\lcm(m_1,m_2)$. Define the mod-$d$ fiber sum $W_{p_i,d}(t_i;r):=\sum_{y=0}^{u_i-1}e_{p_i}\bigl(t_i\widetilde{b}_{p_i}(r+dy)\bigr)$ for $1\le r\le d$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item \textup{(CRT fiber factorization)} On the full period $1\le k\le L_{\lcm}$, the two-prime correlation kernel factors identically as $\mathcal{K}_{\mathrm{full}}(p_1,t_1;p_2,t_2):=\sum_{k=1}^{L_{\lcm}}e\bigl(\frac{t_1\widetilde{b}_{p_1}(k)}{p_1}-\frac{t_2\widetilde{b}_{p_2}(k)}{p_2}\bigr)=\sum_{r=1}^d W_{p_1,d}(t_1;r)\overline{W_{p_2,d}(t_2;r)}$, with exact mean-square $\frac{1}{(p_1-1)(p_2-1)}\sum_{t_1=1}^{p_1-1}\sum_{t_2=1}^{p_2-1}|\mathcal{K}_{\mathrm{full}}|^2=\sum_{r_1,r_2=1}^d\mathcal{C}_{p_1,d}(r_1,r_2)\mathcal{C}_{p_2,d}(r_1,r_2)$, where $\mathcal{C}_{p,d}(r_1,r_2)=\frac{pE_2(p;d;r_1,r_2)-u_p^2}{p-1}$.
+\item \textup{(Global period-extension variance tautology)} Let $\mathcal{S}\subseteq\mathcal{P}(X)$ be a finite set of $N$ primes with pairwise $\gcd(m_{p_1},m_{p_2})=D$ for all $p_1\neq p_2\in\mathcal{S}$, and extend $k$ to $K_{\mathrm{global}}:=\lcm_{p\in\mathcal{S}}m_p$. Applying Cauchy--Schwarz over $1\le k\le K_{\mathrm{global}}$ to $\mathcal{E}_{\mathcal{S}}:=\frac{1}{N}\sum_{p\in\mathcal{S}}\mathcal{E}_p=\frac{1}{K_{\mathrm{global}}}\sum_{k=1}^{K_{\mathrm{global}}}\bigl(\frac{1}{N}\sum_{p\in\mathcal{S}}\widetilde{F}_p(k)\bigr)$ eliminates $K_{\mathrm{global}}$, but summing \textup{(i)} against $\beta_{p_1,t_1}\beta_{p_2,t_2}$ reconstructs the fiber surplus $\Delta_{p,D}(r):=\sum_{y=0}^{u_p-1}(F_{H_p}(\widetilde{b}_p(r+Dy)/p)-H_p^{-1})$ via $B(p_1,p_2)=D\sum_{r=1}^D\Delta_{p_1,D}(r)\Delta_{p_2,D}(r)$, reducing the global Cauchy--Schwarz bound to the exact variance tautology
+\begin{equation}\label{eq:variance_tautology}
+ |\mathcal{E}_{\mathcal{S}}|^2 \;\le\; |\mathcal{E}_{\mathcal{S}}|^2 \;+\; \Biggl(D\sum_{r=1}^{D}\overline{\Delta}_D(r)^2 - \Bigl(\sum_{r=1}^{D}\overline{\Delta}_D(r)\Bigr)^2\Biggr) \;+\; \frac{1}{N^2}\sum_{p\in\mathcal{S}}\Biggl(\frac{1}{m_p}\sum_{k=1}^{m_p}\widetilde{F}_p(k)^2 - D\sum_{r=1}^{D}\Delta_{p,D}(r)^2\Biggr),
+\end{equation}
+where $\overline{\Delta}_D(r):=\frac{1}{N}\sum_{p\in\mathcal{S}}\Delta_{p,D}(r)$ and both bracketed terms are non-negative variances.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+For (i), partition $k\in\{1,\ldots,du_1 u_2\}$ as $k=r+dy$ with $1\le r\le d$ and $y\in\Z/(u_1 u_2\Z)$. If $r+dy\equiv r+dy'\pmod{du_1}$ and $\pmod{du_2}$, dividing by $d$ gives $u_1\mid(y-y')$ and $u_2\mid(y-y')$, whence $u_1 u_2\mid(y-y')$ by $\gcd(u_1,u_2)=1$. Thus $y\mapsto((r+dy)\bmod m_1,(r+dy)\bmod m_2)$ is a bijection onto the product of the two $r$-th mod-$d$ fibers, proving the factorization; squaring and applying character orthogonality mod $p_1$ and mod $p_2$ gives the mean-square formula. For (ii), because $L_{\lcm}(p_1,p_2)\mid K_{\mathrm{global}}$, $\frac{1}{K_{\mathrm{global}}}\sum_{k=1}^{K_{\mathrm{global}}}e(\cdots)=L_{\lcm}^{-1}\mathcal{K}_{\mathrm{full}}$. Summing $W_{p_i,D}(t_i;r)$ against $\beta_{p_i,t_i}$ over $1\le|t_i|<H_{p_i}$ gives $m_i\Delta_{p_i,D}(r)=Du_i\Delta_{p_i,D}(r)$, so $L_{\lcm}^{-1}(Du_1)(Du_2)=D$, yielding $B(p_1,p_2)=D\sum_{r=1}^D\Delta_{p_1,D}(r)\Delta_{p_2,D}(r)$ for $p_1\neq p_2$. Adding the $p_1=p_2$ terms $\frac{1}{m_p}\sum_{k=1}^{m_p}\widetilde{F}_p(k)^2$ and completing squares with $\sum_{r=1}^D\overline{\Delta}_D(r)=\mathcal{E}_{\mathcal{S}}$ gives \cref{eq:variance_tautology}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main_composite}\textup{(ii)}]
+Upper-bounding $\sum_{p\in\mathcal{P}(X)}i(p)\le\sum_{X<m\le 2X}w_m\sum_{k=1}^{X}F_H\bigl(S_m^{(2)}(k)/m\bigr)$ ($H\le X<m$) and applying Cauchy--Schwarz over the outer variable $1\le k\le X$ to the oscillatory sum $\frac{1}{\pi_2(X)}\sum_{k=1}^X\sum_m\frac{w_m}{H}\sum_{1\le|T|<H}(1-\frac{|T|}{H})e\bigl(\frac{T S_m^{(2)}(k)}{m}\bigr)$, the diagonal terms $(m_1,T_1)=(m_2,T_2)=(m,T)$ contribute
+\[
+ \Biggl(\frac{X}{\pi_2(X)^2}\sum_{X<m\le 2X}\frac{w_m^2}{H^2}\cdot X\sum_{1\le|T|<H}\left(1-\frac{|T|}{H}\right)^2\Biggr)^{1/2}
+ \;\sim\; \sqrt{\frac{2}{3}}\,\frac{X}{\pi_2(X)\sqrt{H}}\Biggl(\sum_{X<m\le 2X}w_m^2\Biggr)^{1/2},
+\]
+using $\sum_{1\le|T|<H}(1-|T|/H)^2=\frac{2H}{3}+\frac{1}{3H}-1$. Clearly this equals $\Lambda(w)\cdot\mathcal{D}_{\mathrm{norm}}(w,H)$ because $\sum_m w_m$ cancels between $\Lambda(w)$ and $\mathcal{D}_{\mathrm{norm}}(w,H)$. Since $w_m\ge 0$ everywhere and $w_p\ge 1$ on $\mathcal{P}(X)$, we have $\sum_{X<m\le 2X}w_m^2\ge\sum_{p\in\mathcal{P}(X)}1^2=\pi_2(X)\sim\frac{X}{\log X}$, proving \cref{eq:selberg_conservation_main} and its unique equality condition (\cref{tab:selberg_audit} illustrates this monotone inflation numerically on $(500,1000]$). Note that in any polylogarithmic exponential window $H\ll(\log X)^A$, the diagonal barrier $\sqrt{\frac{X\log X}{H}}\gg X^{1/2}(\log X)^{(1-A)/2}$ already diverges polynomially, while even at the maximal unaliased bandwidth $H\asymp X$ it diverges as $\sqrt{\log X}$.
+
+Finally, consider the unextended real symmetric remainder
+\[
+ Z_k \;:=\; \frac{1}{\pi_2(X)}\sum_{p\in\mathcal{P}(X)}\mathbf{1}_{k<m_p}\sum_{1\le t<H_p}2\alpha_{p,t}\cos\!\left(\frac{2\pi t b_p(k)}{p}\right), \qquad \alpha_{p,t}=\frac{1}{H_p}\left(1-\frac{t}{H_p}\right).
+\]
+Applying H\"older's inequality $\bigl|\sum_{k=1}^X Z_k\bigr|\le X^{1-\frac{1}{2s}}\bigl(\sum_{k=1}^X Z_k^{2s}\bigr)^{\frac{1}{2s}}$ ($s\ge 1$) and isolating the pairwise-cancelling manifold where the $2s$ tuples $(p_j,\pm t_j)$ pair off into $s$ unordered conjugate pairs (there are $(2s-1)!!=\frac{(2s)!}{2^s s!}$ such pairings, each contributing $\prod_{u=1}^s(2\alpha_{p_u,t_u}^2)$ identically across $k$) produces the diagonal contribution
+\[
+ X^{1-\frac{1}{2s}}\Biggl((2s-1)!!\sum_{k=1}^X V_k^s\Biggr)^{\frac{1}{2s}} \;\asymp\; \bigl((2s-1)!!\bigr)^{\frac{1}{2s}}\sqrt{\frac{X\log X}{H}} \;\asymp\; \sqrt{s\cdot\frac{X\log X}{H}},
+\]
+while van der Corput/Weyl differencing $\Delta_h S_p^{(2)}(k)=S_p^{(2)}(k+h)-S_p^{(2)}(k)\equiv\sum_{a=1}^{m_p}(a^{2h}-1)a^{2k-1}\pmod p$ retains Fourier support weight $m_p-\gcd(h,m_p)\asymp X$ over $(\F_p^\times)^2$ without degree reduction.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Selberg sieve broadening conservation audit on the dyadic window $(500,1000]$ ($\pi_2(500)=73$, $H=\lceil 0.51\times 500\rceil=255$).}\label{tab:selberg_audit}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Weight scheme $w_m$ ($\mu^2(m)=1,\ 2\nmid m$) & $\sum_m w_m$ & $\sum_m w_m^2$ & $\Lambda(w)$ & $\mathcal{D}_{\mathrm{norm}}(w,H)$ & $\Lambda\cdot\mathcal{D}_{\mathrm{norm}}$ & Fej\'er main \\
+\midrule
+Exact primes ($w_p{=}1,\ w_{\mathrm{comp}}{=}0$) & $73.00$ & $73.00$ & $1.00000$ & $2.99222$ & $2.99222$ (min) & $0.97496 < 1$ \\
+Selberg optimal sieve ($z=21$) & $97.45$ & $85.75$ & $1.33494$ & $2.42940$ & $3.24310$ & $1.30151 > 1$ \\
+Selberg optimal sieve ($z=9$) & $119.12$ & $111.15$ & $1.63179$ & $2.26269$ & $3.69225$ & $1.59095 > 1$ \\
+All odd squarefree ($w_m\equiv 1$) & $200.00$ & $200.00$ & $2.73973$ & $1.80775$ & $4.95275$ & $2.67110 > 1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Characteristic-0 regularity criteria: monotone Bernoulli cones, Fermat arithmetic jets, and conditional Pell absorption}\label{sec:char0}
+
+\subsection{The monotone Bernoulli product cone and \texorpdfstring{$S_0$}{S0}-integrality equivalence}\label{subsec:monotone_cone}
+
+\begin{proof}[Proof of \cref{thm:main_char0}\textup{(i)}]
+Let $\boldsymbol{w}=(w_1,\ldots,w_N)\in\mathcal{W}_N^{\downarrow}$ ($w_1\ge\cdots\ge w_N\ge 0$, setting $w_j:=0$ for $j>N$). Writing $w_j=\sum_{k=j}^N(w_k-w_{k+1})$ gives the Abel prefix-product decomposition $\mathcal{P}(\boldsymbol{w})=\prod_{k=1}^N C_k^{w_k-w_{k+1}}$, where $C_k:=\prod_{j=1}^k B_{2j}$ and $w_k-w_{k+1}\ge 0$.
+
+First, let $p\ge 5$ be an odd \emph{irregular} prime ($m_p=(p-1)/2\ge 2$), so there exists $a_p\in\{1,\ldots,m_p-1\}$ such that $p\mid\num(B_{2a_p})$ (hence $v_p(B_{2a_p}/(2a_p))\ge 1$). Partition $\Z_{\ge 1}$ into period blocks $I_r:=[(r-1)m_p+1,r m_p]$ ($r\ge 1$). By the von Staudt--Clausen theorem, the right endpoint $j=r m_p$ satisfies $(p-1)\mid 2rm_p$, hence has a simple pole $v_p(B_{2rm_p})=-1$. At every interior index $j\in[(r-1)m_p+1,rm_p-1]$, $(p-1)\nmid 2j$, so Kummer's congruence and Adams's theorem \cite[Chap.~5]{Wa97} give $\frac{B_{2j}}{2j}\in\Z_{(p)}$, whence $v_p(B_{2j})=v_p(2j)+v_p(B_{2j}/(2j))\ge v_p(j)\ge 0$. Moreover, at the shifted irregular index $j_r:=(r-1)m_p+a_p<rm_p$, Kummer's congruence $\frac{B_{2j_r}}{2j_r}\equiv\frac{B_{2a_p}}{2a_p}\equiv 0\pmod p$ ensures $v_p(B_{2j_r})\ge v_p(j_r)+1\ge 1$. Because $\boldsymbol{w}$ is monotone non-increasing and $j_r<rm_p$, we have $w_{j_r}\ge w_{rm_p}\ge 0$ on every block $I_r$, so summing over all $r\ge 1$ yields
+\[
+ v_p\bigl(\mathcal{P}(\boldsymbol{w})\bigr) \;\ge\; \sum_{r=1}^{\lceil N/m_p\rceil}\bigl(w_{(r-1)m_p+a_p}-w_{rm_p}\bigr) \;+\; \sum_{\substack{1\le j\le N\\ m_p\nmid j}}w_j\,v_p(j) \;\ge\; 0.
+\]
+Thus no irregular prime ever divides $\den(\mathcal{P}(\boldsymbol{w}))$.
+
+Second, let $p\ge 3$ be an odd \emph{regular} prime (note $m_3=1$). For every $j\ge 1$, if $m_p\mid j$ then $v_p(B_{2j})=-1$ by von Staudt--Clausen; if $m_p\nmid j$ (vacuous for $p=3$), regularity and Kummer's congruence give $v_p(B_{2j}/(2j))=0$, so $v_p(B_{2j})=v_p(2j)=v_p(j)=\sum_{e=1}^\infty\mathbf{1}_{p^e\mid j}$ (Adams's theorem). Since $\gcd(m_p,p)=1$, we have $(m_p\mid j\land p^e\mid j)\iff m_p p^e\mid j$. Defining $S_{\boldsymbol{w}}(d):=\sum_{t=1}^\infty w_{td}$, we compute
+\[
+ v_p\bigl(\mathcal{P}(\boldsymbol{w})\bigr)
+ \;=\; -S_{\boldsymbol{w}}(m_p) + \sum_{e=1}^\infty\bigl(S_{\boldsymbol{w}}(p^e)-S_{\boldsymbol{w}}(m_p p^e)\bigr)
+ \;=\; -\sum_{e=1}^\infty\bigl(S_{\boldsymbol{w}}(m_p p^{e-1})-S_{\boldsymbol{w}}(p^e)\bigr),
+\]
+re-indexing $-S_{\boldsymbol{w}}(m_p)-\sum_{e\ge 1}S_{\boldsymbol{w}}(m_p p^e)=-\sum_{e\ge 1}S_{\boldsymbol{w}}(m_p p^{e-1})$. Therefore
+\[
+ -v_p\bigl(\mathcal{P}(\boldsymbol{w})\bigr) \;=\; \sum_{e=1}^\infty\sum_{t=1}^\infty\bigl(w_{t m_p p^{e-1}}-w_{t p^e}\bigr).
+\]
+Because $m_p=\frac{p-1}{2}<p$ for every odd prime $p\ge 3$, we have $t m_p p^{e-1}<t p^e$ for all $e,t\ge 1$, so every summand is non-negative by monotonicity! Retaining only the $(e,t)=(1,1)$ term gives $-v_p(\mathcal{P}(\boldsymbol{w}))\ge w_{m_p}-w_p$; in fact, telescoping along $t=p^{r-1}u$ ($p\nmid u$) shows $\sum_{e\ge 1}(w_{t m_p p^{e-1}}-w_{t p^e})\ge 0$ with the prefix bound $-v_p(C_k)\ge 1$ for all $k\ge m_p$ (since $\lfloor\frac{2k}{p-1}\rfloor-v_p(k!)+v_p(\lfloor\frac{2k}{p-1}\rfloor!)\ge 1$ as $v_p(k!)<\frac{k}{p-1}\le\frac{1}{2}\lfloor\frac{2k}{p-1}\rfloor+\frac{1}{2}$), whence Abel summation gives $-v_p(\mathcal{P}(\boldsymbol{w}))=\sum_{k=m_p}^N(w_k-w_{k+1})(-v_p(C_k))\ge\sum_{k=m_p}^N(w_k-w_{k+1})=w_{m_p}\ge 0$ (and $v_2(\mathcal{P}(\boldsymbol{w}))=-\sum_{j=1}^N w_j$).
+
+Consequently, $\Supp\bigl(\den(\mathcal{P}(\boldsymbol{w}))\bigr)=\{p\text{ regular prime} : p\le 2N_{\Supp}(\boldsymbol{w})+1\}$ for every non-zero $\boldsymbol{w}\in\mathcal{W}_N^{\downarrow}$. If there are infinitely many regular primes, then for any finite set $S_0$ we may pick an odd regular prime $p^*\notin S_0$ and $\boldsymbol{w}=(1,\ldots,1)\in\mathcal{W}_{m_{p^*}}^{\downarrow}$, yielding $v_{p^*}(\mathcal{P}(\boldsymbol{w}))\le -1<0$, so $\mathcal{P}(\boldsymbol{w})\notin\Z_{S_0}$. Conversely, if the set $\mathcal{P}_{\mathrm{reg}}$ of all regular primes is finite, setting $S_0:=\mathcal{P}_{\mathrm{reg}}$ implies $\Supp(\den(\mathcal{P}(\boldsymbol{w})))\subseteq S_0$ for all $\mathcal{P}(\boldsymbol{w})\in\mathcal{P}_{\mathrm{mono}}$, so $\mathcal{P}_{\mathrm{mono}}\subseteq\Z_{S_0}$.
+\end{proof}
+
+\begin{rem}[Low-index full regularity height barrier]\label{rem:cone_barrier}
+On bihomogeneous slices $\{(\sum w_j,\sum jw_j)=(W,K)\}$ of $\mathcal{W}_N^{\downarrow}$, linear combinations of $R+1$ neighbouring lattice points cancel $(2\pi)^{-2K}$ together with the first $R-1$ Dirichlet harmonics $1,2^{-2J},\ldots,R^{-2J}$ of $\zeta(2J)$ (achieving analytic cancellation $2J\log(R+1)$). However, for $1\le j\le 6$ (the only indices with $|B_{2j}|<1$), every von Staudt denominator prime in $\{2,3,5,7,11,13\}$ is unconditionally regular and $|\num(B_{2j})|\in\{1,1,1,1,5,691\}\ge 1$, locking the $S_0$-cleared integer height at $\Theta(RJ^2\log J)\gg 2J\log(R+1)$.
+\end{rem}
+
+\subsection{Shifted-block unbranched Fermat arithmetic jets and logarithmic-slope reductions}\label{subsec:jets}
+
+\begin{proof}[Proof of \cref{thm:main_char0}\textup{(ii)}]
+Let $p\ge 5$ be a prime and $1\le k\le m_p-1$. For every $a\in\Z$, Fermat's little theorem gives $p\mid(a-a^p)$, so $\delta_p(a)=\frac{a-a^p}{p}\in\Z$ satisfies the exact unbranched identity $a=a^p+p\,\delta_p(a)$. Raising both sides to the $2k$-th power modulo $p^2$ gives
+\[
+ a^{2k} \;=\; \bigl(a^p + p\,\delta_p(a)\bigr)^{2k} \;\equiv\; a^{2kp} + 2kp\,(a^p)^{2k-1}\delta_p(a) \;\equiv\; a^{2kp} + 2kp\,a^{2k-1}\delta_p(a) \pmod{p^2},
+\]
+since $(a^p)^{2k-1}\equiv a^{2k-1}\pmod p$. Now sum over $a\in I_{m,p}:=[mp+1,(m+1)p]\cap\Z$ for any $m\in\Z$. Because $I_{m,p}$ is a complete residue system modulo $p$ and $a\equiv b\pmod p\implies a^p\equiv b^p\pmod{p^2}$, the set $\{a^p\bmod p^2 : a\in I_{m,p}\}$ consists of $0$ together with the $(p-1)$-st roots of unity (Teichm\"uller lifts) in $(\Z/p^2\Z)^\times$. Since $(p-1)\nmid 2k$ and $\gcd(p,p-1)=1$, we have $(p-1)\nmid 2kp$; choosing an integer $g$ whose order modulo $p^2$ is $p(p-1)$, $g^{2kp}\equiv g^{2k}\not\equiv 1\pmod p$, so $g^{2kp}-1\in(\Z/p^2\Z)^\times$ and therefore $\sum_{a\in I_{m,p}}a^{2kp}\equiv 0\pmod{p^2}$. Similarly, writing $a=mp+r$ ($1\le r\le p$) gives $(mp+r)^{2k}\equiv r^{2k}+2kmp\,r^{2k-1}\pmod{p^2}$, and $\sum_{r=1}^p r^{2k-1}\equiv 0\pmod p$ by \cref{eq:full_block_zero}, so $\sum_{a\in I_{m,p}}a^{2k}\equiv\sum_{r=1}^{p-1}r^{2k}\pmod{p^2}$. By Faulhaber's formula, $\sum_{r=1}^{p-1}r^{2k}=\frac{1}{2k+1}\sum_{j=0}^{2k}\binom{2k+1}{j}B_j p^{2k+1-j}\equiv pB_{2k}\pmod{p^2\Z_{(p)}}$: indeed, $2\le 2k\le p-3$ implies $3\le 2k+1\le p-2<p$, so $2k+1\in\Z_{(p)}^\times$ and $B_j\in\Z_{(p)}$ for every $0\le j\le 2k$, causing all summands with $2k+1-j\ge 2$ to vanish modulo $p^2\Z_{(p)}$. Equating the two modulo-$p^2$ evaluations yields $pB_{2k}\equiv 2kp\sum_{a=mp+1}^{(m+1)p}a^{2k-1}\delta_p(a)\pmod{p^2\Z_{(p)}}$; dividing by $2kp$ (with $2k\in\Z_{(p)}^\times$) establishes \cref{eq:jet_moment_main}. The regularity equivalence follows immediately from Kummer's criterion.
+\end{proof}
+
+\begin{rem}[Logarithmic-slope reduction formalized in \texttt{WeightedRadicalReduction.lean}]\label{rem:log_slope}
+Using the pointwise bound $\mathbf{1}_{i(p)=0}\ge 1-i(p)$ (and even more simply, an elementary proof of $\sum_{p\le Y}\frac{\log p}{p-1}\to+\infty$ from Legendre's factorial valuation bound $(p-1)v_p(Y!)\le Y$), Module~2 of our Lean~4 library proves unconditionally that if there exists $c<1$ such that $\sum_{p\le Y}i(p)\frac{\log p}{p}\le c\sum_{p\le Y}\frac{\log p}{p}$ along an unbounded sequence of cutoffs $Y$, then $\sum_{p\le Y,\,i(p)=0}\frac{\log p}{p}$ is unbounded and hence there are infinitely many regular primes.
+\end{rem}
+
+\subsection{Conditional Pell square-absorption reduction for non-Wall--Sun--Sun primes}\label{subsec:pell}
+
+We conclude \cref{sec:char0} by proving \cref{thm:main_pell}. We emphasize again that the infinitude conclusion in \cref{thm:main_pell} is \emph{strictly conditional} on the explicit proposition $\mathrm{EMWSpectralBound}(\chi,C)$ of \cref{defn:emw_hyp}.
+
+\begin{proof}[Proof of \cref{thm:main_pell}]
+Let $\varphi=\frac{1+\sqrt{5}}{2}$ and $\bar{\varphi}=\frac{1-\sqrt{5}}{2}$, so $L_n=\varphi^n+\bar{\varphi}^n$, $F_n=\frac{\varphi^n-\bar{\varphi}^n}{\sqrt{5}}$, and $\varphi\bar{\varphi}=-1$. For any $m\ge 1$, since $6m$ is even, $(\varphi\bar{\varphi})^{6m}=+1$, giving the classical identity $L_{6m}^2-5F_{6m}^2=4(\varphi\bar{\varphi})^{6m}=4$. Because $L_0=2,L_1=1,L_2=3,L_3=4\implies 2\mid L_{3r}$ for all $r\ge 0$, and $F_6=8$ with $F_{6(m+1)}=4L_{6m}+9F_{6m}$ and $L_{6(m+1)}=9L_{6m}+20F_{6m}$ (starting from $L_6=18\equiv 2\pmod 4$ and $F_6=8\equiv 0\pmod 4$), induction on $m\ge 1$ shows that $L_{6m}\equiv 2\pmod 4$ and $4\mid F_{6m}$. Hence $N_m:=\frac{L_{6m}}{2}$ is an odd integer with $N_m\ge N_1=9$, $M_m:=\frac{F_{6m}}{2}$ is an integer divisible by $4$, and dividing $L_{6m}^2-5F_{6m}^2=4$ by $4$ yields
+\begin{equation}\label{eq:pell_absorption}
+ N_m^2 - 1 \;=\; 5 M_m^2.
+\end{equation}
+In $5M_m^2$, every prime $q\neq 5$ appears with even valuation $2v_q(M_m)$, while $v_5(5M_m^2)=1+2v_5(M_m)$ is odd (equal to $1$ if $5\nmid M_m$ and $\ge 3$ if $5\mid M_m$). Therefore $\spf(N_m^2-1)\in\{1,5\}\le 5$ for all $m\ge 1$.
+
+Now let $p$ be any prime with $p\parallel N_m$ (i.e., $v_p(N_m)=1$). Since $N_m$ is odd, $p\neq 2$; by \cref{eq:pell_absorption}, $\gcd(N_m,5)=1$, so $p\neq 5$. Moreover, $p\neq 3$: if $m$ is odd, then $L_6\mid L_{6m}$ in $\Z$ (since $(x^m+y^m)/(x+y)\in\Z[x,y]$ for odd $m$), so $9=N_1\mid N_m\implies v_3(N_m)\ge 2\neq 1$; if $m=2r$ is even, then $4\mid 12r$ implies $F_4=3\mid F_{12r}$, whence $L_{12r}^2=5F_{12r}^2+4\equiv 1\pmod 3$, so $3\nmid L_{12r}$ and $v_3(N_{2r})=0\neq 1$. Hence every prime $p\parallel N_m$ satisfies $p\ge 7$.
+
+Since $p\ge 7$ is odd and $\gcd(L_{6m},F_{6m})=\gcd(2N_m,2M_m)=2\gcd(N_m,M_m)=2$ by \cref{eq:pell_absorption}, $v_p(L_{6m})=v_p(2N_m)=1$ implies $p\nmid F_{6m}$. From $F_{12m}=F_{6m}L_{6m}$ we obtain $v_p(F_{12m})=1$. Let $\alpha(p):=\min\{r\ge 1 : p\mid F_r\}$ denote the rank of apparition of $p$. By the strong divisibility property $\gcd(F_a,F_b)=F_{\gcd(a,b)}$, $\alpha(p)\mid 12m$ and $\alpha(p)\mid\bigl(p-(\frac{5}{p})\bigr)$ (since $p\mid F_{p-(\frac{5}{p})}$ for all primes $p\neq 2,5$ by Binet's formula and Euler's criterion $5^{(p-1)/2}\equiv(\frac{5}{p})\pmod p$). For any odd prime $p\ge 7$ and any integer $t\ge 1$, the Fibonacci Lifting-the-Exponent relation gives $v_p(F_{t\alpha(p)})=v_p(F_{\alpha(p)})+v_p(t)$ (indeed, $L_{\alpha(p)}^2\equiv -4(-1)^{\alpha(p)}\not\equiv 0\pmod p$, and expanding $2^{t-1}\sqrt{5}F_{t\alpha(p)}=\sum_{j\ge 0}\binom{t}{2j+1}(5F_{\alpha(p)}^2)^j L_{\alpha(p)}^{t-1-2j}\sqrt{5}F_{\alpha(p)}$ shows all terms with $j\ge 1$ have valuation $\ge 3v_p(F_{\alpha(p)})+v_p(\binom{t}{2j+1})\ge v_p(F_{\alpha(p)})+v_p(t)+1$ as $p\ge 7>3$). Applying this first to $12m=t_1\alpha(p)$ yields $1=v_p(F_{12m})=v_p(F_{\alpha(p)})+v_p(t_1)\implies v_p(F_{\alpha(p)})=1$. Next, since $F_1=1,F_2=1,F_3=2,F_4=3<7$, we have $\alpha(p)\ge 5$ for all $p\ge 7$, so $t_2:=\frac{p-(5/p)}{\alpha(p)}\le\frac{p+1}{5}<p$, whence $p\nmid t_2$ ($v_p(t_2)=0$). Applying Lifting-the-Exponent to $p-(\frac{5}{p})=t_2\alpha(p)$ gives $v_p(F_{p-(5/p)})=v_p(F_{\alpha(p)})+0=1$, proving $p^2\nmid F_{p-(5/p)}$.
+
+Finally, assume $\mathrm{EMWSpectralBound}(\chi,C)$ holds for some $\chi,C>0$. Using $\spf(N_m^2-1)\le 5$, \cref{eq:emw_bound} gives $\spf(N_m)\ge\frac{N_m^\chi}{5C}\to+\infty$ as $m\to\infty$ (since $N_m>\frac{1}{2}\varphi^{6m}\to\infty$). Because every prime factor of $\spf(N_m)$ is a non-Wall--Sun--Sun prime and $\spf(N_m)$ is squarefree, if there were only finitely many non-Wall--Sun--Sun primes $\mathcal{W}_5^c$, then $\spf(N_m)\le\prod_{p\in\mathcal{W}_5^c}p<\infty$ for all $m\ge 1$, a contradiction.
+\end{proof}
+
+
+\section{Architecture of the 15-module zero-\texttt{sorry} Lean~4 formalization library}\label{sec:lean_arch}
+
+\subsection{Design guardrails, pure-\texttt{Mathlib} portability, and axiom-whitelist auditing}\label{subsec:lean_design}
+To ensure complete mechanical reliability across all four papers of this series \cite{GC26a,GC26b,GC26c}, we have constructed a unified Lean~4 formalization library (\texttt{leanprover/lean4:v4.33.1}, depending exclusively on standard \texttt{Mathlib}) inside the \texttt{lean/} directory of the repository. It comprises $15$ core modules ($22\,233$ lines of code) plus the root entry \texttt{RegularPrimesIndependent.lean} and the optional alignment file \texttt{UpstreamAlignment.lean} ($22\,319$ lines of code in total; see \cref{tab:lean15}). Every file in the library is verified by the automated audit suite \texttt{verify\_lean.ps1} under four strict guardrails:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Strict compiler flags}: Compilation enforces the Lean~4 options \texttt{-DwarningAsError=\allowbreak true}, \texttt{-DautoImplicit=\allowbreak false}, and \texttt{-DrelaxedAutoImplicit=\allowbreak false}.
+\item \emph{Zero \texttt{sorry} and zero \texttt{native\_decide}}: Comment-stripped lexical scanning rejects \texttt{sorry}, \texttt{admit}, and unchecked compiler-trust evaluations via \texttt{native\_decide}; all finite-field matrix inversions (such as the ten $\F_{13}$ Schur-complement matrices in Module~11) are proved inside the Lean kernel via explicit inverse witnesses and triangular elimination certificates.
+\item \emph{Zero custom \texttt{axiom} declarations}: No custom \texttt{axiom} is declared anywhere in the library. Whenever a reduction invokes an external analytic input (such as the Prime Number Theorem transition encapsulated in \texttt{Bp5AdelicLedgerHypothesis} in Modules~11--12 or the Diophantine predicate \texttt{EMWSpectralBound} in Module~7), that input is formulated transparently as a pure-\texttt{Mathlib} \texttt{Prop} or \texttt{structure} hypothesis argument.
+\item \emph{Dynamic \texttt{\#print axioms} whitelist audit}: Across more than $225$ \texttt{\#print axioms} audit directives ($224$ in the $15$ core modules plus $4$ in \texttt{UpstreamAlignment.lean}), the audit parser verifies dynamically that every theorem depends solely on Lean's three standard foundational axioms $\{\texttt{propext},\,\texttt{Classical.choice},\,\texttt{Quot.sound}\}$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete architecture of the 15-module zero-\texttt{sorry} pure-\texttt{Mathlib} Lean~4 formalization library ($22\,319$ total LOC).}\label{tab:lean15}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}clrrl>{\raggedright\arraybackslash}p{7.25cm}@{}}
+\toprule
+\# & Module file (\texttt{.lean}) & LOC & Audits & Series & Principal formalized theorems \& mechanized scope \\
+\midrule
+1 & \texttt{IndependentTargets} & $208$ & $7$ & I--IV & Core definitions \texttt{IsRegularPrime}, \texttt{RegularPrimeConjecture}, \texttt{RegularPrimeDensityConjecture} ($e^{-1/2}$); density $\Rightarrow$ infinitude \\
+2 & \texttt{WeightedRadicalReduction} & $635$ & $9$ & IV & Elementary Legendre proof of $\sum_{p\le y}\frac{\log p}{p-1}\to\infty$; log-slope $c<1$ criterion \texttt{infinite\_\allowbreak bernoulliRegularPrimes\_\allowbreak of\_\allowbreak frequently\_\allowbreak irreg\_\allowbreak le\_\allowbreak mul} \\
+3 & \texttt{EulerBernoulliRigidity} & $836$ & $7$ & III & Power-series Riccati ODE; Euler convolution; pole residue \texttt{exists\_\allowbreak symmetric\_\allowbreak nondivisible\_\allowbreak bernoulli\_\allowbreak pair}; $i(p)\le\frac{p-3}{2}-2$ ($p\equiv 3\bmod 4$) \\
+4 & \texttt{ArithmeticJetBernoulli} & $738$ & $8$ & IV & Unbranched Fermat jet $\delta_p(a)=(a-a^p)/p$; shifted-block congruence \cref{eq:jet_moment_main} \texttt{mem\_\allowbreak bernoulliRegularPrimes\_\allowbreak iff\_\allowbreak fermatJet\_\allowbreak moment\_\allowbreak not\_\allowbreak dvd} \\
+5 & \texttt{HankelRunLengthRigidity} & $1\,701$ & $10$ & II, III & Block-Toeplitz zipper lemmas; superfactorial Bernoulli Hankel determinants; irregular run bound \texttt{not\_\allowbreak forall\_\allowbreak dvd\_\allowbreak bernoulli\_\allowbreak run\_\allowbreak of\_\allowbreak lt} \\
+6 & \texttt{DoublePrimePoleReciprocity} & $1\,441$ & $15$ & III & Dyadic gluing $2n=p+q-2$ exact $pq\parallel\binom{p+q-2}{p-1}$; bidirectional pole reciprocity \texttt{isLocalZeroMod\_\allowbreak left\_\allowbreak poleCoupling\_\allowbreak quot} \\
+7 & \texttt{PellAbsorptionWallSunSun} & $1\,028$ & $12$ & IV & Pell identity $N_m^2-1=5(F_{6m}/2)^2$; Fibonacci LTE; conditional theorem \texttt{infinite\_\allowbreak nonWallSunSunPrimes\_\allowbreak of\_\allowbreak EMW} (\cref{thm:main_pell}) \\
+8 & \texttt{SmoothRiccatiAndHalfOrbit} & $1\,082$ & $17$ & II, III & Denominator-free tangent Riccati convolution; Sylvester--Lipschitz integrality \texttt{tangentNum\_\allowbreak den\_\allowbreak eq\_\allowbreak one}; Vorono\"i half-integrality \\
+9 & \texttt{RaabeWieferichQuadratic} & $1\,417$ & $10$ & III & Eisenstein congruence $H_{m_p}\equiv -2q_p(2)$; quadratic pole closure \texttt{wieferich\_\allowbreak iff\_\allowbreak bernoulli\_\allowbreak quadratic\_\allowbreak eq\_\allowbreak zero} \\
+10 & \texttt{SingleChannelBp5Kernel} & $2\,370$ & $19$ & I & $(p/4,p/3)$ Raabe reduction $H_5\equiv 75B_{p-5}$; unimodular involution $J_3^2=I$; $\Z[X]$ rank-drop divisibility \texttt{pow\_\allowbreak sub\_\allowbreak rank\_\allowbreak dvd\_\allowbreak det\_\allowbreak of\_\allowbreak mod\_\allowbreak factor} \\
+11 & \texttt{Bp5PositiveDensityClosure} & $2\,004$ & $12$ & I & Explicit $\F_{13}$ inverses of all $10$ folded Schur complements; $12$-segment rational integrals; $\underline{\delta}_5\ge\frac{810\,893}{1\,362\,012\,624}>\frac{1}{1\,680}$ \\
+12 & \texttt{Bp5EnvelopeAndLogDensity} & $2\,837$ & $19$ & I & Monotone envelope $\overline{G}^{\mathrm{explicit}}$; finite-grid Abel summation $\underline{\delta}_5>\frac{1}{1\,534}$ and logarithmic/upper density $>\frac{1}{805}$ \\
+13 & \texttt{DoubleLayerZeroNoiseInjectivity} & $2\,679$ & $28$ & IV & Universal Raabe factorizations; mod-$12$ ray degeneracy; global injectivity \texttt{psi\_\allowbreak injective\_\allowbreak on\_\allowbreak regular\_\allowbreak indices} \& $E_2$ formula (\cref{thm:main_injectivity}) \\
+14 & \texttt{MonotoneConeAndCompositeSum} & $1\,646$ & $15$ & IV & Monotone cone $S_0$-equivalence \texttt{infinite\_\allowbreak bernoulliRegularPrimes\_\allowbreak iff\_\allowbreak not\_\allowbreak exists\_\allowbreak finite\_\allowbreak S0\_\allowbreak cone}; composite Euler congruence \cref{eq:composite_euler_main} \\
+15 & \texttt{HigherMomentsAndSiegelReduction} & $1\,611$ & $36$ & IV & All-order $E_r$; Stirling moments \cref{eq:stirling_binom_main}; character convolution; \texttt{regularPrimeDensityConjecture\_\allowbreak of\_\allowbreak poissonBinomialMoments} (\cref{thm:main_moments}) \\
+\midrule
+-- & \texttt{RegularPrimesIndependent} & $42$ & $0$ & I--IV & Umbrella root entry importing all $15$ pure-\texttt{Mathlib} modules \\
+-- & \texttt{UpstreamAlignment} & $44$ & $4$ & I--IV & Optional compile-time \texttt{rfl} alignment with \texttt{FormalConjectures} / OEIS~\texttt{A000928} \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Total across repository (\texttt{lean/})}} & $\mathbf{22\,319}$ & $\mathbf{228}$ & \textbf{I--IV} & \textbf{100\% zero-\texttt{sorry}, zero-\texttt{native\_decide}, zero-custom-\texttt{axiom}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{AI \& Computational Resource Disclosure}\label{subsec:ai_disclosure}
+This research---including the discovery of the zero-noise double-layer unweighted sub-interval power-sum embedding, the all-order Stirling binomial-moment and composite Euler-product identities, the dispersion barrier proofs, exact Python verification scripts, and the 15-module zero-\texttt{sorry} Lean~4 formalization library---was conducted using \textbf{Gemini Carbon}.
+
+\begin{thebibliography}{BCS92}
+\raggedright
+
+\bibitem[Ba90]{Ba90}
+E.~Bach, \href{https://doi.org/10.1090/S0025-5718-1990-1011464-4}{\textit{Explicit bounds for primality testing and related problems}}, Math. Comp. \textbf{55} (1990), 355--380.
+
+\bibitem[Ba26]{Ba26}
+H.~Bachmann, \href{https://arxiv.org/abs/2612.09531}{\textit{There are infinitely many non-Wolstenholme and non-Wieferich primes}}, arXiv:2612.09531 (2026).
+
+\bibitem[BCS92]{BCS92}
+J.~P.~Buhler, R.~E.~Crandall and R.~W.~Sompolski, \href{https://doi.org/10.1090/S0025-5718-1992-1134717-X}{\textit{Irregular primes to one million}}, Math. Comp. \textbf{59} (1992), 717--722.
+
+\bibitem[Bu57]{Bu57}
+D.~A.~Burgess, \href{https://doi.org/10.1112/S0025579300001157}{\textit{The distribution of quadratic residues and non-residues}}, Mathematika \textbf{4} (1957), 106--112.
+
+\bibitem[GC26a]{GC26a}
+Gemini Carbon, \textit{Infinitely many primes do not divide the numerator of $B_{p-5}$}, preprint (2026).
+
+\bibitem[GC26b]{GC26b}
+Gemini Carbon, \textit{Dense prime scaling, Cauchy--Barnes unit-numerator cores, and majority non-vanishing of finite multiple zeta values}, preprint (2026).
+
+\bibitem[GC26c]{GC26c}
+Gemini Carbon, \textit{Exact Maillet--Demjanenko corank criteria, Raabe--Wieferich pole reciprocity, and three-zone partial regularity of primes}, preprint (2026).
+
+\bibitem[Je15]{Je15}
+K.~L.~Jensen, \textit{Om talteoretiske Egenskaber ved de Bernoulliske Tal}, Nyt Tidsskr. Mat. Afdeling B \textbf{26} (1915), 73--83.
+
+\bibitem[KZ]{KZ}
+M.~Kaneko and D.~Zagier, \href{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/FMZV.pdf}{\textit{Finite multiple zeta values}}, to appear in the Proceedings of the 17th MSJ-SI Conference on Modular Forms and Multiple Zeta Values.
+
+\bibitem[Ku50]{Ku50}
+E.~E.~Kummer, \textit{Allgemeiner Beweis des Fermat'schen Satzes, dass die Gleichung $x^{\lambda}+y^{\lambda}=z^{\lambda}$ durch ganze Zahlen unl\"osbar ist, f\"ur alle diejenigen Potenz-Exponenten $\lambda$, welche ungerade Primzahlen sind und in den Z\"ahlern der ersten $\frac{1}{2}(\lambda-3)$ Bernoulli'schen Zahlen als Factoren nicht vorkommen}, J. Reine Angew. Math. \textbf{40} (1850), 130--138.
+
+\bibitem[MO26]{MO26}
+T.~Maesaka and M.~Ono, arXiv preprint \href{https://arxiv.org/abs/2610.17957}{arXiv:2610.17957} (2026).
+
+\bibitem[Ma26]{Ma26}
+T.~Matsusaka, \href{https://arxiv.org/abs/2611.36287}{\textit{One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero}}, arXiv:2611.36287 (2026).
+
+\bibitem[MS26]{MS26}
+T.~Matsusaka and S.~Seki, \href{https://doi.org/10.1017/S1446788726101700}{\textit{Some results on naive transcendence in the ring of integers modulo infinitely large primes}}, J. Aust. Math. Soc., First View (2026), 1--21.
+
+\bibitem[Se24]{Se24}
+S.~Seki, \href{https://doi.org/10.5281/zenodo.10680412}{\textit{Regular primes, non-Wieferich primes, and finite multiple zeta values of level $N$}}, Integers \textbf{24} (2024), A22, 14 pp.
+
+\bibitem[Si64]{Si64}
+C.~L.~Siegel, \textit{Zu zwei Bemerkungen Kummers}, Nachr. Akad. Wiss. G\"ottingen Math.-Phys. Kl. II \textbf{1964} (1964), 51--57.
+
+\bibitem[Wa97]{Wa97}
+L.~C.~Washington, \textit{Introduction to Cyclotomic Fields}, 2nd ed., Grad. Texts in Math. \textbf{83}, Springer-Verlag, New York, 1997.
+
+\end{thebibliography}
+
+\end{document}

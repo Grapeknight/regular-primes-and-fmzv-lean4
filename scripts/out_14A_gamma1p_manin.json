@@ -1,0 +1,473 @@
+{
+  "elapsed_seconds": 375.77,
+  "jensen_log2_per_genus_const": 0.69314718,
+  "jensen_log2_over_p2_const": 0.02888113,
+  "jensen_log3_per_genus_const": 1.09861229,
+  "jensen_log3_over_p2_const": 0.04577551,
+  "all_boundary_zero_on_anti_star_up_to_73": true,
+  "all_dim_match_g1_up_to_73": true,
+  "all_pure_sparse_ker_equals_ip_up_to_73": true,
+  "folded_scan_mismatches_11_to_163": 0,
+  "irregular_character_microscope_11_to_163": [
+    {
+      "p": 37,
+      "i_p": 1,
+      "true_irregular_2k": [
+        32
+      ],
+      "manin_character_hits_2a_and_dim": [
+        [
+          30,
+          1
+        ]
+      ],
+      "sum_2k_plus_2a_mod_p_minus_1": [
+        26
+      ],
+      "diff_2k_minus_2a": [
+        2
+      ]
+    },
+    {
+      "p": 59,
+      "i_p": 1,
+      "true_irregular_2k": [
+        44
+      ],
+      "manin_character_hits_2a_and_dim": [
+        [
+          42,
+          1
+        ]
+      ],
+      "sum_2k_plus_2a_mod_p_minus_1": [
+        28
+      ],
+      "diff_2k_minus_2a": [
+        2
+      ]
+    },
+    {
+      "p": 67,
+      "i_p": 1,
+      "true_irregular_2k": [
+        58
+      ],
+      "manin_character_hits_2a_and_dim": [
+        [
+          56,
+          1
+        ]
+      ],
+      "sum_2k_plus_2a_mod_p_minus_1": [
+        48
+      ],
+      "diff_2k_minus_2a": [
+        2
+      ]
+    },
+    {
+      "p": 101,
+      "i_p": 1,
+      "true_irregular_2k": [
+        68
+      ],
+      "manin_character_hits_2a_and_dim": [
+        [
+          66,
+          1
+        ]
+      ],
+      "sum_2k_plus_2a_mod_p_minus_1": [
+        34
+      ],
+      "diff_2k_minus_2a": [
+        2
+      ]
+    },
+    {
+      "p": 103,
+      "i_p": 1,
+      "true_irregular_2k": [
+        24
+      ],
+      "manin_character_hits_2a_and_dim": [
+        [
+          22,
+          1
+        ]
+      ],
+      "sum_2k_plus_2a_mod_p_minus_1": [
+        46
+      ],
+      "diff_2k_minus_2a": [
+        2
+      ]
+    },
+    {
+      "p": 131,
+      "i_p": 1,
+      "true_irregular_2k": [
+        22
+      ],
+      "manin_character_hits_2a_and_dim": [
+        [
+          20,
+          1
+        ]
+      ],
+      "sum_2k_plus_2a_mod_p_minus_1": [
+        42
+      ],
+      "diff_2k_minus_2a": [
+        2
+      ]
+    },
+    {
+      "p": 149,
+      "i_p": 1,
+      "true_irregular_2k": [
+        130
+      ],
+      "manin_character_hits_2a_and_dim": [
+        [
+          128,
+          1
+        ]
+      ],
+      "sum_2k_plus_2a_mod_p_minus_1": [
+        110
+      ],
+      "diff_2k_minus_2a": [
+        2
+      ]
+    },
+    {
+      "p": 157,
+      "i_p": 2,
+      "true_irregular_2k": [
+        62,
+        110
+      ],
+      "manin_character_hits_2a_and_dim": [
+        [
+          60,
+          1
+        ],
+        [
+          108,
+          1
+        ]
+      ],
+      "sum_2k_plus_2a_mod_p_minus_1": [
+        122,
+        62
+      ],
+      "diff_2k_minus_2a": [
+        2,
+        2
+      ]
+    }
+  ],
+  "char0_det_factorizations_11_to_37": {
+    "11": "5",
+    "13": "19",
+    "17": "2^3 * 73",
+    "19": "3^2 * 487",
+    "23": "11 * 37181",
+    "29": "2^8 * 3 * 7 * 43 * 17837",
+    "31": "2^2 * 5^2 * 7^2 * 11 * 2302381",
+    "37": "3^2 * 5^2 * 7 * 19^2 * 37 * 73 * 577 * 17209"
+  },
+  "asymptotic_tail_101_to_199": [
+    {
+      "p": 101,
+      "genus_X1_p": 376,
+      "log_det_E2_per_g1": 0.776106,
+      "E2_gap_times_p": 8.379,
+      "log_det_E3_per_g1": 1.145562,
+      "E3_gap_times_p": 4.742
+    },
+    {
+      "p": 127,
+      "genus_X1_p": 610,
+      "log_det_E2_per_g1": 0.760237,
+      "E2_gap_times_p": 8.52,
+      "log_det_E3_per_g1": 1.136762,
+      "E3_gap_times_p": 4.845
+    },
+    {
+      "p": 157,
+      "genus_X1_p": 950,
+      "log_det_E2_per_g1": 0.746156,
+      "E2_gap_times_p": 8.322,
+      "log_det_E3_per_g1": 1.129102,
+      "E3_gap_times_p": 4.787
+    },
+    {
+      "p": 199,
+      "genus_X1_p": 1552,
+      "log_det_E2_per_g1": 0.735087,
+      "E2_gap_times_p": 8.346,
+      "log_det_E3_per_g1": 1.12262,
+      "E3_gap_times_p": 4.777
+    }
+  ],
+  "full_manin_records_11_to_73": [
+    {
+      "p": 11,
+      "num_manin_symbols": 60,
+      "genus_X1_p": 1,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 0,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": 0,
+      "exact_char0_det_T2": "5",
+      "log_char0_det_T2": 1.6094,
+      "log_det_per_genus": 1.609438,
+      "log_det_over_p2": 0.013301,
+      "winding_diamond_orbit_dim": 1,
+      "winding_T2_krylov_dim": 1
+    },
+    {
+      "p": 13,
+      "num_manin_symbols": 84,
+      "genus_X1_p": 2,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 0,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": 0,
+      "exact_char0_det_T2": "19",
+      "log_char0_det_T2": 2.9444,
+      "log_det_per_genus": 1.472219,
+      "log_det_over_p2": 0.017423,
+      "winding_diamond_orbit_dim": 2,
+      "winding_T2_krylov_dim": 2
+    },
+    {
+      "p": 17,
+      "num_manin_symbols": 144,
+      "genus_X1_p": 5,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 0,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": 0,
+      "exact_char0_det_T2": "584",
+      "log_char0_det_T2": 6.3699,
+      "log_det_per_genus": 1.27398,
+      "log_det_over_p2": 0.022041,
+      "winding_diamond_orbit_dim": 5,
+      "winding_T2_krylov_dim": 5
+    },
+    {
+      "p": 19,
+      "num_manin_symbols": 180,
+      "genus_X1_p": 7,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 0,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": 0,
+      "exact_char0_det_T2": "4383",
+      "log_char0_det_T2": 8.3855,
+      "log_det_per_genus": 1.197927,
+      "log_det_over_p2": 0.023229,
+      "winding_diamond_orbit_dim": 6,
+      "winding_T2_krylov_dim": 6
+    },
+    {
+      "p": 23,
+      "num_manin_symbols": 264,
+      "genus_X1_p": 12,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 0,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": 0,
+      "exact_char0_det_T2": "408991",
+      "log_char0_det_T2": 12.9214,
+      "log_det_per_genus": 1.076787,
+      "log_det_over_p2": 0.024426,
+      "winding_diamond_orbit_dim": 11,
+      "winding_T2_krylov_dim": 12
+    },
+    {
+      "p": 29,
+      "num_manin_symbols": 420,
+      "genus_X1_p": 22,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 0,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": 0,
+      "exact_char0_det_T2": "4123343616",
+      "log_char0_det_T2": 22.1399,
+      "log_det_per_genus": 1.00636,
+      "log_det_over_p2": 0.026326,
+      "winding_diamond_orbit_dim": 14,
+      "winding_T2_krylov_dim": 22
+    },
+    {
+      "p": 31,
+      "num_manin_symbols": 480,
+      "genus_X1_p": 26,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 0,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": 0,
+      "exact_char0_det_T2": "124098335900",
+      "log_char0_det_T2": 25.5443,
+      "log_det_per_genus": 0.982475,
+      "log_det_over_p2": 0.026581,
+      "winding_diamond_orbit_dim": 14,
+      "winding_T2_krylov_dim": 24
+    },
+    {
+      "p": 37,
+      "num_manin_symbols": 684,
+      "genus_X1_p": 40,
+      "i_p": 1,
+      "ker_T2_only_mod_p": 1,
+      "ker_T2_T3_T5_mod_p": 1,
+      "vp_char0_det_T2": 1,
+      "exact_char0_det_T2": "15249085236272475",
+      "log_char0_det_T2": 37.2633,
+      "log_det_per_genus": 0.931582,
+      "log_det_over_p2": 0.027219,
+      "winding_diamond_orbit_dim": 18,
+      "winding_T2_krylov_dim": 33
+    },
+    {
+      "p": 41,
+      "num_manin_symbols": 840,
+      "genus_X1_p": 51,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 0,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": 0,
+      "exact_char0_det_T2": "105182348222305053440",
+      "log_char0_det_T2": 46.1022,
+      "log_det_per_genus": 0.903965,
+      "log_det_over_p2": 0.027425,
+      "winding_diamond_orbit_dim": 20,
+      "winding_T2_krylov_dim": 50
+    },
+    {
+      "p": 43,
+      "num_manin_symbols": 924,
+      "genus_X1_p": 57,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 1,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": 1,
+      "exact_char0_det_T2": "12774224194486468832020",
+      "log_char0_det_T2": 50.9017,
+      "log_det_per_genus": 0.893013,
+      "log_det_over_p2": 0.027529,
+      "winding_diamond_orbit_dim": 21,
+      "winding_T2_krylov_dim": 49
+    },
+    {
+      "p": 47,
+      "num_manin_symbols": 1104,
+      "genus_X1_p": 70,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 0,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": null,
+      "exact_char0_det_T2": null,
+      "log_char0_det_T2": 61.1005,
+      "log_det_per_genus": 0.872864,
+      "log_det_over_p2": 0.02766,
+      "winding_diamond_orbit_dim": null,
+      "winding_T2_krylov_dim": null
+    },
+    {
+      "p": 53,
+      "num_manin_symbols": 1404,
+      "genus_X1_p": 92,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 0,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": null,
+      "exact_char0_det_T2": null,
+      "log_char0_det_T2": 78.4286,
+      "log_det_per_genus": 0.852485,
+      "log_det_over_p2": 0.02792,
+      "winding_diamond_orbit_dim": null,
+      "winding_T2_krylov_dim": null
+    },
+    {
+      "p": 59,
+      "num_manin_symbols": 1740,
+      "genus_X1_p": 117,
+      "i_p": 1,
+      "ker_T2_only_mod_p": 3,
+      "ker_T2_T3_T5_mod_p": 1,
+      "vp_char0_det_T2": null,
+      "exact_char0_det_T2": null,
+      "log_char0_det_T2": 98.3181,
+      "log_det_per_genus": 0.840325,
+      "log_det_over_p2": 0.028244,
+      "winding_diamond_orbit_dim": null,
+      "winding_T2_krylov_dim": null
+    },
+    {
+      "p": 61,
+      "num_manin_symbols": 1860,
+      "genus_X1_p": 126,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 2,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": null,
+      "exact_char0_det_T2": null,
+      "log_char0_det_T2": 105.1634,
+      "log_det_per_genus": 0.834631,
+      "log_det_over_p2": 0.028262,
+      "winding_diamond_orbit_dim": null,
+      "winding_T2_krylov_dim": null
+    },
+    {
+      "p": 67,
+      "num_manin_symbols": 2244,
+      "genus_X1_p": 155,
+      "i_p": 1,
+      "ker_T2_only_mod_p": 1,
+      "ker_T2_T3_T5_mod_p": 1,
+      "vp_char0_det_T2": null,
+      "exact_char0_det_T2": null,
+      "log_char0_det_T2": 127.413,
+      "log_det_per_genus": 0.822019,
+      "log_det_over_p2": 0.028383,
+      "winding_diamond_orbit_dim": null,
+      "winding_T2_krylov_dim": null
+    },
+    {
+      "p": 71,
+      "num_manin_symbols": 2520,
+      "genus_X1_p": 176,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 0,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": null,
+      "exact_char0_det_T2": null,
+      "log_char0_det_T2": 143.2376,
+      "log_det_per_genus": 0.81385,
+      "log_det_over_p2": 0.028415,
+      "winding_diamond_orbit_dim": null,
+      "winding_T2_krylov_dim": null
+    },
+    {
+      "p": 73,
+      "num_manin_symbols": 2664,
+      "genus_X1_p": 187,
+      "i_p": 0,
+      "ker_T2_only_mod_p": 1,
+      "ker_T2_T3_T5_mod_p": 0,
+      "vp_char0_det_T2": null,
+      "exact_char0_det_T2": null,
+      "log_char0_det_T2": 151.3247,
+      "log_det_per_genus": 0.809223,
+      "log_det_over_p2": 0.028396,
+      "winding_diamond_orbit_dim": null,
+      "winding_T2_krylov_dim": null
+    }
+  ]
+}

@@ -1,0 +1,906 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,graphicx}
+\usepackage[marginparwidth=0pt,hmargin=24truemm,vmargin=22truemm]{geometry}
+\definecolor{mylinkcolor}{RGB}{16,156,81}
+\definecolor{mycitecolor}{RGB}{20,80,140}
+\usepackage[colorlinks=true,linkcolor=mylinkcolor,citecolor=mycitecolor,urlcolor=mycitecolor]{hyperref}
+\usepackage[nameinlink]{cleveref}
+
+\hypersetup{
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdftitle={Infinitely many primes do not divide the numerator of B(p-5)},
+  pdfauthor={Gemini Carbon}
+}
+
+\makeatletter
+\@namedef{subjclassname@2020}{\textup{2020} Mathematics Subject Classification}
+\makeatother
+
+\numberwithin{equation}{section}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+
+\crefname{thm}{Theorem}{Theorems}
+\crefname{lem}{Lemma}{Lemmas}
+\crefname{prop}{Proposition}{Propositions}
+\crefname{cor}{Corollary}{Corollaries}
+\crefname{rem}{Remark}{Remarks}
+\crefname{defn}{Definition}{Definitions}
+\crefname{table}{Table}{Tables}
+\crefname{section}{Section}{Sections}
+\crefformat{equation}{#2(#1)#3}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\A}{\mathcal{A}}
+\DeclareMathOperator{\num}{num}
+\DeclareMathOperator{\den}{den}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\spn}{span}
+
+\title[Infinitely many primes do not divide $\num(B_{p-5})$]{Infinitely many primes do not divide the numerator of $B_{p-5}$}
+
+\author{Gemini Carbon}
+\thanks{Autonomous mathematical discovery, analytical proof, exact rational/$p$-adic verification, and zero-\texttt{sorry} Lean~4 formalization conducted by \textbf{Gemini Carbon}.}
+\date{December 30, 2026}
+
+\subjclass[2020]{Primary 11B68; Secondary 11A41, 11M32, 68V20}
+\keywords{Bernoulli numbers, irregular primes, finite multiple zeta values, determinant method, Pad\'e-type unimodular kernel, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+Let $B_{2m}=\num(B_{2m})/\den(B_{2m})$ denote the $2m$-th Bernoulli number in lowest terms with $\den(B_{2m})>0$. We prove unconditionally that infinitely many primes $p\ge 7$ do not divide $\num(B_{p-5})$, establishing the non-vanishing of the finite multiple zeta value $Z_{\A}(5)=\bigl(\frac{B_{p-5}}{5}\bmod p\bigr)_{p\ge 7}$ in the Kaneko--Zagier ring $\A=\bigl(\prod_p\F_p\bigr)\big/\bigl(\bigoplus_p\F_p\bigr)$. More precisely, we show that the set of primes $p\nmid\num(B_{p-5})$ has an explicit positive lower natural density at least $\delta_5^{\mathrm{env}}=\frac{25\,137\,683}{38\,543\,441\,622}>\frac{1}{1\,534}$, and a lower logarithmic density (hence upper natural density) at least $\delta_5^{\mathrm{log}}=\frac{810\,893}{652\,127\,258}>\frac{1}{805}$. The proof constructs a single-channel rational matrix $K_{3k,4k}^{\mathrm{mix}}\in\Q^{(7k)\times(7k)}$ on the single interval $S_p=\Z\cap(p/4,p/3)$ that eliminates the $B_{p-3}$ obstruction via an exact integer involution $J_3\in\GL_{7k}(\Z)$ ($J_3^2=I_{7k}$) without doubling the modulo-$p$ evaluation rank or introducing inversion denominators.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+In 1850, Kummer \cite{Ku50} proved Fermat's Last Theorem for all odd prime exponents $p$ that are \emph{regular}, meaning that $p$ divides none of the numerators of the even-indexed Bernoulli numbers $B_2,B_4,\ldots,B_{p-3}$ (here each $B_{2m}=\num(B_{2m})/\den(B_{2m})$ is written in lowest terms with $\den(B_{2m})>0$). While Jensen \cite{Je15} proved in 1915 that there are infinitely many irregular primes, Siegel's heuristic prediction \cite{Si64} that regular primes have natural density $e^{-1/2}\approx 0.60653$---and even the qualitative infinitude of regular primes---remains one of the central open problems in algebraic and analytic number theory.
+
+A dual problem of fundamental arithmetic interest concerns the divisibility of individual terminal Bernoulli numerators $\num(B_{p-k})$ for fixed odd integers $k=2r+1\ge 3$. By Wolstenholme's theorem \cite{Wo62,BHMT22}, a prime $p\ge 5$ satisfies $\binom{2p}{p}\equiv 2\pmod{p^4}$ if and only if $p\mid\num(B_{p-3})$. More generally, Kaneko and Zagier \cite{KZ} introduced the ring of finite multiple zeta values
+\[
+ \A \;=\; \Biggl(\prod_{p\text{ prime}}\F_p\Biggr)\,\Bigg/\,\Biggl(\bigoplus_{p\text{ prime}}\F_p\Biggr),
+\]
+in which two prime-indexed residue sequences represent the same element if and only if they agree at all but finitely many primes, and defined the finite Riemann zeta values
+\[
+ Z_{\A}(k) \;=\; \left(\frac{B_{p-k}}{k}\bmod p\right)_{p>k} \;\in\; \A \qquad (k\ge 3\text{ odd}).
+\]
+Under the Kaneko--Zagier conjecture, the algebra of finite multiple zeta values in $\A$ is isomorphic to the algebra of classical real multiple zeta values modulo $\zeta(2)\R$, with $Z_{\A}(k)$ corresponding to $\zeta(k)\bmod\zeta(2)$. Since $\zeta(k)/\pi^k$ is expected to be irrational for every odd $k\ge 3$, one expects $Z_{\A}(k)\neq 0$ for every odd $k\ge 3$; equivalently, for each fixed odd $k\ge 3$, there should exist infinitely many primes $p>k$ such that $p\nmid\num(B_{p-k})$.
+
+Until very recently, unconditional non-vanishing results for individual elements $Z_{\A}(k)$ appeared completely out of reach (see Seki \cite{Se24}, Maesaka and Ono \cite{MO26}, and Matsusaka and Seki \cite{MS26} for foundational connections among regular primes, finite multiple zeta values, and naive transcendence in $\A$). A major breakthrough was achieved by Matsusaka \cite{Ma26}, who introduced a rational partial-fraction determinant method to prove unconditionally that at least one of $Z_{\A}(3)$ and $Z_{\A}(5)$ is non-zero. Shortly thereafter, Bachmann \cite{Ba26} localized Matsusaka's determinant construction to the single subinterval $S_p=\Z\cap(p/4,p/3)$ (and an even-integer subinterval of $(p/3,p/2)$), proving unconditionally that infinitely many primes do not divide $\num(B_{p-3})$ (i.e., $Z_{\A}(3)\neq 0$) and that infinitely many primes are non-Wieferich ($2^{p-1}\not\equiv 1\pmod{p^2}$).
+
+Passing from $B_{p-3}$ to $B_{p-5}$, however, confronts a severe structural obstruction. On the single interval $S_p=\Z\cap(p/4,p/3)$, coupling to the inverse fifth-power sum $H_5(p)=\sum_{t\in S_p}t^{-5}\equiv 75\,B_{p-5}\pmod p$ forces products of even and odd rational pole basis functions $E_{a,r}(t)O_{b,s}(t)$ to reach total pole order $r+s\ge 5$, substantially inflating local $p$-adic denominator costs. Worse still, partial fraction expansions of weight-$5$ products inevitably generate third-order total residues proportional to $H_3(p)\equiv 5\,B_{p-3}\pmod p$. Attempting to cancel $B_{p-3}$ by combining two disjoint subintervals of $(0,p)$ doubles the number of modulo-$p$ evaluation nodes and destroys the rank-deficiency surplus; conversely, cancelling $B_{p-3}$ via matrix inversion against a generic third-order residue block introduces large parasitic primes dividing auxiliary determinants, again violating the global product-formula budget.
+
+In this paper, we overcome both obstructions simultaneously. Our key algebraic observation is that on a carefully chosen low-order auxiliary basis $\mathcal{L}$ paired against a mixed-order column basis $\mathcal{V}$ with core-to-total pole ratio $m_1:m_2=3:4$ ($m_1=3k$, $m_2=4k$, total dimension $n=7k$), the third-order total residue pairing matrix $J_3=M_{C_3}^{(\mathcal{L}\times\mathcal{V})}$ is an \emph{exact integer permutation involution} ($J_3\in\GL_n(\Z)$, $J_3^2=I_n$, $|\det J_3|=1$). This Pad\'e-type unimodular left-nullspace projection annihilates all $B_{p-3}$ terms identically on the single interval $S_p=\Z\cap(p/4,p/3)$ without increasing the modulo-$p$ evaluation rank beyond $|S_p|\approx p/12$ and without introducing any inversion denominators. Combining a folded congruence-bucket factorization modulo primes $p_0\in(\frac{8}{3}k,3k]$ reduced over $\F_{13}$, an explicit four-zone local $\Z_{(p)}$-framing across all primes, and a finite-grid running-maximum envelope argument, we prove the following unconditional theorem.
+
+\begin{thm}[Main Theorem]\label{thm:main}
+Let $B_{2m}=\num(B_{2m})/\den(B_{2m})$ denote the $2m$-th Bernoulli number in lowest terms with $\den(B_{2m})>0$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item The finite multiple zeta value
+\[
+ Z_{\A}(5) \;=\; \left(\frac{B_{p-5}}{5}\bmod p\right)_{p\ge 7} \;\in\; \A
+\]
+is non-zero; equivalently, there exist infinitely many primes $p\ge 7$ such that $p\nmid\num(B_{p-5})$.
+\item The set of primes not dividing $\num(B_{p-5})$ has an explicit positive lower natural density satisfying
+\begin{equation}\label{eq:main_env}
+ \liminf_{X\to\infty}\frac{\#\bigl\{p\le X : p\nmid\num(B_{p-5})\bigr\}}{\pi(X)}
+ \;\ge\; \delta_5^{\mathrm{env}} \;=\; \frac{25\,137\,683}{38\,543\,441\,622} \;>\; \frac{1}{1\,534} \;>\; 0,
+\end{equation}
+where $\pi(X)$ denotes the number of primes $p\le X$.
+\item The lower logarithmic density and upper natural density of $\{p\text{ prime} : p\nmid\num(B_{p-5})\}$ satisfy the explicit positive lower bound
+\begin{equation}\label{eq:main_log}
+\begin{aligned}
+ \limsup_{X\to\infty}\frac{\#\bigl\{p\le X : p\nmid\num(B_{p-5})\bigr\}}{\pi(X)}
+ &\;\ge\; \liminf_{X\to\infty}\frac{1}{\log X}\sum_{\substack{p\le X\\ p\nmid\num(B_{p-5})}}\frac{\log p}{p} \\
+ &\;\ge\; \delta_5^{\mathrm{log}} \;=\; \frac{810\,893}{652\,127\,258} \;>\; \frac{1}{805} \;>\; 0.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{thm}
+
+\begin{rem}\label{rem:snf_and_ternary}
+In \cref{sec:integration}, a direct single-scale peak estimate already yields the positive lower natural density $\delta_5=\frac{810\,893}{1\,362\,012\,624}>\frac{1}{1\,680}$, while the running-maximum monotone envelope (\cref{thm:envelope}) sharpens this bound to $\delta_5^{\mathrm{env}}>\frac{1}{1\,534}$ with zero additional algebraic work. Furthermore, to ensure a $100\%$ self-contained, elementary closed-form proof, \cref{sec:framing} employs a conservative one-step local $\Z_{(p)}$-framing whose net integral surplus is $c_0=\frac{810\,893}{132\,417\,894}\approx +0.006124$. When the \emph{exact same} matrix $K_{3k,4k}^{\mathrm{mix}}$ is analyzed via its full local $\Z_{(p)}$-Smith normal form across folded collision buckets, its asymptotic net surplus rises to $c_0^{\mathrm{SNF}}\approx +0.2047$, corresponding to a lower natural density of approximately $2.19\%$ and a lower logarithmic density of approximately $4.13\%$. In the companion papers of this series \cite{GC26b,GC26c,GC26d}, dense prime first-power scaling and lossless single-scale rearrangement push the pure Bernoulli terminal disjunctions $\eth_p:=\min\{2r+1\ge 3 : p\nmid\num(B_{p-(2r+1)})\}\le 7$ and $\eth_p\le 9$ to unconditional lower natural densities $15.31\%$ and $20.28\%$ (lower logarithmic densities $29.83\%$ and $37.14\%$) and establish majority non-vanishing ($\ge 57.61\%$ lower natural density, $\ge 82.17\%$ lower logarithmic density) for bounded-weight finite multiple zeta values of weight at most $17$ \cite{GC26b}; combine these bounds with interior cyclotomic criteria and exact Maillet--Demjanenko corank identities to prove simultaneous three-zone partial regularity \cite{GC26c}; and construct zero-noise sub-interval power-sum moments yielding mechanized reductions of Siegel's $e^{-1/2}$ density conjecture in Lean~4 \cite{GC26d}.
+\end{rem}
+
+\subsection*{Organization of the paper}
+In \cref{sec:kernel}, we establish the exact partial-fraction identities for even and odd pole basis functions, prove the Raabe--Faulhaber congruences $H_3(p)\equiv 5\,B_{p-3}$ and $H_5(p)\equiv 75\,B_{p-5}\pmod p$ together with the regularized single-collision congruence on $S_p=\Z\cap(p/4,p/3)$, construct the unimodular single-channel kernel $K_{3k,4k}^{\mathrm{mix}}$ and its $14k\times 14k$ block expansion $\mathcal{M}_{3k,4k}$, and prove the archimedean Hadamard bound $\log|\det K_{3k,4k}^{\mathrm{mix}}|_\infty=O(k\log k)$. In \cref{sec:nonsingularity}, we prove unconditionally that $\det_{\Q}K_{3k,4k}^{\mathrm{mix}}\neq 0$ for all sufficiently large $k$ by decomposing $\mathcal{M}_{3k,4k}$ modulo a prime $p_0\in(\frac{8}{3}k,3k]$ into ten universal folded congruence-bucket types whose Schur complements are all invertible over $\F_{13}$. In \cref{sec:framing}, we construct explicit local $\Z_{(p)}$-framings across four prime zones and establish modulo-$p$ rank-collapse bounds via local Laurent principal-part cancellation. In \cref{sec:integration}, we compute the exact twelve-segment rational integrals, carry out the finite-grid running-maximum envelope and cross-scale averaging arguments, and complete the proof of \cref{thm:main}. Finally, \cref{sec:lean} outlines our accompanying zero-\texttt{sorry} Lean~4 formalization and provides the AI and computational resource disclosure.
+
+
+\section{Interval congruences and the unimodular single-channel kernel \texorpdfstring{$K_{3k,4k}^{\mathrm{mix}}$}{K\_{3k,4k}\^{}mix}}\label{sec:kernel}
+
+\subsection{Even and odd rational pole bases and partial-fraction decomposition}
+For every integer $u\ge 1$ and pole order $m\ge 1$, we define the basic even and odd rational functions in $\Q(t)$ by
+\begin{equation}\label{eq:EO_def}
+ E_{u,m}(t) \;:=\; \frac{1}{(t+u)^m} + \frac{(-1)^m}{(t-u)^m}, \qquad
+ O_{u,m}(t) \;:=\; \frac{1}{(t+u)^m} + \frac{(-1)^{m+1}}{(t-u)^m}.
+\end{equation}
+Direct substitution of $-t$ shows that $E_{u,m}(-t)=E_{u,m}(t)$ and $O_{u,m}(-t)=-O_{u,m}(t)$. Moreover, as $t\to\infty$, we have $E_{u,1}(t)=\frac{-2u}{t^2-u^2}=O(t^{-2})$, $O_{u,1}(t)=\frac{2t}{t^2-u^2}=O(t^{-1})$, and $E_{u,m}(t),O_{u,m}(t)=O(t^{-m})$ for $m\ge 2$. Consequently, every product $F(t)=E_{a,r}(t)O_{b,s}(t)$ ($a,b\ge 1$, $r,s\ge 1$) is an odd rational function satisfying $F(t)=O(t^{-3})$ as $t\to\infty$, with poles contained in $\{\pm a,\pm b\}\subset\Z\setminus\{0\}$.
+
+By uniqueness of partial-fraction decompositions in $\Q(t)$ combined with oddness $F(-t)=-F(t)$, every odd rational function $F(t)$ vanishing at infinity whose poles lie in $\Z\setminus\{0\}$ admits a unique finite expansion
+\begin{equation}\label{eq:odd_pf}
+ F(t) \;=\; \sum_{u\ge 1}\sum_{k_w\ge 1} c_{u,k_w}(F)\,O_{u,k_w}(t), \qquad c_{u,k_w}(F)\in\Q.
+\end{equation}
+Each coordinate functional $F\mapsto c_{u,k_w}(F)$ is $\Q$-linear and coincides with the coefficient of $(t+u)^{-k_w}$ in the Laurent series expansion of $F(t)$ at $t=-u$.
+
+\begin{lem}[Exact partial-fraction coefficients of $E_{a,r}O_{b,s}$]\label{lem:pf}
+Let $a,b\ge 1$ and $r,s\ge 1$ be integers. The coefficients $c_{u,k_w}(E_{a,r}O_{b,s})$ in \cref{eq:odd_pf} are given explicitly as follows:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Coincident poles ($a=b$):} $c_{u,k_w}(E_{a,r}O_{a,s})=0$ for all $u\neq a$. At $u=a$, the leading coefficient is $c_{a,r+s}(E_{a,r}O_{a,s})=1$, while for $1\le k_w\le\max(r,s)$,
+\begin{equation}\label{eq:pf_same}
+ c_{a,k_w}(E_{a,r}O_{a,s}) \;=\; \frac{\mathbf{1}_{k_w\le s}\binom{r+s-k_w-1}{s-k_w} - \mathbf{1}_{k_w\le r}\binom{r+s-k_w-1}{r-k_w}}{(2a)^{r+s-k_w}},
+\end{equation}
+and $c_{a,k_w}(E_{a,r}O_{a,s})=0$ whenever $\max(r,s)<k_w<r+s$ or $k_w>r+s$.
+\item \emph{Distinct poles ($a\neq b$):} $c_{u,k_w}(E_{a,r}O_{b,s})=0$ for all $u\notin\{a,b\}$.
+\begin{itemize}
+\item At $u=a$, we have $c_{a,k_w}(E_{a,r}O_{b,s})=0$ for $k_w>r$, while for $1\le k_w\le r$ (setting $j=r-k_w\ge 0$),
+\begin{equation}\label{eq:pf_diff_a}
+ c_{a,k_w}(E_{a,r}O_{b,s}) \;=\; \binom{s+j-1}{j}\left[\frac{(-1)^j}{(b-a)^{s+j}} - \frac{1}{(a+b)^{s+j}}\right].
+\end{equation}
+\item At $u=b$, we have $c_{b,k_w}(E_{a,r}O_{b,s})=0$ for $k_w>s$, while for $1\le k_w\le s$ (setting $j=s-k_w\ge 0$),
+\begin{equation}\label{eq:pf_diff_b}
+ c_{b,k_w}(E_{a,r}O_{b,s}) \;=\; \binom{r+j-1}{j}\left[\frac{(-1)^j}{(a-b)^{r+j}} + \frac{1}{(a+b)^{r+j}}\right].
+\end{equation}
+\end{itemize}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+We expand the product
+\[
+ E_{a,r}(t)O_{b,s}(t) \;=\; \left(\frac{1}{(t+a)^r}+\frac{(-1)^r}{(t-a)^r}\right)\left(\frac{1}{(t+b)^s}+\frac{(-1)^{s+1}}{(t-b)^s}\right)
+\]
+around each negative pole $t=-u$.
+
+When $a=b$, the only negative pole is $t=-a$. Setting $z=t+a$, the first product term is $z^{-(r+s)}$, giving $c_{a,r+s}=1$. Using $(t-a)^{-m}=(-2a+z)^{-m}=(-1)^m\sum_{j=0}^\infty\binom{m+j-1}{j}(2a)^{-(m+j)}z^j$, the cross term $z^{-r}\cdot(-1)^{s+1}(t-a)^{-s}$ contributes $(-1)^{2s+1}\binom{s+j-1}{j}(2a)^{-(s+j)}z^{j-r}$ for $0\le j\le r-1$; setting $k_w=r-j\in[1,r]$ yields $-\binom{r+s-k_w-1}{r-k_w}(2a)^{-(r+s-k_w)}$. Similarly, the cross term $(-1)^r(t-a)^{-r}\cdot z^{-s}$ contributes $(-1)^{2r}\binom{r+j-1}{j}(2a)^{-(r+j)}z^{j-s}$, which for $k_w=s-j\in[1,s]$ yields $+\binom{r+s-k_w-1}{s-k_w}(2a)^{-(r+s-k_w)}$. The fourth term $(-1)^{r+s+1}(t-a)^{-(r+s)}$ is holomorphic at $t=-a$. Combining these terms gives \cref{eq:pf_same}.
+
+When $a\neq b$, near $t=-a$ (with $z=t+a$) only $z^{-r}O_{b,s}(-a+z)$ is singular. Expanding
+\begin{align*}
+ (t+b)^{-s} &= \bigl((b-a)+z\bigr)^{-s} \;=\; \sum_{j=0}^\infty (-1)^j\binom{s+j-1}{j}(b-a)^{-(s+j)}z^j,\\
+ (-1)^{s+1}(t-b)^{-s} &= (-1)^{s+1}\bigl(-(a+b)+z\bigr)^{-s} \;=\; -\sum_{j=0}^\infty\binom{s+j-1}{j}(a+b)^{-(s+j)}z^j,
+\end{align*}
+multiplying by $z^{-r}$, and setting $j=r-k_w$ for $1\le k_w\le r$ gives \cref{eq:pf_diff_a}. Near $t=-b$ (with $z=t+b$), only $z^{-s}E_{a,r}(-b+z)$ is singular; expanding $(t+a)^{-r}=((a-b)+z)^{-r}$ and $(-1)^r(t-a)^{-r}=(-1)^r(-(a+b)+z)^{-r}=+\sum_{j=0}^\infty\binom{r+j-1}{j}(a+b)^{-(r+j)}z^j$ and setting $j=s-k_w$ for $1\le k_w\le s$ yields \cref{eq:pf_diff_b}.
+\end{proof}
+
+\subsection{Raabe--Faulhaber congruences and regularized telescoping on \texorpdfstring{$S_p$}{S\_p}}
+We define the total residue functionals $C_m$ ($m\ge 1$) and the single-interval $\{3,4\}$ rational sampling functional $\Lambda_{\{3,4\}}$ on the space of odd rational functions \cref{eq:odd_pf} by setting
+\begin{equation}\label{eq:Cm_def}
+ C_m(F) \;:=\; \sum_{u\ge 1} c_{u,m}(F) \;\in\; \Q
+\end{equation}
+and, on each basis element $O_{u,k_w}$ ($u\ge 1$, $k_w\ge 1$),
+\begin{equation}\label{eq:Lambda_def}
+ \Lambda_{\{3,4\}}(O_{u,k_w}) \;:=\; \sum_{\substack{i\in\Z\\ 0<|3i-1|<3u}}\left(\frac{3}{|3i-1|}\right)^{k_w} \;-\; \sum_{\substack{i\in\Z\\ 0<|4i-1|<4u}}\left(\frac{4}{|4i-1|}\right)^{k_w} \;\in\; \Q,
+\end{equation}
+extended by $\Q$-linearity via $\Lambda_{\{3,4\}}(F):=\sum_{u\ge 1}\sum_{k_w\ge 1}c_{u,k_w}(F)\,\Lambda_{\{3,4\}}(O_{u,k_w})$.
+
+For every prime $p\ge 7$, define the single-interval integer evaluation set and its inverse power sums
+\begin{equation}\label{eq:Sp_Hm_def}
+ S_p \;:=\; \left\{t\in\Z : \frac{p}{4} < t < \frac{p}{3}\right\}, \qquad
+ H_m(p) \;:=\; \sum_{t\in S_p} t^{-m} \;\in\; \Z_{(p)} \quad (m\ge 1),
+\end{equation}
+and denote the set of $B_{p-5}$-irregular primes by
+\begin{equation}\label{eq:W5_def}
+ W_5 \;:=\; \bigl\{p\text{ prime} : p\ge 7\text{ and } p\mid\num(B_{p-5})\bigr\}.
+\end{equation}
+
+\begin{lem}[Raabe--Faulhaber congruences and regularized telescoping on $S_p$]\label{lem:telescoping}
+Let $p\ge 7$ be any prime (so that $\gcd(p,12)=1$).
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Single-interval Bernoulli congruences:} In the local ring $\Z_{(p)}$, we have
+\begin{equation}\label{eq:Raabe_H3_H5}
+ H_3(p) \;\equiv\; 5\,B_{p-3} \pmod{p\Z_{(p)}}, \qquad
+ H_5(p) \;\equiv\; 75\,B_{p-5} \pmod{p\Z_{(p)}}.
+\end{equation}
+In particular, if $p\in W_5$, then $H_5(p)\equiv 0\pmod{p\Z_{(p)}}$.
+\item \emph{Regularized single-collision congruence for $1\le u<p/2$:} Let $1\le u<p/2$ and $1\le k_w\le 6$ be integers. Define the singular boundary contribution at $p$ by
+\begin{equation}\label{eq:Lambda_sing}
+ \Lambda_{\{3,4\}}^{\mathrm{sing},p}(O_{u,k_w}) \;:=\; \mathbf{1}_{3u>p}\left(\frac{3}{p}\right)^{k_w} \;-\; \mathbf{1}_{4u>p}\left(\frac{4}{p}\right)^{k_w}.
+\end{equation}
+Then the remaining part $\Lambda_{\{3,4\}}^{\mathrm{safe},p}(O_{u,k_w}):=\Lambda_{\{3,4\}}(O_{u,k_w})-\Lambda_{\{3,4\}}^{\mathrm{sing},p}(O_{u,k_w})$ lies in $\Z_{(p)}$ and satisfies
+\begin{equation}\label{eq:Lambda_safe_cong}
+ \Lambda_{\{3,4\}}^{\mathrm{safe},p}(O_{u,k_w}) \;\equiv\; \sum_{\substack{t\in S_p\\ t\neq u}} O_{u,k_w}(t) \;+\; \mathbf{1}_{u\in S_p}\frac{1}{(2u)^{k_w}} \;-\; \mathbf{1}_{2\nmid k_w}\cdot 2\,H_{k_w}(p) \pmod{p\Z_{(p)}}.
+\end{equation}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) Let $m\in\{3,5\}$ and set $2\ell:=p-m$. Since $p\ge 7$ is odd, $2\ell\ge 2$ is an even positive integer and $2\ell\le p-3<p-1$. By Fermat's little theorem, every $t\in S_p\subset\{1,\ldots,p-1\}$ satisfies $t^{-m}\equiv t^{p-1-m}=t^{2\ell-1}\pmod{p\Z_{(p)}}$. Writing $N_d:=\lfloor p/d\rfloor$ for $d\in\{3,4\}$, we have $p/3,p/4\notin\Z$ because $\gcd(p,12)=1$, so $S_p=\{N_4+1,\ldots,N_3\}$. By Faulhaber's Bernoulli polynomial formula,
+\[
+ \sum_{t=1}^{N} t^{2\ell-1} \;=\; \frac{B_{2\ell}(N+1)-B_{2\ell}(0)}{2\ell}, \qquad B_{2\ell}(X) \;=\; \sum_{j=0}^{2\ell}\binom{2\ell}{j} B_j\,X^{2\ell-j}.
+\]
+By the von Staudt--Clausen theorem, every prime $q$ dividing $\den(B_j)$ for $0\le j\le 2\ell\le p-3$ satisfies $q-1\le j\le p-3$, hence $q\le p-2<p$; thus $B_j\in\Z_{(p)}$ for all $0\le j\le 2\ell$. Moreover, $2\ell=p-m\equiv -m\in\Z_{(p)}^\times$ since $p\ge 7>m$.
+
+Write $p=d N_d+r_d$ with $r_d\in\{1,\ldots,d-1\}$, so that $N_d+1=\frac{p+(d-r_d)}{d}\equiv\frac{d-r_d}{d}\pmod{p\Z_{(p)}}$. Because $2\ell\ge 2$ is even, the Bernoulli polynomial satisfies the reflection symmetry $B_{2\ell}(1-X)=B_{2\ell}(X)$. For $d=3$, we have $r_3\in\{1,2\}$, so $\frac{3-r_3}{3}\in\{\frac{2}{3},\frac{1}{3}\}$ and therefore $B_{2\ell}(N_3+1)\equiv B_{2\ell}(\frac{1}{3})\pmod{p\Z_{(p)}}$ in both cases. For $d=4$, we have $r_4\in\{1,3\}$, so $\frac{4-r_4}{4}\in\{\frac{3}{4},\frac{1}{4}\}$ and likewise $B_{2\ell}(N_4+1)\equiv B_{2\ell}(\frac{1}{4})\pmod{p\Z_{(p)}}$. By Raabe's multiplication identity $B_{2\ell}(dX)=d^{2\ell-1}\sum_{c=0}^{d-1}B_{2\ell}(X+c/d)$ evaluated at $X=0$:
+\begin{itemize}
+\item for $d=3$, $B_{2\ell}(0)=3^{2\ell-1}\bigl(B_{2\ell}(0)+2B_{2\ell}(\frac{1}{3})\bigr)$ gives $B_{2\ell}(\frac{1}{3})=\frac{3^{1-2\ell}-1}{2}B_{2\ell}\equiv\frac{3^m-1}{2}B_{p-m}\pmod{p\Z_{(p)}}$, since $3^{1-(p-m)}=3^{m-(p-1)}\equiv 3^m\pmod p$;
+\item for $d=2$ and $d=4$, $B_{2\ell}(\frac{1}{2})=(2^{1-2\ell}-1)B_{2\ell}$ and $B_{2\ell}(0)=4^{2\ell-1}\bigl(B_{2\ell}(0)+B_{2\ell}(\frac{1}{2})+2B_{2\ell}(\frac{1}{4})\bigr)$ give $B_{2\ell}(\frac{1}{4})=\frac{4^{1-2\ell}-2^{1-2\ell}}{2}B_{2\ell}\equiv\frac{4^m-2^m}{2}B_{p-m}\pmod{p\Z_{(p)}}$.
+\end{itemize}
+Subtracting at $d=3$ and $d=4$ yields
+\[
+ H_m(p) \;\equiv\; \frac{B_{2\ell}(\frac{1}{3})-B_{2\ell}(\frac{1}{4})}{-m} \;\equiv\; \frac{(4^m-2^m)-(3^m-1)}{2m}\,B_{p-m} \pmod{p\Z_{(p)}}.
+\]
+For $m=3$, $\frac{(64-8)-(27-1)}{6}=5$; for $m=5$, $\frac{(1024-32)-(243-1)}{10}=75$, proving \cref{eq:Raabe_H3_H5}. Since $B_{p-5}\in\Z_{(p)}$, $p\in W_5$ implies $B_{p-5}\in p\Z_{(p)}$ and hence $H_5(p)\equiv 0\pmod{p\Z_{(p)}}$.
+
+(2) Let $1\le u<p/2$. Then $3u<\frac{3}{2}p<2p$ and $4u<2p$. In \cref{eq:Lambda_def}, a denominator $|3i-1|<3u<2p$ is divisible by $p$ if and only if $|3i-1|=p$ (which occurs for a unique $i\in\Z$ precisely when $3u>p$, because $p\equiv\pm 1\pmod 3$ ensures that exactly one of $+p$ or $-p$ is congruent to $-1\pmod 3$). Similarly, an odd denominator $|4i-1|<4u<2p$ is divisible by $p$ if and only if $|4i-1|=p$ (occurring for a unique $i\in\Z$ precisely when $4u>p$). Removing these at most two terms leaves $\Lambda_{\{3,4\}}^{\mathrm{safe},p}(O_{u,k_w})\in\Z_{(p)}$.
+
+On the evaluation side, for any $t\in S_p$, we have $0<t+u<\frac{p}{3}+\frac{p}{2}=\frac{5}{6}p<p$, so $p\nmid(t+u)$, whereas $-\frac{p}{4}<t-u<\frac{p}{3}$ is divisible by $p$ if and only if $t=u$ (which occurs precisely when $u\in S_p$ and $t=u$). Note crucially that at a collision point $t=u\in S_p$, only the second half-term $(-1)^{k_w+1}(t-u)^{-k_w}$ of $O_{u,k_w}(t)$ is singular and omitted, while the regular first half-term $(t+u)^{-k_w}=(2u)^{-k_w}\in\Z_{(p)}$ remains present. Thus the regularized sum on the right-hand side of \cref{eq:Lambda_safe_cong} equals
+\[
+ \mathcal{S}_{\mathrm{reg}}(u,k_w) \;:=\; \sum_{\substack{t\in S_p\\ t\neq u}} O_{u,k_w}(t) + \mathbf{1}_{u\in S_p}\frac{1}{(2u)^{k_w}}
+ \;=\; \sum_{t\in S_p}\frac{1}{(t+u)^{k_w}} + (-1)^{k_w+1}\sum_{\substack{t\in S_p\\ t\neq u}}\frac{1}{(t-u)^{k_w}}.
+\]
+Re-indexing $j=t+u$ in the first sum and $j=t-u$ ($j\neq 0$) in the second sum, and comparing both ranges against $S_p=\{N_4+1,\ldots,N_3\}$ (observing that $j=t+u<p$ never hits $p$ and $0\notin S_p$):
+\begin{itemize}
+\item if $k_w$ is even, $(-1)^{k_w+1}=-1$, so the interior overlap cancels identically and
+\[
+ \mathcal{S}_{\mathrm{reg}}(u,k_w) \;=\; \sum_{\substack{|j-p/3|<u\\ j\neq 0}} j^{-k_w} \;-\; \sum_{\substack{|j-p/4|<u\\ j\neq 0}} j^{-k_w};
+\]
+\item if $k_w$ is odd, $(-1)^{k_w+1}=+1$, so comparing each shifted sum against $\sum_{t\in S_p}t^{-k_w}=H_{k_w}(p)$ gives
+\[
+ \mathcal{S}_{\mathrm{reg}}(u,k_w) \;=\; 2\,H_{k_w}(p) + \sum_{d\in\{3,4\}}\operatorname{sgn}_d\Biggl(\sum_{\frac{p}{d}<j<\frac{p}{d}+u} j^{-k_w} \;-\; \sum_{\substack{\frac{p}{d}-u<j<\frac{p}{d}\\ j\neq 0}} j^{-k_w}\Biggr),
+\]
+where $\operatorname{sgn}_3=+1$ and $\operatorname{sgn}_4=-1$.
+\end{itemize}
+
+For each $d\in\{3,4\}$, write $p=d q_d+\varepsilon_d$ with $\varepsilon_d\in\{+1,-1\}$ (possible since $\gcd(p,12)=1$). Setting $i:=\varepsilon_d(j-q_d)$ gives $d j-p=\varepsilon_d(d i-1)$, establishing a bijection between integers $j$ satisfying $0<|j-p/d|<u$ and integers $i$ satisfying $0<|d i-1|<d u$. Under this bijection, the excluded index $j=0$ (note $j=p$ never satisfies $|j-p/d|<u<p/2$) corresponds precisely to $|d i-1|=p$, i.e., the singular part \cref{eq:Lambda_sing}. For every remaining index $j\neq 0$, we have $p\nmid|d i-1|$, and:
+\begin{itemize}
+\item when $j>p/d$, $d j=p+|d i-1|\equiv +|d i-1|\pmod p$, so $j^{-k_w}\equiv +\bigl(\frac{d}{|d i-1|}\bigr)^{k_w}\pmod{p\Z_{(p)}}$;
+\item when $j<p/d$, $d j=p-|d i-1|\equiv -|d i-1|\pmod p$, so $j^{-k_w}\equiv (-1)^{k_w}\bigl(\frac{d}{|d i-1|}\bigr)^{k_w}\pmod{p\Z_{(p)}}$.
+\end{itemize}
+For both even $k_w$ (where $+(-1)^{k_w}=+1$) and odd $k_w$ (where $-(-1)^{k_w}=+1$), the two half-intervals around $p/d$ combine identically modulo $p\Z_{(p)}$ into $\Lambda_{\{3,4\}}^{\mathrm{safe},p}(O_{u,k_w})$, establishing \cref{eq:Lambda_safe_cong}.
+\end{proof}
+
+\subsection{The unimodular single-channel kernel \texorpdfstring{$K_{3k,4k}^{\mathrm{mix}}$}{K\_{3k,4k}\^{}mix} and its archimedean bound}
+
+\begin{defn}[The $3:4$ single-channel mixed kernel $K_{3k,4k}^{\mathrm{mix}}$]\label{defn:kernel}
+For each integer $k\ge 1$, set $m_1:=3k$ (core poles), $m_2:=4k$ (total poles), and $n:=m_1+m_2=7k$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item Define the $n$-tuple of odd column basis functions $\mathcal{V}=(V_1,\ldots,V_n)$ by
+\begin{equation}\label{eq:V_basis}
+ \mathcal{V} \;:=\; \bigl(O_{1,1},\,O_{1,2},\,\ldots,\,O_{m_1,1},\,O_{m_1,2},\;O_{m_1+1,1},\,\ldots,\,O_{m_2,1}\bigr).
+\end{equation}
+\item Define the $n$-tuple of low-order auxiliary even functions $\mathcal{L}=(L_1,\ldots,L_n)$ and the $n$-tuple of raw primary even functions $\mathcal{R}_{\mathrm{raw}}=(U_1^{\mathrm{raw}},\ldots,U_n^{\mathrm{raw}})$ by
+\begin{align}
+ \mathcal{L} &\;:=\; \bigl(E_{1,1},\,E_{1,2},\,\ldots,\,E_{m_1,1},\,E_{m_1,2},\;E_{m_1+1,2},\,\ldots,\,E_{m_2,2}\bigr), \label{eq:L_basis}\\
+ \mathcal{R}_{\mathrm{raw}} &\;:=\; \bigl(E_{1,3},\,E_{1,4},\,\ldots,\,E_{m_1,3},\,E_{m_1,4},\;E_{m_1+1,1},\,\ldots,\,E_{m_2,1}\bigr), \label{eq:R_basis}
+\end{align}
+and let $\mathcal{U}_{\mathrm{all}}:=\mathcal{L}\sqcup\mathcal{R}_{\mathrm{raw}}$ denote their ordered concatenation of size $2n=14k$ (containing the complete order prefix $\{E_{a,1},E_{a,2},E_{a,3},E_{a,4}\}$ at each core pole $1\le a\le m_1$ and $\{E_{c,1},E_{c,2}\}$ at each outer pole $m_1<c\le m_2$).
+\item Define the $n$-tuple of $C_3$-annihilated mixed even row functions $\mathcal{U}^{\mathrm{mix}}=(U_1^{\mathrm{mix}},\ldots,U_n^{\mathrm{mix}})$ by setting, for $1\le a\le m_1$ and $r\in\{3,4\}$,
+\begin{equation}\label{eq:U_mix_core}
+ U_{a,r}^{\mathrm{mix}}(t) := E_{a,r}(t) - \sum_{b=1}^{m_1}\Bigl[C_3(E_{a,r}O_{b,2})E_{b,1}(t) + C_3(E_{a,r}O_{b,1})E_{b,2}(t)\Bigr] - \sum_{c=m_1+1}^{m_2} C_3(E_{a,r}O_{c,1})E_{c,2}(t),
+\end{equation}
+and for $m_1<c\le m_2$,
+\begin{equation}\label{eq:U_mix_out}
+ U_{c,1}^{\mathrm{mix}}(t) \;:=\; E_{c,1}(t).
+\end{equation}
+\item Define the single-channel rational matrix $K_{3k,4k}^{\mathrm{mix}}\in\Q^{n\times n}$ by
+\begin{equation}\label{eq:K_mix_def}
+ \bigl(K_{3k,4k}^{\mathrm{mix}}\bigr)_{i,j} \;:=\; \Lambda_{\{3,4\}}\!\bigl(U_i^{\mathrm{mix}}(t)\,V_j(t)\bigr) \qquad (1\le i,j\le n).
+\end{equation}
+\end{enumerate}
+\end{defn}
+
+\begin{lem}[Unimodular involution property and $2n\times 2n$ block equivalence]\label{lem:unimodular}
+For every integer $k\ge 1$ ($m_1=3k$, $m_2=4k$, $n=7k$):
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item The third-order total residue matrix $J_3:=M_{C_3}^{(\mathcal{L}\times\mathcal{V})}=\bigl(C_3(L_i V_j)\bigr)_{1\le i,j\le n}$ is an exact integer permutation involution:
+\begin{equation}\label{eq:J3_involution}
+ J_3 \;=\; \left(I_{m_1}\otimes\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}\right)\oplus I_{m_2-m_1} \;\in\; \GL_n(\Z), \qquad
+ J_3^2 = I_n, \quad \det J_3 = (-1)^{m_1}.
+\end{equation}
+\item For all $1\le i,j\le n$, the product $U_i^{\mathrm{mix}}(t)V_j(t)$ satisfies
+\begin{equation}\label{eq:Cm_vanishing}
+ C_1\bigl(U_i^{\mathrm{mix}}V_j\bigr) \;=\; 0, \qquad
+ C_3\bigl(U_i^{\mathrm{mix}}V_j\bigr) \;=\; 0, \qquad
+ C_{2\ell+1}\bigl(U_i^{\mathrm{mix}}V_j\bigr) \;=\; 0 \quad (\forall\,\ell\ge 3).
+\end{equation}
+\item Define the expanded $2n\times 2n$ rational block pairing matrix $\mathcal{M}_{3k,4k}\in\Q^{(2n)\times(2n)}$ on $\mathcal{U}_{\mathrm{all}}\times(\mathcal{V}\oplus\mathcal{V})$ by
+\begin{equation}\label{eq:M_block_def}
+ \mathcal{M}_{3k,4k} \;:=\; \begin{pmatrix} M_{C_3}^{(\mathcal{L}\times\mathcal{V})} & \Lambda_{\{3,4\}}(\mathcal{L}\times\mathcal{V}) \\[3pt] M_{C_3}^{(\mathcal{R}_{\mathrm{raw}}\times\mathcal{V})} & \Lambda_{\{3,4\}}(\mathcal{R}_{\mathrm{raw}}\times\mathcal{V}) \end{pmatrix}
+ \;=\; \begin{pmatrix} J_3 & K_{\mathrm{low}} \\ M_{C_3}^{(\mathrm{raw})} & K_{\mathrm{raw}} \end{pmatrix}.
+\end{equation}
+Then
+\begin{equation}\label{eq:det_equiv}
+ \det K_{3k,4k}^{\mathrm{mix}} \;=\; (-1)^{m_1}\det\mathcal{M}_{3k,4k}.
+\end{equation}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) Let $L_i=E_{u,r_0}\in\mathcal{L}$ ($r_0\in\{1,2\}$) and $V_j=O_{v,s}\in\mathcal{V}$ ($s\in\{1,2\}$). If $u\neq v$, \cref{lem:pf}(2) shows that all partial-fraction terms have order at most $\max(r_0,s)\le 2<3$, so $C_3(E_{u,r_0}O_{v,s})=0$. If $u=v\le m_1$, then $(r_0,s)\in\{1,2\}^2$: for $(1,1)$, $r_0+s=2<3$ gives $C_3=0$; for $(1,2)$ and $(2,1)$, $r_0+s=3$ gives $C_3=c_{u,3}=1$ by \cref{lem:pf}(1); and for $(2,2)$, $r_0+s=4$ with $k_w=3>\max(2,2)$ also gives $c_{u,3}=0$ by \cref{lem:pf}(1). If $m_1<u=v\le m_2$, then $(r_0,s)=(2,1)$ gives $r_0+s=3$ and $C_3=1$. This yields \cref{eq:J3_involution}.
+
+(2) Since $F(t)=U_i^{\mathrm{mix}}(t)V_j(t)=O(t^{-3})$ as $t\to\infty$ and $\lim_{t\to\infty}t\,O_{u,k_w}(t)=2\cdot\mathbf{1}_{k_w=1}$, multiplying \cref{eq:odd_pf} by $t$ and letting $t\to\infty$ gives $0=2\,C_1(F)$, so $C_1(F)=0$. Since the pole orders in $\mathcal{U}^{\mathrm{mix}}$ are at most $4$ and those in $\mathcal{V}$ are at most $2$, all partial-fraction orders satisfy $k_w\le 6$, so $C_{2\ell+1}(F)=0$ for all $\ell\ge 3$. For $C_3$, observe that on outer rows $m_1<c\le m_2$, $E_{c,1}O_{v,s}$ has maximum pole order $2$ (for $v=c$, $s=1$ gives $1+1=2$; for $v\neq c$, $\max(1,s)\le 2$), so $C_3(E_{c,1}V_j)=0$, meaning the outer rows of $M_{C_3}^{(\mathrm{raw})}$ vanish identically. Thus \cref{eq:U_mix_core,eq:U_mix_out} read in matrix form as $\mathcal{U}^{\mathrm{mix}}=\mathcal{R}_{\mathrm{raw}}-M_{C_3}^{(\mathrm{raw})}J_3\mathcal{L}$, whence
+\[
+ M_{C_3}^{(\mathcal{U}^{\mathrm{mix}}\times\mathcal{V})} \;=\; M_{C_3}^{(\mathrm{raw})} - M_{C_3}^{(\mathrm{raw})}J_3 M_{C_3}^{(\mathcal{L}\times\mathcal{V})} \;=\; M_{C_3}^{(\mathrm{raw})}(I_n-J_3^2) \;=\; 0.
+\]
+
+(3) Left-multiplying $\mathcal{M}_{3k,4k}$ in \cref{eq:M_block_def} by the unitriangular block matrix $\begin{psmallmatrix}I_n & 0\\ -M_{C_3}^{(\mathrm{raw})}J_3 & I_n\end{psmallmatrix}$ (which has determinant $1$) transforms $\mathcal{M}_{3k,4k}$ into $\begin{psmallmatrix}J_3 & K_{\mathrm{low}}\\ 0 & K_{\mathrm{raw}}-M_{C_3}^{(\mathrm{raw})}J_3 K_{\mathrm{low}}\end{psmallmatrix}=\begin{psmallmatrix}J_3 & K_{\mathrm{low}}\\ 0 & K_{3k,4k}^{\mathrm{mix}}\end{psmallmatrix}$. Taking determinants and using $\det J_3=(-1)^{m_1}$ yields \cref{eq:det_equiv}.
+\end{proof}
+
+\begin{lem}[Archimedean Hadamard upper bound]\label{lem:hadamard}
+There exists an absolute constant $C_{\mathrm{arch}}>0$ such that for all integers $k\ge 1$ ($n=7k$) and all $1\le i,j\le n$, we have $\bigl|(K_{3k,4k}^{\mathrm{mix}})_{i,j}\bigr|_\infty \le C_{\mathrm{arch}}\,n\log(n+2)$. Consequently,
+\begin{equation}\label{eq:arch_bound}
+ \log\bigl|\det K_{3k,4k}^{\mathrm{mix}}\bigr|_\infty \;\le\; \frac{3}{2}n\log n + O\bigl(n\log\log(n+3)\bigr) \;=\; O(k\log k) \;=\; o(k^2) \qquad (k\to\infty).
+\end{equation}
+\end{lem}
+\begin{proof}
+For every $1\le u\le m_2=4k$ and $d\in\{3,4\}$, when $k_w=1$ we have $\sum_{0<|di-1|<du}\frac{d}{|di-1|}\le 2d\bigl(1+\sum_{m=1}^{du}\frac{1}{m}\bigr)=O(\log(n+2))$, while for $2\le k_w\le 6$ we have $\sum_{0<|di-1|<du}\bigl(\frac{d}{|di-1|}\bigr)^{k_w}<2\cdot 4^6\sum_{m=1}^\infty m^{-2}=O(1)$. Hence $|\Lambda_{\{3,4\}}(O_{u,k_w})|_\infty\le C_0'\log(n+2)$ for all $1\le u\le m_2$ and $1\le k_w\le 6$. By \cref{lem:pf}, for all $1\le a,b\le m_2$, $1\le r\le 4$, and $1\le s\le 2$, the non-zero pole differences satisfy $|a-b|\ge 1$, $a+b\ge 3$, and $2a\ge 2$, so $\sum_{u,k_w}|c_{u,k_w}(E_{a,r}O_{b,s})|_\infty\le 64$ and $|C_3(E_{a,r}O_{b,s})|_\infty\le 16$. In \cref{eq:U_mix_core}, each mixed row is a linear combination of one raw row and at most $n$ auxiliary rows with coefficients bounded by $16$ in absolute value, so $\bigl|(K_{3k,4k}^{\mathrm{mix}})_{i,j}\bigr|_\infty\le(1+16n)\cdot 64\,C_0'\log(n+2)\le C_{\mathrm{arch}}\,n\log(n+2)$. Applying Hadamard's determinant inequality $|\det K|_\infty\le\prod_{i=1}^n\|K_{i,\cdot}\|_2\le\bigl(\sqrt{n}\,C_{\mathrm{arch}}\,n\log(n+2)\bigr)^n$ and taking logarithms gives \cref{eq:arch_bound}.
+\end{proof}
+
+
+\section{Unconditional non-singularity via folded congruence buckets modulo \texorpdfstring{$p_0$}{p\_0} and \texorpdfstring{$\F_{13}$}{F\_13}}\label{sec:nonsingularity}
+
+In this section we prove unconditionally---without any assumption on $W_5$---that $\det_{\Q}K_{3k,4k}^{\mathrm{mix}}\neq 0$ for all sufficiently large $k$, by evaluating a diagonally scaled version of $\mathcal{M}_{3k,4k}$ modulo a prime $p_0\in(\frac{8}{3}k,3k]$.
+
+\begin{lem}[Diagonal saturation framing and folded congruence-bucket decoupling]\label{lem:bucket_decouple}
+Let $k\ge 2$ be an integer ($m_1=3k$, $m_2=4k$, $n=7k$) and let $p_0\ge 5$ be a prime satisfying $p_0^2>16k$. On the $2n\times 2n$ block matrix $\mathcal{M}_{3k,4k}$ of \cref{eq:M_block_def}, define diagonal scaling matrices indexed by $(u,\rho)\in\mathcal{U}_{\mathrm{all}}$ on rows and $(v,s)\in\mathcal{V}_{\mathrm{left}}\oplus\mathcal{V}_{\mathrm{right}}$ on columns via
+\begin{equation}\label{eq:diag_p0}
+ D_{\mathrm{row}}(p_0) \;:=\; \diag_{(u,\rho)\in\mathcal{U}_{\mathrm{all}}}\!\bigl(p_0^{\rho-1}\bigr), \qquad
+ D_{\mathrm{col}}(p_0) \;:=\; \diag_{(v,s)\in\mathcal{V}_{\mathrm{left}}}\!\bigl(p_0^{s-2}\bigr)\,\oplus\,\diag_{(v,s)\in\mathcal{V}_{\mathrm{right}}}\!\bigl(p_0^{s+1}\bigr),
+\end{equation}
+and set $\widetilde{\mathcal{M}}^{(p_0)}:=D_{\mathrm{row}}(p_0)\,\mathcal{M}_{3k,4k}\,D_{\mathrm{col}}(p_0)$. Then:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Total scaling exponent:} $v_{p_0}(\det D_{\mathrm{row}}(p_0))+v_{p_0}(\det D_{\mathrm{col}}(p_0)) = 10 m_1 + 2(m_2-m_1) = 32k$.
+\item \emph{Local integrality:} $\widetilde{\mathcal{M}}^{(p_0)}\in M_{2n}(\Z_{(p_0)})$.
+\item \emph{Folded bucket block-diagonalization modulo $p_0$:} For each $\alpha\in\{0,1,\ldots,\frac{p_0-1}{2}\}$, define the folded congruence bucket
+\begin{equation}\label{eq:bucket_def}
+ \mathcal{B}_\alpha \;:=\; \bigl\{u\in\{1,2,\ldots,4k\} : u\equiv \alpha\pmod{p_0}\text{ or }u\equiv -\alpha\pmod{p_0}\bigr\}.
+\end{equation}
+Whenever $u\in\mathcal{B}_\alpha$ and $v\in\mathcal{B}_\beta$ with $\alpha\neq\beta$, every entry of $\widetilde{\mathcal{M}}^{(p_0)}$ in a row of pole $u$ and a column of pole $v$ belongs to $p_0\Z_{(p_0)}$. Consequently, permuting rows and columns simultaneously so as to group indices by $\mathcal{B}_\alpha$ yields
+\begin{equation}\label{eq:det_buckets}
+ \det\bigl(\widetilde{\mathcal{M}}^{(p_0)}\bmod p_0\bigr) \;=\; \prod_{\alpha=0}^{(p_0-1)/2} \det\bigl(\overline{B}_\alpha\bigr) \;\in\; \F_{p_0},
+\end{equation}
+where $\overline{B}_\alpha$ is the principal submatrix of $\widetilde{\mathcal{M}}^{(p_0)}\bmod p_0$ supported on the rows and columns with poles in $\mathcal{B}_\alpha$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) Summing the exponents in \cref{eq:diag_p0} over core and outer indices gives: $(0+1)m_1+1(m_2-m_1)=m_2$ on $\mathcal{L}$-rows; $(2+3)m_1+0(m_2-m_1)=5m_1$ on $\mathcal{R}_{\mathrm{raw}}$-rows; $(-1+0)m_1+(-1)(m_2-m_1)=-m_2$ on $\mathcal{V}_{\mathrm{left}}$-columns; and $(2+3)m_1+2(m_2-m_1)=3m_1+2m_2$ on $\mathcal{V}_{\mathrm{right}}$-columns. Their total is $8m_1+2m_2=10m_1+2(m_2-m_1)=32k$.
+
+(2) Since $p_0\ge 5$ and $4m_2=16k<p_0^2$, no positive integer $<16k$ is divisible by $p_0^2$. Hence in \cref{eq:Lambda_def}, every denominator $|di-1|<16k$ has $v_{p_0}(|di-1|)\le 1$, so $v_{p_0}(\Lambda_{\{3,4\}}(O_{w,k_w}))\ge -k_w$ for all $1\le w\le 4k$ and $1\le k_w\le 6$. Likewise, in \cref{lem:pf}, every non-zero denominator factor $|u\pm v|\le 8k<p_0^2$ or $2u\le 8k<p_0^2$ satisfies $v_{p_0}\le 1$, so $v_{p_0}(c_{w,k_w}(E_{u,\rho}O_{v,s}))\ge -(\rho+s-k_w)$.
+\begin{itemize}
+\item On the left half-block ($C_3$ columns, total scaling exponent $(\rho-1)+(s-2)=\rho+s-3$): in the upper-left block $J_3$, by \cref{lem:unimodular}(1) non-zero entries (all equal to $1$) occur exclusively where $u=v$ and $\rho+s=3$, which receive exponent $3-3=0$ and remain $1\in\Z_{(p_0)}$; in the lower-left block $M_{C_3}^{(\mathrm{raw})}$, outer rows ($\rho=1$) are identically $0$, while core rows ($\rho\in\{3,4\}$) satisfy $v_{p_0}(C_3(E_{u,\rho}O_{v,s}))\ge -(\rho+s-3)$, becoming $\Z_{(p_0)}$-integral after multiplication by $p_0^{\rho+s-3}$.
+\item On the right half-block ($\Lambda_{\{3,4\}}$ columns, total scaling exponent $(\rho-1)+(s+1)=\rho+s$): every partial-fraction contribution satisfies $v_{p_0}\bigl(c_{w,k_w}(E_{u,\rho}O_{v,s})\Lambda_{\{3,4\}}(O_{w,k_w})\bigr)\ge -(\rho+s-k_w)-k_w=-(\rho+s)$, becoming $\Z_{(p_0)}$-integral after multiplication by $p_0^{\rho+s}$.
+\end{itemize}
+
+(3) Suppose $u\in\mathcal{B}_\alpha$ and $v\in\mathcal{B}_\beta$ with $\alpha\neq\beta$. Then $u\neq v$ and $p_0\nmid(u^2-v^2)$, so every coefficient $c_{w,k_w}(E_{u,\rho}O_{v,s})$ has $p_0$-adic valuation at least $0$. Moreover, by \cref{lem:pf}(2), $c_{w,k_w}(E_{u,\rho}O_{v,s})=0$ whenever $k_w>\max(\rho,s)$, and since $\rho,s\ge 1$, we have $\max(\rho,s)\le\rho+s-1$. On the left half-block, $C_3(E_{u,\rho}O_{v,s})=0$ for $\rho\le 2$ (as $u\neq v$), whereas for $\rho\in\{3,4\}$ we have $\rho+s-3\ge 3+1-3=1$, so $p_0^{\rho+s-3}C_3(E_{u,\rho}O_{v,s})\in p_0\Z_{(p_0)}$. On the right half-block, each term satisfies $v_{p_0}\bigl(p_0^{\rho+s}c_{w,k_w}\Lambda_{\{3,4\}}(O_{w,k_w})\bigr)\ge(\rho+s)-k_w\ge(\rho+s)-(\rho+s-1)=1$, hence lies in $p_0\Z_{(p_0)}$. Because applying the identical bucket-grouping permutation to rows and columns introduces equal determinant signs $(-1)^\sigma\cdot(-1)^\sigma=+1$, \cref{eq:det_buckets} follows.
+\end{proof}
+
+\begin{lem}[Ten universal bucket configurations in {$(\frac{8}{3}k,3k]$} and invertibility over $\F_{13}$]\label{lem:ten_buckets}
+Let $k\ge 6$ be an integer and let $p_0$ be a prime satisfying $\frac{8}{3}k < p_0 \le 3k$ (so $p_0\ge 17$, $p_0^2>6p_0>16k$, $m_1=3k\ge p_0$, and $m_2=4k<\frac{3}{2}p_0$). Then for every $\alpha\in\{0,1,\ldots,\frac{p_0-1}{2}\}$, the modulo-$p_0$ bucket matrix $\overline{B}_\alpha\in M_{2d_\tau}(\F_{p_0})$ is the modulo-$p_0$ reduction of one of \emph{ten universal constant rational matrices} $B_\tau\in M_{2d_\tau}(\Q)$ ($\tau\in\{\tau_0,\ldots,\tau_9\}$, $d_\tau\in\{2,4,5,6\}$) independent of $(k,p_0,\alpha)$, whose entries have denominators divisible only by primes in $\{2,3,5\}$. Furthermore, writing $B_\tau=\begin{psmallmatrix}J_{3,\tau} & K_{\mathrm{low},\tau}\\ M_{C_3,\tau}^{(\mathrm{raw})} & K_{\mathrm{raw},\tau}\end{psmallmatrix}$ where $J_{3,\tau}^2=I_{d_\tau}$, we have $\det B_\tau=\pm\det S_\tau$, and all ten Schur complements $S_\tau:=K_{\mathrm{raw},\tau}-M_{C_3,\tau}^{(\mathrm{raw})}J_{3,\tau}K_{\mathrm{low},\tau}\in M_{d_\tau}(\Q)$ have non-zero determinants modulo $13$ as listed in \cref{tab:schur_mod13}. In particular, $\det_{\Q}B_\tau=\pm\det_{\Q}S_\tau\neq 0$ for all $\tau\in\{\tau_0,\ldots,\tau_9\}$.
+\end{lem}
+\begin{proof}
+Since $p_0\le 3k=m_1$ and $m_2=4k<\frac{3}{2}p_0$, we classify all buckets $\mathcal{B}_\alpha$ explicitly:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\item \emph{Case $\alpha=0$ (type $\tau_0$, $d_{\tau_0}=2$):} The only multiple of $p_0$ in $\{1,\ldots,4k\}$ is $u_1=p_0\le m_1$ (a core pole \texttt{C}). In \cref{eq:Lambda_def}, the multiples of $p_0$ in $0<|3i-1|<3p_0$ coprime to $3$ are $m p_0$ for $m\in\mathcal{C}_3=\{1,2\}$, and the odd multiples of $p_0$ in $0<|4i-1|<4p_0$ are $m p_0$ for $m\in\mathcal{C}_4=\{1,3\}$. Since $\gcd(p_0,12)=1$, for each such $m$ and $d\in\{3,4\}$ exactly one of $\pm m p_0$ is congruent to $-1\pmod d$, so $\lim_{p_0}p_0^{k_w}\Lambda_{\{3,4\}}(O_{p_0,k_w})\equiv\mu(u_1,k_w):=\sum_{m\in\mathcal{C}_3}(3/m)^{k_w}-\sum_{m\in\mathcal{C}_4}(4/m)^{k_w}\pmod{p_0}$. In \cref{eq:pf_same}, $(2u_1)^{-(r+s-k_w)}=(2p_0)^{-(r+s-k_w)}$ leaves the constant factor $2^{-(r+s-k_w)}$ after cancelling $p_0^{r+s-k_w}$.
+
+\item \emph{Case $1\le\alpha\le\frac{p_0-1}{2}$ (types $\tau_1,\ldots,\tau_9$):} Because $2p_0-\alpha>\frac{3}{2}p_0>4k=m_2$, $\mathcal{B}_\alpha$ contains $u_1=\alpha\in(0,\frac{p_0}{2})$ (always core \texttt{C} since $\alpha<p_0\le m_1$), $u_2=p_0-\alpha\in(\frac{p_0}{2},p_0)$ (always core \texttt{C}), and at most $u_3=p_0+\alpha\in(p_0,\frac{3}{2}p_0)$, which has three possible states: absent ($u_3>4k$, $d_\tau=4$), outer \texttt{O} ($3k<u_3\le 4k$, $d_\tau=5$), or core \texttt{C} ($u_3\le 3k$, $d_\tau=6$). Since $p_0\nmid 2\alpha$, all subleading coincident-pole terms \cref{eq:pf_same} have $p_0\nmid 2u_\ell$ and vanish modulo $p_0$ after scaling, leaving only $c_{u_\ell,r+s}=1$. For distinct poles $a=u_{\ell_1}\neq b=u_{\ell_2}$ in \cref{eq:pf_diff_a,eq:pf_diff_b}, only the denominator divisible by $p_0$ survives modulo $p_0$: for $\{\ell_1,\ell_2\}=\{1,3\}$ only the difference term $(u_3-u_1=+p_0)$ survives with factor $(\pm 1)^{-(r+s-k_w)}$; for $\{\ell_1,\ell_2\}=\{1,2\}$ only the sum term $(u_1+u_2=+p_0)$ survives with factor $1$; and for $\{\ell_1,\ell_2\}=\{2,3\}$ only the sum term $(u_2+u_3=+2p_0)$ survives with factor $2^{-(r+s-k_w)}$. Finally, the collision multiplier sets $(\mathcal{C}_4(u_\ell),\mathcal{C}_3(u_\ell))$ specifying $\mu(u_\ell,k_w)=\sum_{m\in\mathcal{C}_3}(3/m)^{k_w}-\sum_{m\in\mathcal{C}_4}(4/m)^{k_w}$ (with $m\in\{1,3,5\}$ for $d=4$ and $m\in\{1,2,4\}$ for $d=3$, so all denominators divide $2^a 3^b 5^c$) depend solely on which of the three subintervals $\alpha/p_0$ lies in:
+\begin{itemize}
+\item \textbf{A1} ($0<\frac{\alpha}{p_0}<\frac{1}{4}$, types $\tau_1,\tau_2,\tau_3$): $u_1\mapsto(\varnothing,\varnothing)$, $u_2\mapsto(\{1,3\},\{1,2\})$, $u_3\mapsto(\{1,3\},\{1,2\})$;
+\item \textbf{A2} ($\frac{1}{4}<\frac{\alpha}{p_0}<\frac{1}{3}$, types $\tau_4,\tau_5,\tau_6$): $u_1\mapsto(\{1\},\varnothing)$, $u_2\mapsto(\{1\},\{1,2\})$, $u_3\mapsto(\{1,3,5\},\{1,2\})$;
+\item \textbf{A3} ($\frac{1}{3}<\frac{\alpha}{p_0}<\frac{1}{2}$, types $\tau_7,\tau_8,\tau_9$): $u_1\mapsto(\{1\},\{1\})$, $u_2\mapsto(\{1\},\{1\})$, $u_3\mapsto(\{1,3,5\},\{1,2,4\})$.
+\end{itemize}
+\end{enumerate}
+
+Ordering poles within each bucket as $(u_1)$ for $\tau_0$ and $(u_1,u_2[,u_3])$ for $\tau_1,\ldots,\tau_9$ (with core basis orders $(1,2)$ in $\mathcal{L},\mathcal{V}$ and $(3,4)$ in $\mathcal{R}_{\mathrm{raw}}$, and outer basis orders $(2)$ in $\mathcal{L}$ and $(1)$ in $\mathcal{R}_{\mathrm{raw}},\mathcal{V}$), all ten rational Schur complements $S_\tau\in M_{d_\tau}(\Q)$ have entries in $\Z[\frac{1}{30}]$. Reducing modulo $13$ (using $2^{-1}\equiv 7$, $3^{-1}\equiv 9$, $5^{-1}\equiv 8\pmod{13}$) produces the ten explicit matrices in \cref{tab:schur_mod13}, whose determinants modulo $13$ are
+\[
+ \bigl(\det(S_{\tau_0}\bmod 13),\,\ldots,\,\det(S_{\tau_9}\bmod 13)\bigr)
+ \;=\; (8,\,12,\,11,\,10,\,1,\,1,\,12,\,3,\,5,\,12) \;\in\; (\F_{13}^\times)^{10}.
+\]
+Since none of these determinants vanishes in $\F_{13}$, every $\det_{\Q}S_\tau$ (and hence $\det_{\Q}B_\tau=\pm\det_{\Q}S_\tau$) is non-zero in $\Q$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{The ten universal folded-bucket Schur complement matrices $S_\tau\bmod 13$ ($\tau\in\{\tau_0,\ldots,\tau_9\}$) for primes $p_0\in(\frac{8}{3}k,3k]$ and their non-zero determinants in $\F_{13}^\times$.}\label{tab:schur_mod13}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}clcc|clcc@{}}
+\toprule
+Type & Bucket regime \& $u_3$ status & $d_\tau$ & $\det\bmod 13$ & Type & Bucket regime \& $u_3$ status & $d_\tau$ & $\det\bmod 13$ \\
+\midrule
+$\tau_0$ & $\alpha=0$, single core $u_1=p_0$ & $2$ & $\mathbf{8}$ & $\tau_5$ & A2 ($\frac{1}{4}<\frac{\alpha}{p_0}<\frac{1}{3}$), $u_3$ outer \texttt{O} & $5$ & $\mathbf{1}$ \\
+$\tau_1$ & A1 ($0<\frac{\alpha}{p_0}<\frac{1}{4}$), $u_3$ absent & $4$ & $\mathbf{12}$ & $\tau_6$ & A2 ($\frac{1}{4}<\frac{\alpha}{p_0}<\frac{1}{3}$), $u_3$ core \texttt{C} & $6$ & $\mathbf{12}$ \\
+$\tau_2$ & A1 ($0<\frac{\alpha}{p_0}<\frac{1}{4}$), $u_3$ outer \texttt{O} & $5$ & $\mathbf{11}$ & $\tau_7$ & A3 ($\frac{1}{3}<\frac{\alpha}{p_0}<\frac{1}{2}$), $u_3$ absent & $4$ & $\mathbf{3}$ \\
+$\tau_3$ & A1 ($0<\frac{\alpha}{p_0}<\frac{1}{4}$), $u_3$ core \texttt{C} & $6$ & $\mathbf{10}$ & $\tau_8$ & A3 ($\frac{1}{3}<\frac{\alpha}{p_0}<\frac{1}{2}$), $u_3$ outer \texttt{O} & $5$ & $\mathbf{5}$ \\
+$\tau_4$ & A2 ($\frac{1}{4}<\frac{\alpha}{p_0}<\frac{1}{3}$), $u_3$ absent & $4$ & $\mathbf{1}$ & $\tau_9$ & A3 ($\frac{1}{3}<\frac{\alpha}{p_0}<\frac{1}{2}$), $u_3$ core \texttt{C} & $6$ & $\mathbf{12}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\setlength{\arraycolsep}{2.8pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{@{}l@{\hspace{14pt}}l@{}}
+$S_{\tau_0}\equiv\begin{pmatrix} 6 & 12 \\ 7 & 11 \end{pmatrix}$ \quad ($\det\equiv\mathbf{8}$) &
+$S_{\tau_5}\equiv\begin{pmatrix} 10 & 12 & 1 & 7 & 1 \\ 10 & 5 & 11 & 8 & 5 \\ 4 & 10 & 6 & 7 & 0 \\ 11 & 3 & 10 & 12 & 6 \\ 5 & 5 & 8 & 0 & 12 \end{pmatrix}$ \quad ($\det\equiv\mathbf{1}$) \\[22pt]
+$S_{\tau_1}\equiv\begin{pmatrix} 10 & 0 & 1 & 0 \\ 0 & 3 & 10 & 5 \\ 12 & 9 & 12 & 12 \\ 7 & 3 & 7 & 0 \end{pmatrix}$ \quad ($\det\equiv\mathbf{12}$) &
+$S_{\tau_6}\equiv\begin{pmatrix} 5 & 7 & 6 & 7 & 2 & 4 \\ 7 & 2 & 1 & 8 & 3 & 12 \\ 2 & 8 & 8 & 7 & 3 & 5 \\ 9 & 1 & 12 & 12 & 9 & 0 \\ 9 & 10 & 10 & 9 & 7 & 8 \\ 7 & 0 & 3 & 2 & 7 & 3 \end{pmatrix}$ \quad ($\det\equiv\mathbf{12}$) \\[28pt]
+$S_{\tau_2}\equiv\begin{pmatrix} 3 & 10 & 12 & 0 & 10 \\ 7 & 6 & 12 & 5 & 7 \\ 9 & 4 & 0 & 12 & 1 \\ 12 & 7 & 1 & 0 & 1 \\ 3 & 10 & 0 & 11 & 9 \end{pmatrix}$ \quad ($\det\equiv\mathbf{11}$) &
+$S_{\tau_7}\equiv\begin{pmatrix} 1 & 5 & 0 & 1 \\ 6 & 12 & 12 & 1 \\ 0 & 1 & 1 & 5 \\ 12 & 1 & 6 & 12 \end{pmatrix}$ \quad ($\det\equiv\mathbf{3}$) \\[24pt]
+$S_{\tau_3}\equiv\begin{pmatrix} 0 & 0 & 12 & 2 & 1 & 11 \\ 0 & 0 & 12 & 1 & 12 & 1 \\ 0 & 0 & 0 & 5 & 0 & 0 \\ 3 & 3 & 1 & 6 & 0 & 11 \\ 0 & 0 & 0 & 0 & 0 & 5 \\ 3 & 10 & 0 & 11 & 1 & 6 \end{pmatrix}$ \quad ($\det\equiv\mathbf{10}$) &
+$S_{\tau_8}\equiv\begin{pmatrix} 12 & 5 & 0 & 12 & 8 \\ 8 & 12 & 12 & 3 & 11 \\ 1 & 1 & 1 & 6 & 9 \\ 6 & 1 & 6 & 6 & 8 \\ 4 & 2 & 2 & 4 & 2 \end{pmatrix}$ \quad ($\det\equiv\mathbf{5}$) \\[28pt]
+$S_{\tau_4}\equiv\begin{pmatrix} 3 & 11 & 12 & 6 \\ 4 & 6 & 0 & 9 \\ 1 & 4 & 7 & 1 \\ 3 & 0 & 4 & 9 \end{pmatrix}$ \quad ($\det\equiv\mathbf{1}$) &
+$S_{\tau_9}\equiv\begin{pmatrix} 8 & 3 & 11 & 8 & 6 & 7 \\ 3 & 3 & 3 & 11 & 2 & 8 \\ 2 & 8 & 8 & 7 & 3 & 5 \\ 7 & 8 & 0 & 7 & 2 & 11 \\ 9 & 10 & 10 & 9 & 7 & 8 \\ 6 & 10 & 10 & 6 & 10 & 2 \end{pmatrix}$ \quad ($\det\equiv\mathbf{12}$)
+\end{tabular}
+\end{table}
+
+\begin{thm}[Unconditional non-singularity of $K_{3k,4k}^{\mathrm{mix}}$]\label{thm:nonsingular}
+There exists an integer $K_0\ge 6$ such that for all integers $k\ge K_0$,
+\begin{equation}\label{eq:det_nonzero}
+ \det_{\Q} K_{3k,4k}^{\mathrm{mix}} \;\neq\; 0.
+\end{equation}
+\end{thm}
+\begin{proof}
+For each universal Schur complement $S_\tau\in M_{d_\tau}(\Q)$ ($\tau\in\{\tau_0,\ldots,\tau_9\}$, $d_\tau\le 6$), every entry of $K_{\mathrm{raw},\tau}$, $K_{\mathrm{low},\tau}$ is a sum of at most $7$ terms $c_{w,k_w}\mu(w,k_w)$ with $k_w\le 6$, difference/sum factor $2^{-\le 5}$, and collision multipliers $m\in\{1,2,3,4,5\}$, while $M_{C_3,\tau}^{(\mathrm{raw})}J_{3,\tau}$ has denominator dividing $2^3$. Thus every entry of $S_\tau$ has denominator dividing $2^{20}3^6 5^6<1.2\times 10^{10}$ and cleared integer numerator bounded in absolute value by $10^{16}$. Writing $\det_{\Q}S_\tau=N_\tau/M_\tau$ in lowest terms ($M_\tau>0$), \cref{lem:ten_buckets} gives $N_\tau\neq 0$, and Hadamard's inequality yields the elementary bound $1\le |N_\tau|\le(\sqrt{6}\cdot 10^{16})^6<10^{100}$ for all $\tau\in\{\tau_0,\ldots,\tau_9\}$. Hence every prime $p_0>10^{100}$ satisfies $p_0\nmid N_\tau$ and $p_0\nmid M_\tau$ (as $M_\tau\mid 30^{120}$), so $\det(B_\tau\bmod p_0)\equiv\pm N_\tau M_\tau^{-1}\not\equiv 0\pmod{p_0}$ for all $\tau$.
+
+By the prime number theorem $\pi(x)=\frac{x}{\log x}(1+o(1))$, we have
+\[
+ \pi(3k) - \pi\!\left(\frac{8}{3}k\right) \;=\; \left(\frac{1}{3}+o(1)\right)\frac{k}{\log k} \;\longrightarrow\; +\infty \qquad (k\to\infty).
+\]
+Hence there exists $K_0>\frac{3}{8}\cdot 10^{100}$ such that for every integer $k\ge K_0$, the interval $(\frac{8}{3}k,3k]$ contains at least one prime $p_0$ (automatically satisfying $p_0>10^{100}$ and $p_0^2>16k$). By \cref{lem:bucket_decouple,lem:ten_buckets}, every factor $\det(\overline{B}_\alpha)$ in \cref{eq:det_buckets} is non-zero in $\F_{p_0}$, so $v_{p_0}(\det\widetilde{\mathcal{M}}^{(p_0)})=0$. Combining \cref{lem:unimodular}(3) with \cref{lem:bucket_decouple}(1) gives
+\[
+ v_{p_0}\!\bigl(\det K_{3k,4k}^{\mathrm{mix}}\bigr) \;=\; v_{p_0}\!\bigl(\det\mathcal{M}_{3k,4k}\bigr) \;=\; -32k \;<\; +\infty,
+\]
+proving that $\det_{\Q}K_{3k,4k}^{\mathrm{mix}}\neq 0$ for all $k\ge K_0$.
+\end{proof}
+
+
+\section{Explicit four-zone local \texorpdfstring{$\Z_{(p)}$}{Z\_(p)}-framing and modulo-\texorpdfstring{$p$}{p} rank collapse}\label{sec:framing}
+
+Throughout this section we fix an arbitrary integer $k\ge 2$ ($m_1=3k$, $m_2=4k$, $n=7k$). For every prime $p\ge 2$, we construct explicit framing matrices $P_p,Q_p\in\GL_{2n}(\Q)$ such that $\widetilde{\mathcal{M}}^{(p)}:=P_p\,\mathcal{M}_{3k,4k}\,Q_p\in M_{2n}(\Z_{(p)})$, with exact denominator exponent $E_p^{\mathrm{explicit}}(k):=v_p(\det P_p)+v_p(\det Q_p)$ and an explicit modulo-$p$ corank lower bound $G_p^{\mathrm{explicit}}(k)$ valid whenever $p\in W_5$.
+
+\subsection{Rank-deficiency valuation lemma and isolated collision cancellation}
+
+\begin{lem}[Modulo-$p$ rank-deficiency divisibility]\label{lem:corank_val}
+Let $p$ be a prime, $N\ge 1$, and $\widetilde{A}\in M_N(\Z_{(p)})$. If $\rk_{\F_p}(\widetilde{A}\bmod p)\le r$, then $p^{N-r}\mid\det\widetilde{A}$ in $\Z_{(p)}$, i.e.,
+\begin{equation}\label{eq:val_corank}
+ v_p\bigl(\det\widetilde{A}\bigr) \;\ge\; N - \rk_{\F_p}(\widetilde{A}\bmod p).
+\end{equation}
+In particular, if $\widetilde{\mathcal{M}}^{(p)}=P_p\,\mathcal{M}_{3k,4k}\,Q_p\in M_{2n}(\Z_{(p)})$ with $E_p:=v_p(\det P_p)+v_p(\det Q_p)$, then the bound $v_p(\det K_{3k,4k}^{\mathrm{mix}})\ge -E_p$ holds unconditionally; if moreover $2n-\rk_{\F_p}(\widetilde{\mathcal{M}}^{(p)}\bmod p)\ge G_p$, then $v_p(\det K_{3k,4k}^{\mathrm{mix}})\ge G_p-E_p$.
+\end{lem}
+\begin{proof}
+Let $R:=\rk_{\F_p}(\widetilde{A}\bmod p)\le r$. Row reduction over $\F_p$ (row swaps and adding $\F_p$-multiples of one row to another) transforms $\widetilde{A}\bmod p$ into row-echelon form whose last $N-R$ rows vanish. Lifting each elementary row operation to $\GL_N(\Z_{(p)})$ using the same integer multipliers in $\{0,1,\ldots,p-1\}$ produces $U\in\GL_N(\Z_{(p)})$ with $\det U=\pm 1\in\Z_{(p)}^\times$ such that the last $N-R$ rows of $U\widetilde{A}\in M_N(\Z_{(p)})$ have all entries in $p\Z_{(p)}$. Factoring $p$ out of each of those $N-R$ rows shows $\det(U\widetilde{A})\in p^{N-R}\Z_{(p)}$, whence $v_p(\det\widetilde{A})\ge N-R\ge N-r$. The second claim follows from \cref{eq:det_equiv}.
+\end{proof}
+
+\begin{lem}[Isolated-pole interpolation elimination and local Laurent cancellation]\label{lem:isolated_camp}
+Let $p>m_2=4k$ be a prime (so $p\ge 11$, $\gcd(p,12)=1$, and $4m_2<4p<p^2$). Define the isolated-pole cutoff and isolated camp $A$ by
+\[
+ b_{A,\max} \;:=\; \begin{cases} m_2, & \text{if }p>2m_2, \\ p-m_2-1, & \text{if }m_2<p\le 2m_2, \end{cases}
+ \qquad A \;:=\; \{u\in\Z : 1\le u\le b_{A,\max}\}.
+\]
+Set $A_4:=\{u\in A : 4u>p\}$, $A_3:=\{u\in A : 3u>p\}\subset A_4$, and define the rational collision points
+\begin{equation}\label{eq:t_ud_def}
+ t_{u,d} \;:=\; -u + \frac{p}{d} \;\in\; \Q \qquad (u\in A_4,\; d\in\{3,4\}).
+\end{equation}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Rank-one principal-part identity:} For every $u_0\in A_4$, every $d\in\{4\}\cup(\{3\}\cap\{d' : 3u_0>p\})$, and \emph{all} $1\le w,v\le m_2$ (including $w,v\notin A$) with $E_{w,\rho}\in\mathcal{U}_{\mathrm{all}}$ and $O_{v,s}\in\mathcal{V}$,
+\begin{equation}\label{eq:pp_rank1}
+ \sum_{k_w=1}^{6} c_{u_0,k_w}\!\bigl(E_{w,\rho}O_{v,s}\bigr)\left(\frac{d}{p}\right)^{k_w} \;-\; E_{w,\rho}(t_{u_0,d})\,O_{v,s}(t_{u_0,d}) \;\in\; \Z_{(p)}.
+\end{equation}
+\item \emph{Explicit invertibility of pivot blocks and $\GL(\Z_{(p)})$-elimination:} Let $\mathcal{T}_A:=\{t_{u,4} : u\in A_4\}\sqcup\{t_{u,3} : u\in A_3\}$. Assign pivot rows for $u\in A_4$ by selecting $(u,4)$ if $u\le m_1,u\notin A_3$; $\{(u,4),(u,3)\}$ if $u\le m_1,u\in A_3$; $(u,2)$ if $u>m_1,u\notin A_3$; and $\{(u,2),(u,1)\}$ if $u>m_1,u\in A_3$. Assign core right-block pivot columns for $u\in A_4\cap[1,m_1]$ by selecting $(u,2)$ if $u\notin A_3$ and $\{(u,2),(u,1)\}$ if $u\in A_3$. Then the pivot row evaluation matrix $E_{\mathrm{piv}}$ on $\mathcal{T}_A$ satisfies $\diag(p^{\rho_{\mathrm{piv}}})E_{\mathrm{piv}}\in M_{|\mathcal{T}_A|}(\Z_{(p)})$, and its reduction modulo $p$ is block-diagonal over $u\in A_4$ with $1\times 1$ blocks $4^{\rho_{\mathrm{piv}}}\in\F_p^\times$ ($u\in A_4\setminus A_3$) and $2\times 2$ blocks
+\[
+ \begin{pmatrix}4^4 & 3^4\\ 4^3 & 3^3\end{pmatrix}\ \ (\det=1728\in\F_p^\times) \quad\text{or}\quad
+ \begin{pmatrix}4^2 & 3^2\\ 4^1 & 3^1\end{pmatrix}\ \ (\det=12\in\F_p^\times) \qquad (u\in A_3).
+\]
+Consequently, $E_{\mathrm{piv}}$ (and similarly the core column pivot block $O_{\mathrm{piv}}$) is invertible over $\Q$, and for every non-pivot row $i$ in $\mathcal{U}_{\mathrm{all}}$ (including all rows outside $A$), every component of the elimination multiplier $\boldsymbol{\gamma}_i:=\bigl(E_i(t)\bigr)_{t\in\mathcal{T}_A}E_{\mathrm{piv}}^{-1}$ belongs to $p\Z_{(p)}$. Thus the resulting elimination matrices $L_{\mathrm{row}}\in\GL_{2n}(\Z_{(p)})$ and $R_{\mathrm{col}}\in\GL_n(\Z_{(p)})$ satisfy $\det L_{\mathrm{row}}=\det R_{\mathrm{col}}=1$, $L_{\mathrm{row}}\equiv I_{2n}\pmod p$, $R_{\mathrm{col}}\equiv I_n\pmod p$, and annihilate all non-pivot rows (and all core non-pivot / non-colliding outer columns in $A$) identically on $\mathcal{T}_A$.
+\item \emph{Framing exponent and $S_p$-collision zero-loss rank bound on $A$:} After applying $L_{\mathrm{row}}$ and $I_n\oplus R_{\mathrm{col}}$, scale each pivot row $(u,\rho)$ by $p^\rho$, each core pivot right-column $(u,s)$ by $p^s$, and each colliding outer right-column $(c,1)$ ($c\in A_4\cap(m_1,m_2]$) by $p^1$. Writing $c_{A,d}^{\mathrm{core}}:=\#\{1\le u\le\min(m_1,b_{A,\max}) : du>p\}$ and $c_{A,d}^{\mathrm{out}}:=\#\{m_1<c\le b_{A,\max} : dc>p\}$ ($d\in\{3,4\}$), the total scaling exponent on camp $A$ is
+\begin{equation}\label{eq:EA_def}
+ E_A(p) \;=\; 6\,c_{A,4}^{\mathrm{core}} + 4\,c_{A,3}^{\mathrm{core}} + 3\,c_{A,4}^{\mathrm{out}} + c_{A,3}^{\mathrm{out}},
+\end{equation}
+the $2n_A\times 2n_A$ submatrix $\widetilde{\mathcal{M}}_{A,A}^{(p)}$ lies in $M_{2n_A}(\Z_{(p)})$, and whenever $p\in W_5$,
+\begin{equation}\label{eq:rank_AA}
+ \rk_{\F_p}\!\bigl(\widetilde{\mathcal{M}}_{A,A}^{(p)}\bmod p\bigr) \;\le\; n_A + |S_p| + 2\bigl(c_{A,3}^{\mathrm{core}} + c_{A,3}^{\mathrm{out}}\bigr).
+\end{equation}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+First observe that for every $u_0\in A$ and every $x\in\{1,\ldots,m_2\}$, we have $u_0<p/2$ (so $3u_0<\frac{3}{2}p<2p$ and $4u_0<2p$), $|u_0-x|<m_2<p$, and $u_0+x\le b_{A,\max}+m_2<p$ (in both $p>2m_2$ and $m_2<p\le 2m_2$); also $2u_0<p$. Hence $p\nmid(u_0^2-x^2)$ for all $x\neq u_0$, and $p\nmid 2u_0$.
+
+(1) Fix $u_0\in A_4$ and $t_*=t_{u_0,d}=-u_0+p/d$. For any $x\in\{1,\ldots,m_2\}$ with $x\neq u_0$, both $t_*\pm x=\frac{p-d(u_0\mp x)}{d}$ belong to $\Z_{(p)}^\times$, and for $x=u_0$ the mirror term $t_*-u_0=\frac{p-2du_0}{d}$ also belongs to $\Z_{(p)}^\times$. Thus, in the local coordinate $z=t+u_0$, both $E_{w,\rho}(-u_0+z)$ and $O_{v,s}(-u_0+z)$ have Laurent series in $\Z_{(p)}((z))$ (equal to $z^{-\rho}$ or $z^{-s}$ when $w=u_0$ or $v=u_0$, plus a power series in $\Z_{(p)}[[z]]$). Consequently, the difference between $E_{w,\rho}(-u_0+z)O_{v,s}(-u_0+z)$ and its singular principal part $\sum_{k_w=1}^6 c_{u_0,k_w}(E_{w,\rho}O_{v,s})z^{-k_w}$ lies in $\Z_{(p)}[[z]]$. Evaluating this rational difference at $z=p/d\in p\Z_{(p)}$ yields an element of $\Z_{(p)}$, proving \cref{eq:pp_rank1}.
+
+(2) For a pivot row $(u,\rho)$ and $t_{u',d}\in\mathcal{T}_A$, having $u'\neq u$ implies $E_{u,\rho}(t_{u',d})\in\Z_{(p)}$ and hence $p^\rho E_{u,\rho}(t_{u',d})\equiv 0\pmod p$, whereas if $u'=u$ then $p^\rho E_{u,\rho}(t_{u,d})=p^\rho\bigl((d/p)^\rho+(-1)^\rho(p/d-2u)^{-\rho}\bigr)\equiv d^\rho\pmod p$. Since $\det\begin{psmallmatrix}4^4 & 3^4\\ 4^3 & 3^3\end{psmallmatrix}=4^3 3^3(4-3)=1728$ and $\det\begin{psmallmatrix}4^2 & 3^2\\ 4 & 3\end{psmallmatrix}=12$ are units modulo $p\ge 11$, $E_{\mathrm{piv}}=D_{\mathrm{piv}}^{-1}E_{\mathrm{unit}}$ with $D_{\mathrm{piv}}=\diag(p^{\rho_{\mathrm{piv}}})$ and $E_{\mathrm{unit}}\in\GL_{|\mathcal{T}_A|}(\Z_{(p)})$. For any non-pivot row $(w,\rho_0)$: if $w\notin A_4$, then $E_{w,\rho_0}(t)\in\Z_{(p)}$ on $\mathcal{T}_A$, while multiplication by $D_{\mathrm{piv}}$ supplies $p^{\rho_{\mathrm{piv}}}\in p\Z_{(p)}$; if $w=u\in A_4$, then $\rho_0<\min\rho_{\mathrm{piv}}(u)$, so $v_p(E_{u,\rho_0}(t_{u,d}))=-\rho_0$ and multiplication by $p^{\rho_{\mathrm{piv}}(u)}$ gives valuation $\rho_{\mathrm{piv}}(u)-\rho_0\ge 1$. Hence $\boldsymbol{\gamma}_i\in(p\Z_{(p)})^{|\mathcal{T}_A|}$, and the analogous statement holds for $O_{\mathrm{piv}}$.
+
+(3) Counting the scaling weights directly gives $(4+2)c_{A,4}^{\mathrm{core}}+(3+1)c_{A,3}^{\mathrm{core}}+(2+1)c_{A,4}^{\mathrm{out}}+1\cdot c_{A,3}^{\mathrm{out}}$, which is \cref{eq:EA_def}. On $\mathcal{M}_{A,A}$, the left half-block already lies in $\Z_{(p)}$ and remains in $\Z_{(p)}$ under $L_{\mathrm{row}}\in\GL(\Z_{(p)})$ and non-negative row powers of $p$. On the right half-block, combining \cref{lem:telescoping}(2) (since $u<p/2$ for all $u\in A$) with \cref{eq:pp_rank1} decomposes the matrix into $\sum_{u\in A_4}\bigl(-\mathbf{e}_A(t_{u,4})\mathbf{o}_A(t_{u,4})^T+\mathbf{1}_{u\in A_3}\mathbf{e}_A(t_{u,3})\mathbf{o}_A(t_{u,3})^T\bigr)+K_{A,\mathrm{reg}}$ with $K_{A,\mathrm{reg}}\in M_{2n_A\times n_A}(\Z_{(p)})$. After applying $L_{\mathrm{row}}$ and $R_{\mathrm{col}}$, all non-pivot rows and all unscaled columns vanish identically on $\mathcal{T}_A$; on the remaining (pivot row $\times$ scaled column) entries, $p^{\rho_{\mathrm{piv}}}$ and $p^{s_{\mathrm{piv}}}$ clear the poles of order at most $\rho_{\mathrm{piv}}$ and $s_{\mathrm{piv}}$, so $\widetilde{\mathcal{M}}_{A,A}^{(p)}\in M_{2n_A}(\Z_{(p)})$.
+
+To prove the rank bound \cref{eq:rank_AA} when $p\in W_5$ ($H_5(p)\equiv 0\pmod p$), denote by $\mathcal{V}_A^{\mathrm{unsc}}$ the unscaled right-block columns of $A$ (having size $n_A-c_{A,4}^{\mathrm{core}}-c_{A,3}^{\mathrm{core}}-c_{A,4}^{\mathrm{out}}$).
+\begin{itemize}
+\item On every core pivot row $(u,\rho)$ ($u\in A_4\cap[1,m_1]$, $\rho\in\{3,4\}$), the singular outer products vanish identically on $\mathcal{V}_A^{\mathrm{unsc}}$ (since columns in $\mathcal{V}_A^{\mathrm{unsc}}$ vanish on $\mathcal{T}_A$), while the $\Z_{(p)}$-regular part is multiplied by $p^\rho\in p\Z_{(p)}$, so all core pivot rows vanish modulo $p$ on $\mathcal{V}_A^{\mathrm{unsc}}$.
+\item For each outer colliding pole $c\in A_4\cap(m_1,m_2]$, its scaled right-column $(c,1)$ vanishes modulo $p$ on all non-pivot rows (the singular part vanishes by $L_{\mathrm{row}}$ and the $\Z_{(p)}$-regular part is multiplied by $p^1$). Thus $(c,1)$ is supported modulo $p$ exclusively on the pivot row(s) of $c$: if $c\in A_4\setminus A_3$ (single pivot row $(c,2)$), the union of row $(c,2)$ and column $(c,1)$ has rank at most $1$; if $c\in A_3$ (two pivot rows $(c,2),(c,1)$), the union of those two rows and column $(c,1)$ has rank at most $2$. Across all $c\in A_4^{\mathrm{out}}$, these rows and columns contribute rank at most $(c_{A,4}^{\mathrm{out}}-c_{A,3}^{\mathrm{out}})+2c_{A,3}^{\mathrm{out}}=c_{A,4}^{\mathrm{out}}+c_{A,3}^{\mathrm{out}}$.
+\item Now let $i$ be any \emph{non-pivot} row of $A$ and $j\in\mathcal{V}_A^{\mathrm{unsc}}$, and consider the eliminated odd rational product $F_{i,j}(t):=U_i^{\mathrm{new}}(t)V_j^{\mathrm{new}}(t)=\sum_{w\in A,k_w\le 6}c_{w,k_w}(F_{i,j})O_{w,k_w}(t)$. Because $L_{\mathrm{row}},R_{\mathrm{col}}\in\GL(\Z_{(p)})$ and $p\nmid(w_1^2-w_2^2)$, $p\nmid 2w_1$ for all distinct $w_1,w_2\in A$, at every pole $t=-u_0$ ($u_0\in A$, setting $z=t+u_0$) the Laurent expansion
+\begin{equation}\label{eq:Laurent_Fij}
+ F_{i,j}(-u_0+z) \;=\; \sum_{k_w=1}^{6} c_{u_0,k_w}(F_{i,j})\,z^{-k_w} \;+\; f_0^{(u_0)} \;+\; \sum_{m=1}^{\infty} f_m^{(u_0)}\,z^m
+\end{equation}
+has $f_m^{(u_0)}\in\Z_{(p)}$ for \emph{all} $m\ge 0$. We inspect each $u_0\in A_4$:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+\item \emph{Single-collision poles $u_0\in A_4\setminus A_3=A\cap S_p$:} By oddness $O_{w,k_w}(-u_0)=-O_{w,k_w}(u_0)$ ($w\neq u_0$) and $[z^0]O_{u_0,k_w}(-u_0+z)=-(2u_0)^{-k_w}$, the negative constant term satisfies
+\[
+ -f_0^{(u_0)} \;=\; \sum_{w\neq u_0}\sum_{k_w=1}^{6} c_{w,k_w}(F_{i,j})\,O_{w,k_w}(u_0) \;+\; \sum_{k_w=1}^{6} c_{u_0,k_w}(F_{i,j})\,\frac{1}{(2u_0)^{k_w}},
+\]
+which is \emph{precisely} the regularized contribution of the node $t=u_0\in S_p$ in \cref{eq:Lambda_safe_cong} (including the $+(2u_0)^{-k_w}$ term). Meanwhile, the singular contribution of $u_0$ in \cref{eq:Lambda_sing} is $-\sum_{k_w=1}^6 c_{u_0,k_w}(F_{i,j})(4/p)^{k_w}$. Substituting $z=\varepsilon_4:=p/4\in p\Z_{(p)}$ into \cref{eq:Laurent_Fij} and using $U_i^{\mathrm{new}}(-u_0+\varepsilon_4)=0\implies F_{i,j}(-u_0+\varepsilon_4)=0$, we obtain exact modulo-$p$ cancellation:
+\[
+ \mathrm{Sing}_{u_0}(F_{i,j}) + \mathrm{Safe}_{t=u_0}(F_{i,j})
+ \;=\; -\Biggl(\sum_{k_w=1}^{6} c_{u_0,k_w}(F_{i,j})\,\varepsilon_4^{-k_w} + f_0^{(u_0)}\Biggr)
+ \;=\; \sum_{m=1}^{\infty} f_m^{(u_0)}\,\varepsilon_4^m \;\in\; p\Z_{(p)}.
+\]
+\item \emph{Double-collision poles $u_0\in A_3$ ($u_0>p/3$, so $u_0\notin S_p$):} Since $i$ is non-pivot, $U_i^{\mathrm{new}}(-u_0+\varepsilon_3)=U_i^{\mathrm{new}}(-u_0+\varepsilon_4)=0$ for $\varepsilon_3=p/3$ and $\varepsilon_4=p/4$ (and $V_j^{\mathrm{new}}$ is regular at $t=-u_0$ as all columns of $u_0\in A_3$ are scaled and excluded from $\mathcal{V}_A^{\mathrm{unsc}}$). Subtracting \cref{eq:Laurent_Fij} at $z=\varepsilon_3$ and $z=\varepsilon_4$ eliminates $f_0^{(u_0)}$:
+\[
+ \mathrm{Sing}_{u_0}(F_{i,j})
+ \;=\; \sum_{k_w=1}^{6} c_{u_0,k_w}(F_{i,j})\bigl(\varepsilon_3^{-k_w}-\varepsilon_4^{-k_w}\bigr)
+ \;=\; \sum_{m=1}^{\infty} f_m^{(u_0)}\bigl(\varepsilon_4^m-\varepsilon_3^m\bigr) \;\in\; p\Z_{(p)}.
+\]
+\item \emph{Non-colliding evaluation nodes $t\in S_p\setminus(A_4\setminus A_3)$:} For every $w\in A$, $t\neq w$ and $t+w<p$, so \cref{eq:Lambda_safe_cong} evaluates directly to $U_i^{\mathrm{new}}(t)V_j^{\mathrm{new}}(t)\in\Z_{(p)}$.
+\end{enumerate}
+\end{itemize}
+Since $C_1(F_{i,j})=C_{\ge 7}(F_{i,j})=0$, $H_5(p)\equiv 0\pmod p$ ($p\in W_5$), and $L_{\mathrm{row}}\equiv I,R_{\mathrm{col}}\equiv I\pmod p$ ensures that $-2H_3(p)C_3(F_{i,j})$ lies in the column span of the left half-block of $\overline{\mathcal{M}}_{A,A}$, modulo the $n_A$ left-block columns the projection of all non-pivot rows onto $\mathcal{V}_A^{\mathrm{unsc}}$ is spanned over $\F_p$ by the evaluation vectors $\bigl\{\mathbf{o}_{\mathrm{unsc}}^{\mathrm{new}}(t)^T : t\in S_p\setminus(A_4\setminus A_3)\bigr\}$, which has cardinality $|S_p|-(|A_4|-|A_3|)=|S_p|-(c_{A,4}^{\mathrm{core}}-c_{A,3}^{\mathrm{core}})-(c_{A,4}^{\mathrm{out}}-c_{A,3}^{\mathrm{out}})$.
+
+Adding the four disjoint rank contributions---$n_A$ from the left half-block, $(c_{A,4}^{\mathrm{core}}+c_{A,3}^{\mathrm{core}})$ from core scaled right-columns, $(c_{A,4}^{\mathrm{out}}+c_{A,3}^{\mathrm{out}})$ from outer colliding rows and scaled columns, and $|S_p|-c_{A,4}^{\mathrm{core}}+c_{A,3}^{\mathrm{core}}-c_{A,4}^{\mathrm{out}}+c_{A,3}^{\mathrm{out}}$ from non-pivot rows on $\mathcal{V}_A^{\mathrm{unsc}}$---all $c_{A,4}$ terms cancel identically, yielding $n_A+|S_p|+2(c_{A,3}^{\mathrm{core}}+c_{A,3}^{\mathrm{out}})$ and proving \cref{eq:rank_AA}.
+\end{proof}
+
+\subsection{Explicit four-zone framing theorem across all primes}
+
+\begin{thm}[Four-zone local $\Z_{(p)}$-framing and modulo-$p$ corank lower bounds]\label{thm:four_zones}
+Let $k\ge 2$ be an integer ($m_1=3k$, $m_2=4k$, $n=7k$). For every prime $p\ge 2$, there exist explicit matrices $P_p,Q_p\in\GL_{2n}(\Q)$ such that $\widetilde{\mathcal{M}}^{(p)}=P_p\,\mathcal{M}_{3k,4k}\,Q_p\in M_{2n}(\Z_{(p)})$, whose total exponent $E_p^{\mathrm{explicit}}(k):=v_p(\det P_p)+v_p(\det Q_p)$ and $W_5$-corank lower bound $2n-\rk_{\F_p}(\widetilde{\mathcal{M}}^{(p)}\bmod p)\ge G_p^{\mathrm{explicit}}(k)$ (for $p\in W_5$) are given by the following closed-form integer formulas (with $(x)_+:=\max(0,x)$):
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \emph{Zone~I ($p>4m_2=16k$, collision-free zone):} With $P_p=Q_p=I_{2n}$,
+\begin{equation}\label{eq:zone1}
+ E_p^{\mathrm{explicit}}(k) \;:=\; 0, \qquad G_p^{\mathrm{explicit}}(k) \;:=\; \bigl(n - |S_p|\bigr)_+.
+\end{equation}
+\item \emph{Zone~II ($2m_2<p\le 4m_2$, i.e., $8k<p\le 16k$, purely isolated collision zone):} With $A=\{1,\ldots,m_2\}$,
+\begin{equation}\label{eq:zone2}
+ E_p^{\mathrm{explicit}}(k) \;:=\; 6c_4^{\mathrm{core}} + 4c_3^{\mathrm{core}} + 3c_4^{\mathrm{out}} + c_3^{\mathrm{out}}, \qquad
+ G_p^{\mathrm{explicit}}(k) \;:=\; \Bigl(n - |S_p| - 2\bigl(c_3^{\mathrm{core}}+c_3^{\mathrm{out}}\bigr)\Bigr)_+.
+\end{equation}
+\item \emph{Zone~III ($m_2<p\le 2m_2$, i.e., $4k<p\le 8k$, single-fold paired zone):} Partition $\{1,\ldots,m_2\}$ into the isolated camp $A=\{1,\ldots,p-m_2-1\}$ (of dimension $n_A=2m_{1,A}+m_{2,A}$, where $m_{1,A}=\min(m_1,p-m_2-1)$ and $m_{2,A}=(p-m_2-1-m_1)_+$) and the paired camp $B=\{p-m_2,\ldots,m_2\}$ (of dimension $n_B=n-n_A=2c_B^{\mathrm{core}}+c_B^{\mathrm{out}}$), which decomposes into $N_{\mathrm{buck}}:=m_2-\frac{p-1}{2}$ disjoint two-pole folded buckets $\{u_1,u_2\}$ with $u_1+u_2=p$ and $p-m_2\le u_1<\frac{p}{2}<u_2\le m_2$. Let $n_{\mathrm{CO}}^{\mathrm{unc}}:=\#\{p-m_2\le u_1\le m_2 : 4u_1<p\}$ (noting that $4u_1<p$ and $p>4k$ force $u_1<\frac{p}{4}\le 2k<m_1$ and $u_2=p-u_1>\frac{3}{4}p>3k=m_1$, so every bucket with $4u_1<p$ is core--outer), and set
+\[
+ E_{\mathrm{Z3}}^{\mathrm{raw}}(k,p) \;:=\; E_A(p) + 11\,c_B^{\mathrm{core}} + 3\,c_B^{\mathrm{out}} + N_{\mathrm{buck}} - 3\,n_{\mathrm{CO}}^{\mathrm{unc}}.
+\]
+If $E_{\mathrm{Z3}}^{\mathrm{raw}}(k,p)\ge 32k$, set $E_p^{\mathrm{explicit}}(k):=32k$ and $G_p^{\mathrm{explicit}}(k):=0$ (using \cref{lem:bucket_decouple}). If $E_{\mathrm{Z3}}^{\mathrm{raw}}(k,p)<32k$, set $E_p^{\mathrm{explicit}}(k):=E_{\mathrm{Z3}}^{\mathrm{raw}}(k,p)$ and
+\begin{equation}\label{eq:zone3_G}
+\begin{aligned}
+ G_p^{\mathrm{explicit}}(k) \;:=\; \Biggl(&2n - \Bigl[n_A + |S_p| + 2\bigl(c_{A,3}^{\mathrm{core}}+c_{A,3}^{\mathrm{out}}\bigr)
+ + \min\Bigl(\bigl(2m_{1,A}-c_{A,4}^{\mathrm{core}}-c_{A,3}^{\mathrm{core}}\bigr)_+,\, n_B\Bigr) \\
+ &\qquad +\; \min\Bigl(2n_B,\; \bigl(n_A-c_{A,4}^{\mathrm{core}}-c_{A,3}^{\mathrm{core}}-c_{A,4}^{\mathrm{out}}\bigr)_+ + c_B^{\mathrm{core}} + n_{\mathrm{CO}}^{\mathrm{unc}} + n_B\Bigr)\Bigr]\Biggr)_+.
+\end{aligned}
+\end{equation}
+\item \emph{Zone~IV ($2\le p\le m_2=4k$, multi-period saturation zone):} With $\ell_p:=\max\bigl(1,\lfloor\log_p(16k-1)\rfloor\bigr)$,
+\begin{equation}\label{eq:zone4}
+ E_p^{\mathrm{explicit}}(k) \;:=\; 32k\,\ell_p, \qquad G_p^{\mathrm{explicit}}(k) \;:=\; 0.
+\end{equation}
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Zones~I and II are immediate from \cref{lem:isolated_camp}(3) (with $A=\{1,\ldots,m_2\}$ and $A_4=A_3=\varnothing$ in Zone~I). In Zone~IV ($2\le p\le 4k$), the definition of $\ell_p$ ensures $p^{\ell_p+1}\ge 16k>\max(|di-1|,|u\pm v|,2u)$, so every denominator factor in \cref{eq:Lambda_def} and \cref{lem:pf} contains at most $p^{\ell_p}$. Replacing $p_0$ by $p^{\ell_p}$ in the diagonal matrices \cref{eq:diag_p0} repeats the valuation check of \cref{lem:bucket_decouple}(1)--(2) verbatim with exponent $32k\,\ell_p$.
+
+It remains to prove Zone~III when $E_{\mathrm{Z3}}^{\mathrm{raw}}(k,p)<32k$ (here $p>4k\ge 8$, so $p\ge 11$ and $p^2>16k$). We construct the framing in three steps:
+\begin{itemize}
+\item \textbf{Step~1:} Apply the camp-$A$ interpolation matrices $L_{\mathrm{row}}$ (acting on all $2n$ rows, including camp-$B$ rows, to annihilate evaluations at $\mathcal{T}_A$) and $R_{\mathrm{col}}$ (acting on camp-$A$ right-columns), together with the camp-$A$ diagonal scalings of \cref{lem:isolated_camp}(3), contributing exponent $E_A(p)$.
+\item \textbf{Step~2 (Uncollided core--outer buckets in $B$, $4u_1<p$):} All camp-$B$ left-columns receive weight $0$. For each bucket $\{u_1,u_2\}$ with $4u_1<p$ ($u_1\le m_1<u_2$, count $n_{\mathrm{CO}}^{\mathrm{unc}}$), assign pure diagonal $p$-powers: weights $(0,0,1,2)$ on the four rows of $u_1$ and $(1,2)$ on its two right-columns; weights $(1,2)$ on the two rows $(\rho=1,2)$ of $u_2$ and $(3)$ on its single right-column. The total exponent per such bucket is $(0+0+1+2)+(1+2)+(1+2)+3=12=11+3+1-3$.
+\item \textbf{Step~3 (Colliding paired buckets in $B$, $4u_1>p$):} For each bucket $\{u_1,u_2\}$ with $4u_1>p$, first scale every row $(u,\rho)$ ($u\in\{u_1,u_2\}$) by $p^{\rho-1}$ and every right-column $(u,s)$ by $p^{s+1}$ (subtotal $11$ per core pole, $3$ per outer pole). Consider the entries of camp-$B$ rows $(u,\rho)$ ($u\in\{u_1,u_2\}$) against camp-$A$ right-columns $(b,s)\in\mathcal{V}_A$: Step~1 has already annihilated all poles at $b\in A_4$, leaving only the singular collision terms of $u$ itself. Multiplying \cref{eq:pf_diff_a} by $p^{\rho-1}$ clears all terms with $k_w\le\rho-1$, leaving at $k_w=\rho$ ($j=0$) the single $p^{-1}$-residue
+\[
+ p^{\rho-1}\Lambda_{\{3,4\}}^{\mathrm{sing},p}(O_{u,\rho})\left[\frac{1}{(b-u)^s}-\frac{1}{(u+b)^s}\right]
+ \;\equiv\; \frac{\mu_p(u,\rho)}{p}\,(-1)^{s+1}O_{b,s}(-u) \pmod{\Z_{(p)}},
+\]
+where $\mu_p(u,\rho):=p^\rho\Lambda_{\{3,4\}}^{\mathrm{sing},p}(O_{u,\rho})\in\Z_{(p)}$. Because $u_1+u_2=p$ and $O_{b,s}$ is odd with $p\nmid(u_1^2-b^2)$, we have $O_{b,s}(-u_2)=O_{b,s}(u_1-p)\equiv O_{b,s}(u_1)=-O_{b,s}(-u_1)\pmod{p\Z_{(p)}}$. Hence all rows of the bucket $\{u_1,u_2\}$ have their $p^{-1}$-tails on $\mathcal{V}_A$ collinear with the \emph{single} vector $\bigl((-1)^{s+1}O_{b,s}(-u_1)\bigr)_{(b,s)\in\mathcal{V}_A}$.
+
+We claim that row $(u_2,1)$ \emph{always} has a non-zero coefficient $\mu_p(u_2,1)\not\equiv 0\pmod p$. Indeed, since $p\ge 11$ is coprime to $12$ and $u_2\in(\frac{p}{2},p)$ satisfies $\frac{u_2}{p}\notin\{\frac{2}{3},\frac{3}{4}\}$, counting multiples $m p<d u_2$ with $\gcd(m,d)=1$ in \cref{eq:Lambda_def} yields across all three subintervals:
+\begin{equation}\label{eq:mu_u2_nonzero}
+ \mu_p(u_2,1) \;=\; \begin{cases}
+  \frac{3}{1} - \frac{4}{1} = -1, & \text{if }\frac{1}{2}<\frac{u_2}{p}<\frac{2}{3}, \\[4pt]
+  \left(\frac{3}{1}+\frac{3}{2}\right) - \frac{4}{1} = +\frac{1}{2}, & \text{if }\frac{2}{3}<\frac{u_2}{p}<\frac{3}{4}, \\[4pt]
+  \left(\frac{3}{1}+\frac{3}{2}\right) - \left(\frac{4}{1}+\frac{4}{3}\right) = -\frac{5}{6}, & \text{if }\frac{3}{4}<\frac{u_2}{p}<1.
+ \end{cases}
+\end{equation}
+Since $p\ge 11>5$, $\mu_p(u_2,1)\in\{-1,\frac{1}{2},-\frac{5}{6}\}$ is unconditionally a unit in $\Z_{(p)}^\times$. Subtracting $\Z_{(p)}$-multiples of row $(u_2,1)$ from all other rows in the bucket $\{u_1,u_2\}$ cancels their $p^{-1}$-tails on $\mathcal{V}_A$, after which we multiply the single shared pivot row $(u_2,1)$ by $p^1$ (adding $+1$ per colliding bucket). Summing the exponents across all buckets yields $E_{\mathrm{Z3}}^{\mathrm{raw}}(k,p)$.
+\end{itemize}
+
+\emph{Verification of $\Z_{(p)}$-integrality in Zone~III:} The block $\widetilde{\mathcal{M}}_{A,A}^{(p)}$ is integral by \cref{lem:isolated_camp}(3). On the left half-block, cross-camp entries have $p\nmid(a^2-v^2)$, Step~1 multipliers lie in $p\Z_{(p)}$, and row/column exponents are non-negative; inside $\mathcal{M}_{B,B}^{\mathrm{left}}$, same-bucket denominator orders are at most $\rho+s-3$, which are cleared both in colliding buckets ($\rho-1\ge\rho+s-3$ as $s\le 2$) and in uncollided CO buckets (for $u_1$-rows $\rho_1\in\{3,4\}$ against $u_2$-column $s_2=1$, row weights $(1,2)$ match $\rho_1+1-3=\rho_1-2$; for $u_2$-rows $\rho_2\in\{1,2\}$ against $u_1$-columns $s_1\le 2$, row weights $\rho_2>\rho_2+s_1-3$). On $\mathcal{M}_{A,B}^{\mathrm{right}}$, Step~1 clears poles at $a\in A_4$, leaving at most $p^{-s}$ from $v\in B$ ($p^0$ when $4v<p$), whereas right-column weights in $B$ are $(1,2)$ on uncollided $u_1$, $3>1$ on $u_2$, and $s+1>s$ in colliding buckets; hence \emph{every entry of $\widetilde{\mathcal{M}}_{A,B}^{\mathrm{right}}$ lies in $p\Z_{(p)}$ and vanishes modulo $p$}. On $\mathcal{M}_{B,B}^{\mathrm{right}}$, cross-bucket poles have order $\le\max(\rho,s)$ and same-bucket poles have order $\le\rho+s$, both cleared by the assigned row+column weights (and preserved by Step~3 $\Z_{(p)}$-row operations). Finally, $\mathcal{M}_{B,A}^{\mathrm{right}}$ is integral by construction in Steps~2 and 3 (prior to multiplying the scaled columns of $A_4$ by $p^{\ge 1}$, which preserves integrality and makes those scaled columns vanish modulo $p$ on $B$-rows).
+
+\emph{Proof of the corank bound \cref{eq:zone3_G} for $p\in W_5$:} Split $\overline{\mathcal{M}}:=\widetilde{\mathcal{M}}^{(p)}\bmod p$ horizontally into $\overline{\mathcal{M}}_{\mathrm{top}}$ ($2n_A$ camp-$A$ rows) and $\overline{\mathcal{M}}_{\mathrm{bot}}$ ($2n_B$ camp-$B$ rows), so $\rk(\overline{\mathcal{M}})\le\rk(\overline{\mathcal{M}}_{\mathrm{top}})+\rk(\overline{\mathcal{M}}_{\mathrm{bot}})$:
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\alph{enumi})}}
+\item In $\overline{\mathcal{M}}_{\mathrm{top}}$, the $n_B$ camp-$B$ right-columns vanish identically modulo $p$. The $2n_A$ camp-$A$ columns have rank at most $n_A+|S_p|+2(c_{A,3}^{\mathrm{core}}+c_{A,3}^{\mathrm{out}})$ by \cref{eq:rank_AA}. On the $n_B$ camp-$B$ left-columns, all $\mathcal{L}_A$-rows and outer rows vanish ($a\neq v$ and $\rho,s\le 2\implies C_3=0$), and among the $2m_{1,A}$ core $\mathcal{R}_{\mathrm{raw}}$-rows, all $c_{A,4}^{\mathrm{core}}+c_{A,3}^{\mathrm{core}}$ pivot rows were scaled by $p^3$ or $p^4$ and hence vanish modulo $p$. Thus camp-$B$ left-columns add rank at most $\min\bigl((2m_{1,A}-c_{A,4}^{\mathrm{core}}-c_{A,3}^{\mathrm{core}})_+,\,n_B\bigr)$.
+\item In $\overline{\mathcal{M}}_{\mathrm{bot}}$ ($2n_B$ rows), we count non-zero columns across all four column blocks: (i) on the $n_A$ camp-$A$ left-columns, $\rho=1$ rows have $C_3=0$ ($u\neq b$), uncollided $(u_1,2)$ rows also have $C_3=0$ ($\rho=2,s\le 2,u_1\neq b$), and every other row in $B$ was scaled by $p^{\ge 1}$, so all $n_A$ columns vanish identically; (ii) on the $n_A$ camp-$A$ right-columns, all $c_{A,4}^{\mathrm{core}}+c_{A,3}^{\mathrm{core}}+c_{A,4}^{\mathrm{out}}$ scaled columns of $A_4$ received an extra factor $p^{\ge 1}$ after $\mathcal{M}_{B,A}^{\mathrm{right}}$ was already $\Z_{(p)}$-integral, leaving at most $(n_A-c_{A,4}^{\mathrm{core}}-c_{A,3}^{\mathrm{core}}-c_{A,4}^{\mathrm{out}})_+$ non-zero columns; (iii) on the $n_B$ camp-$B$ left-columns, for every pole in a colliding bucket its $s=1$ left-column vanishes modulo $p$ (at $\rho=1$, $C_3=0$; at $\rho=2$, $1\cdot p^1\equiv 0$; at $\rho\in\{3,4\}$, $p^{\rho-1}p^{-(\rho-2)}=p\equiv 0$), leaving at most the $c_B^{\mathrm{core}}$ columns with $s=2$ plus the $n_{\mathrm{CO}}^{\mathrm{unc}}$ columns $(u_1,1)$ of uncollided core poles; and (iv) on camp-$B$ right-columns there are $n_B$ columns.
+\end{enumerate}
+Bounding $\rk(\overline{\mathcal{M}}_{\mathrm{bot}})$ by the minimum of $2n_B$ and this non-zero column count yields \cref{eq:zone3_G}.
+\end{proof}
+
+
+\section{Exact rational integration, running-maximum envelope, and proof of the Main Theorem}\label{sec:integration}
+
+\subsection{Twelve-segment rational profile integration and PNT transition}
+Let $u:=p/n>0$ denote the rescaled continuous prime variable, where $n=7k$ (so $m_1/n=\frac{3}{7}$ and $m_2/n=\frac{4}{7}$). Dividing the discrete formulas \cref{eq:zone1,eq:zone2,eq:zone3_G,eq:zone4} by $n$ yields continuous piecewise-linear functions $E^{\mathrm{explicit}}(u)$ and $G^{\mathrm{explicit}}(u)$ on $(0,12]$ (aside from a single jump of $G^{\mathrm{explicit}}$ at the Zone~III saturation threshold $u_*:=\frac{160}{259}$, where $-\frac{37}{4}u_*+\frac{72}{7}=\frac{32}{7}$), partitioned into twelve linear segments by thirteen exact rational breakpoints as tabulated in \cref{tab:12segments}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact piecewise-linear profiles $E^{\mathrm{explicit}}(u)$ and $G^{\mathrm{explicit}}(u)$ on $[0,12]$ across all twelve rational subintervals, together with their exact rational definite integrals.}\label{tab:12segments}
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Segment $\ell$ & Interval $[a_\ell,\,b_\ell]$ & $E^{\mathrm{explicit}}(u)$ & $G^{\mathrm{explicit}}(u)$ & $\displaystyle\int_{a_\ell}^{b_\ell} E^{\mathrm{explicit}}(u)\,du$ & $\displaystyle\int_{a_\ell}^{b_\ell} G^{\mathrm{explicit}}(u)\,du$ \\
+\midrule
+$1$ & $\bigl[0,\;\frac{4}{7}\bigr]$ & $\frac{32}{7}$ & $0$ & $\frac{128}{49}$ & $0$ \\
+$2$ & $\bigl[\frac{4}{7},\;\frac{160}{259}\bigr]$ & $\frac{32}{7}$ & $0$ & $\frac{384}{1813}$ & $0$ \\
+$3$ & $\bigl[\frac{160}{259},\;\frac{36}{49}\bigr]$ & $-\frac{37}{4}u + \frac{72}{7}$ & $-\frac{7}{3}u + \frac{12}{7}$ & $\frac{41870}{88837}$ & $\frac{22472}{1408701}$ \\
+$4$ & $\bigl[\frac{36}{49},\;\frac{16}{21}\bigr]$ & $-\frac{37}{4}u + \frac{72}{7}$ & $0$ & $\frac{1978}{21609}$ & $0$ \\
+$5$ & $\bigl[\frac{16}{21},\;\frac{276}{329}\bigr]$ & $-7u + \frac{60}{7}$ & $0$ & $\frac{222680}{974169}$ & $0$ \\
+$6$ & $\bigl[\frac{276}{329},\;\frac{6}{7}\bigr]$ & $-7u + \frac{60}{7}$ & $\frac{47}{12}u - \frac{23}{7}$ & $\frac{5202}{108241}$ & $\frac{3}{4606}$ \\
+$7$ & $\bigl[\frac{6}{7},\;1\bigr]$ & $-\frac{13}{3}u + \frac{44}{7}$ & $\frac{31}{12}u - \frac{15}{7}$ & $\frac{95}{294}$ & $\frac{43}{1176}$ \\
+$8$ & $\bigl[1,\;\frac{8}{7}\bigr]$ & $-\frac{7}{3}u + \frac{30}{7}$ & $\frac{7}{12}u - \frac{1}{7}$ & $\frac{25}{98}$ & $\frac{27}{392}$ \\
+$9$ & $\bigl[\frac{8}{7},\;\frac{9}{7}\bigr]$ & $-\frac{17}{6}u + \frac{34}{7}$ & $\frac{7}{12}u - \frac{1}{7}$ & $\frac{17}{84}$ & $\frac{95}{1176}$ \\
+$10$ & $\bigl[\frac{9}{7},\;\frac{12}{7}\bigr]$ & $-\frac{11}{6}u + \frac{25}{7}$ & $\frac{7}{12}u - \frac{1}{7}$ & $\frac{69}{196}$ & $\frac{123}{392}$ \\
+$11$ & $\bigl[\frac{12}{7},\;\frac{16}{7}\bigr]$ & $-\frac{3}{4}u + \frac{12}{7}$ & $-\frac{1}{12}u + 1$ & $\frac{6}{49}$ & $\frac{10}{21}$ \\
+$12$ & $\bigl[\frac{16}{7},\;12\bigr]$ & $0$ & $-\frac{1}{12}u + 1$ & $0$ & $\frac{578}{147}$ \\
+\midrule
+\textbf{Total} & $\bigl[0,\;12\bigr]$ & --- & --- & $\mathbf{\dfrac{17\,835}{3\,626}}$ & $\mathbf{\dfrac{326\,063\,629}{66\,208\,947}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lem}[Asymptotic net local surplus and fundamental product-formula inequality]\label{lem:adelic_ledger}
+Define the exact rational constants
+\begin{equation}\label{eq:c0_def}
+ I_G \;:=\; \int_0^{12} G^{\mathrm{explicit}}(u)\,du \;=\; \frac{326\,063\,629}{66\,208\,947}, \qquad
+ I_E \;:=\; \int_0^{12} E^{\mathrm{explicit}}(u)\,du \;=\; \frac{17\,835}{3\,626},
+\end{equation}
+and
+\begin{equation}\label{eq:c0_val}
+ c_0 \;:=\; I_G - I_E \;=\; \frac{326\,063\,629}{66\,208\,947} - \frac{17\,835}{3\,626} \;=\; \frac{810\,893}{132\,417\,894} \;>\; 0.
+\end{equation}
+Then as $k\to\infty$ ($n=7k\to\infty$):
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item $\displaystyle\sum_{p\le 12n}\Bigl(G_p^{\mathrm{explicit}}(k)-E_p^{\mathrm{explicit}}(k)\Bigr)\log p \;=\; c_0\,n^2 + o(n^2)$.
+\item Combining \cref{thm:nonsingular}, \cref{lem:hadamard}, and the product formula on $\Q^\times$ yields
+\begin{equation}\label{eq:fundamental_sum}
+ \sum_{\substack{7\le p\le 12n\\ p\nmid\num(B_{p-5})}} G^{\mathrm{explicit}}\!\left(\frac{p}{n}\right)\log p \;\ge\; c_0\,n - o(n) \qquad (n=7k\to\infty).
+\end{equation}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) Each segment integral in \cref{tab:12segments} is computed exactly via the trapezoid rule $\int_{a_\ell}^{b_\ell}(su+b)\,du=(b_\ell-a_\ell)\bigl(\frac{s}{2}(a_\ell+b_\ell)+b\bigr)$, and summing the twelve rational numbers gives \cref{eq:c0_def,eq:c0_val} (since $132\,417\,894=2\times 66\,208\,947=36\,519\times 3\,626$ and $2\times 326\,063\,629-36\,519\times 17\,835=652\,127\,258-651\,316\,365=810\,893>0$).
+
+To pass from the discrete sum to the integral, split $2\le p\le 12n=84k$ into three parts:
+\begin{itemize}
+\item For $2\le p\le 4\sqrt{k}$ (inside Zone~IV), $G_p^{\mathrm{explicit}}(k)=0$ and $p^{\ell_p}\le 16k-1$, so $\ell_p\log p<\log(16k)$ and $\sum_{p\le 4\sqrt{k}}32k\,\ell_p\log p\le 128\,k^{3/2}\log(16k)=o(n^2)$. For $4\sqrt{k}<p\le 4k$, $p^2>16k$ gives $\ell_p=1$, so $E_p^{\mathrm{explicit}}(k)=32k=n\,E^{\mathrm{explicit}}(p/n)$ with zero error.
+\item In Zones~I--III ($4k<p\le 12n$), every discrete floor/cardinality count in \cref{thm:four_zones} differs from $n$ times its linear density by $O(1)$, so $|E_{\mathrm{Z3}}^{\mathrm{raw}}(k,p)-n(-\frac{37}{4}\frac{p}{n}+\frac{72}{7})|\le C_0$ for an absolute constant $C_0$. Because the slope $-\frac{37}{4}$ at $u_*=\frac{160}{259}$ is non-zero, the discrete switch $E_{\mathrm{Z3}}^{\mathrm{raw}}(k,p)\ge 32k$ and the continuous switch $p/n\le u_*$ can disagree only for $|p-u_* n|\le\frac{4}{37}C_0=:C_*$ (at most $2C_*+1=O(1)$ primes, contributing $O(n\log n)=o(n^2)$). Outside this $O(1)$-neighborhood, $\bigl|(G_p^{\mathrm{explicit}}(k)-E_p^{\mathrm{explicit}}(k))-n\,f(p/n)\bigr|\le 2C_0$ where $f(u):=G^{\mathrm{explicit}}(u)-E^{\mathrm{explicit}}(u)$, and $\sum_{p\le 12n}2C_0\log p=O(n)=o(n^2)$ by Chebyshev's bound.
+\item Writing $\vartheta(x):=\sum_{p\le x}\log p=x+r(x)$ where $r(x)=o(x)$ by the prime number theorem, on each subinterval $(a_\ell,b_\ell]$ ($\ell=1,\ldots,12$, with lower cutoff $\max(a_\ell n,4\sqrt{k})$) where $f(u)=s_\ell u+b_\ell'$ is linear, Abel summation by parts gives
+\[
+\begin{aligned}
+ \sum_{a_\ell n<p\le b_\ell n} n\,f(p/n)\log p
+ &\;=\; n^2\int_{a_\ell}^{b_\ell} f(u)\,du + n\bigl[f(b_\ell^-)r(b_\ell n)-f(a_\ell^+)r(a_\ell n)\bigr] - s_\ell\int_{a_\ell n}^{b_\ell n} r(t)\,dt \\
+ &\;=\; n^2\int_{a_\ell}^{b_\ell} f(u)\,du + o(n^2).
+\end{aligned}
+\]
+Summing over $\ell=1,\ldots,12$ proves (1).
+\end{itemize}
+
+(2) For $k\ge K_0$, \cref{thm:nonsingular} ensures $D_k:=\det_{\Q}K_{3k,4k}^{\mathrm{mix}}\in\Q^\times$. Applying the product formula $\log|D_k|_\infty=\sum_p v_p(D_k)\log p$ together with \cref{lem:corank_val} and \cref{thm:four_zones} (noting that $v_p(D_k)\ge -E_p^{\mathrm{explicit}}(k)=0$ for all $p>12n>16k$, $v_p(D_k)\ge G_p^{\mathrm{explicit}}(k)-E_p^{\mathrm{explicit}}(k)$ for $p\in W_5$, and $v_p(D_k)\ge -E_p^{\mathrm{explicit}}(k)=(G_p^{\mathrm{explicit}}(k)-E_p^{\mathrm{explicit}}(k))-G_p^{\mathrm{explicit}}(k)$ for $p\notin W_5$) gives
+\[
+ o(n^2) \;\ge\; \log|D_k|_\infty \;\ge\; \sum_{p\le 12n}\Bigl(G_p^{\mathrm{explicit}}(k)-E_p^{\mathrm{explicit}}(k)\Bigr)\log p \;-\; \sum_{\substack{p\le 12n\\ p\notin W_5}} G_p^{\mathrm{explicit}}(k)\log p.
+\]
+Since $G_p^{\mathrm{explicit}}(k)=0$ for all $p\le 4k$ (hence for $p\in\{2,3,5\}$ whenever $k\ge 2$), the subtracted sum is supported solely on primes $7\le p\le 12n$ with $p\nmid\num(B_{p-5})$. Replacing $G_p^{\mathrm{explicit}}(k)$ by $n\,G^{\mathrm{explicit}}(p/n)$ incurs at most $O(n\log n)+\sum_{p\le 12n}C_0\log p=o(n^2)$, so dividing by $n$ and using part~(1) yields \cref{eq:fundamental_sum}.
+\end{proof}
+
+\begin{rem}[Single-scale peak bound $\delta_5$]\label{rem:single_scale}
+Inspecting \cref{tab:12segments} across all breakpoints---in particular, $G^{\mathrm{explicit}}(\frac{160}{259}^+)=\frac{212}{777}$, $G^{\mathrm{explicit}}(\frac{6}{7})=\frac{1}{14}$, $G^{\mathrm{explicit}}(1)=\frac{37}{84}$, $G^{\mathrm{explicit}}(\frac{12}{7})=\frac{6}{7}$, and $G^{\mathrm{explicit}}(12)=0$---shows that the global maximum of $G^{\mathrm{explicit}}$ on $[0,12]$ is $\frac{6}{7}$. Bounding the left-hand side of \cref{eq:fundamental_sum} directly by $\frac{6}{7}\,\mathcal{N}_5(12n)\log(12n)$, where $\mathcal{N}_5(X):=\#\{p\le X : p\nmid\num(B_{p-5})\}$, and using $\pi(12n)\sim\frac{12n}{\log(12n)}$ together with $\frac{\pi(84k)}{\pi(84(k+1))}\to 1$ immediately yields the single-scale peak bound
+\begin{equation}\label{eq:delta5_peak}
+ \liminf_{X\to\infty}\frac{\mathcal{N}_5(X)}{\pi(X)} \;\ge\; \delta_5 \;:=\; \frac{7\,c_0}{72} \;=\; \frac{810\,893}{1\,362\,012\,624} \;>\; \frac{1}{1\,680} \;>\; 0,
+\end{equation}
+which already implies statement~(i) of \cref{thm:main}. We now sharpen \cref{eq:delta5_peak} to \cref{eq:main_env} via the running-maximum monotone envelope and prove \cref{eq:main_log} via cross-scale averaging.
+\end{rem}
+
+\subsection{Running-maximum monotone envelope and finite-grid Abel summation}
+
+Define the right-continuous running-maximum monotone envelope $\overline{G}^{\mathrm{explicit}}:[0,12]\to\R_{\ge 0}$ by
+\begin{equation}\label{eq:G_env_def}
+ \overline{G}^{\mathrm{explicit}}(u) \;:=\; \lim_{\varepsilon\to 0^+}\,\sup_{0\le t\le u+\varepsilon} G^{\mathrm{explicit}}(t) \qquad (u\in[0,12]).
+\end{equation}
+Clearly $\overline{G}^{\mathrm{explicit}}$ is non-decreasing on $[0,12]$ and satisfies $G^{\mathrm{explicit}}(u)\le\overline{G}^{\mathrm{explicit}}(u)$ for every $u\in[0,12]$.
+
+\begin{lem}[Exact rational integral of $\overline{G}^{\mathrm{explicit}}$]\label{lem:env_integral}
+On $[0,12]$, $G^{\mathrm{explicit}}$ jumps to $\frac{212}{777}$ at $u_*=\frac{160}{259}^+$, remains below $\frac{212}{777}$ until crossing $\frac{31}{12}u-\frac{15}{7}=\frac{212}{777}$ on Segment~$7$ at the exact rational point
+\begin{equation}\label{eq:u_cross}
+ u_{\mathrm{cross}} \;=\; \frac{12}{31}\left(\frac{212}{777}+\frac{15}{7}\right) \;=\; \frac{7\,508}{8\,029} \;\in\; \left(\frac{6}{7},\,1\right),
+\end{equation}
+then strictly increases along $G^{\mathrm{explicit}}(u)$ up to its global maximum $\frac{6}{7}$ at $u=\frac{12}{7}$, and remains constant at $\frac{6}{7}$ on $[\frac{12}{7},12]$. Explicitly,
+\begin{equation}\label{eq:G_env_formula}
+ \overline{G}^{\mathrm{explicit}}(u) \;=\; \begin{cases}
+  0, & 0\le u < \frac{160}{259}, \\[3pt]
+  \frac{212}{777}, & \frac{160}{259}\le u \le \frac{7\,508}{8\,029}, \\[3pt]
+  \frac{31}{12}u - \frac{15}{7}, & \frac{7\,508}{8\,029}\le u \le 1, \\[3pt]
+  \frac{7}{12}u - \frac{1}{7}, & 1\le u \le \frac{12}{7}, \\[3pt]
+  \frac{6}{7}, & \frac{12}{7}\le u \le 12,
+ \end{cases}
+\end{equation}
+and its exact Riemann integral over $[0,12]$ equals
+\begin{equation}\label{eq:I_env}
+ I_{\mathrm{env}} \;:=\; \int_0^{12} \overline{G}^{\mathrm{explicit}}(u)\,du
+ \;=\; 0 + \frac{11\,024}{127\,317} + \frac{385\,019}{16\,636\,088} + \frac{545}{1\,176} + \frac{432}{49}
+ \;=\; \frac{19\,525\,553}{2\,079\,511}.
+\end{equation}
+\end{lem}
+\begin{proof}
+On $[0,\frac{160}{259})$, $G^{\mathrm{explicit}}(u)=0$. At $u=\frac{160}{259}^+$, $-\frac{7}{3}\cdot\frac{160}{259}+\frac{12}{7}=\frac{-1120+1332}{777}=\frac{212}{777}$. On Segments~$3$--$5$, $G^{\mathrm{explicit}}(u)\le\frac{212}{777}$; on Segment~$6$ $[\frac{276}{329},\frac{6}{7}]$, $G^{\mathrm{explicit}}(u)$ increases from $0$ to $\frac{1}{14}<\frac{212}{777}$. On Segment~$7$ $[\frac{6}{7},1]$, $G^{\mathrm{explicit}}(u)=\frac{31}{12}u-\frac{15}{7}$ strictly increases from $\frac{1}{14}$ to $\frac{37}{84}>\frac{212}{777}$, solving $\frac{31}{12}u-\frac{15}{7}=\frac{212}{777}\iff\frac{31}{12}u=\frac{1877}{777}\iff u=\frac{4\cdot 1877}{31\cdot 259}=\frac{7\,508}{8\,029}$. On $[1,\frac{12}{7}]$ (Segments~$8$--$10$), $G^{\mathrm{explicit}}(u)=\frac{7}{12}u-\frac{1}{7}$ strictly increases from $\frac{37}{84}$ to $\frac{6}{7}$, and on $[\frac{12}{7},12]$ (Segments~$11$--$12$), $G^{\mathrm{explicit}}(u)=-\frac{1}{12}u+1\le\frac{6}{7}$, establishing \cref{eq:G_env_formula}. Integrating the four non-zero pieces gives: $(\frac{7\,508}{8\,029}-\frac{160}{259})\frac{212}{777}=\frac{364}{1\,147}\cdot\frac{212}{777}=\frac{11\,024}{127\,317}$; $\frac{1}{2}(1-\frac{7\,508}{8\,029})(\frac{212}{777}+\frac{37}{84})=\frac{521}{16\,058}\cdot\frac{739}{1\,036}=\frac{385\,019}{16\,636\,088}$; $\frac{27}{392}+\frac{95}{1\,176}+\frac{123}{392}=\frac{545}{1\,176}$; and $(12-\frac{12}{7})\frac{6}{7}=\frac{432}{49}$, whose sum is $\frac{19\,525\,553}{2\,079\,511}$.
+\end{proof}
+
+\begin{thm}[Envelope lower natural density via finite-grid Abel summation]\label{thm:envelope}
+We have
+\[
+ \underline{\delta}_5 \;:=\; \liminf_{X\to\infty}\frac{\#\bigl\{p\le X : p\nmid\num(B_{p-5})\bigr\}}{\pi(X)}
+ \;\ge\; \frac{c_0}{I_{\mathrm{env}}} \;=\; \frac{25\,137\,683}{38\,543\,441\,622} \;=\; \delta_5^{\mathrm{env}} \;>\; \frac{1}{1\,534}.
+\]
+\end{thm}
+\begin{proof}
+Set $\mathcal{N}_5(x):=\#\{p\le x : p\nmid\num(B_{p-5})\}$ and $\widetilde{\mathcal{N}}_5(x):=\sum_{7\le p\le x,\,p\nmid\num(B_{p-5})}\log p$ (with $\widetilde{\mathcal{N}}_5(0)=0$). For every $x\ge 2$ and $\eta\in(0,1)$, we have $\widetilde{\mathcal{N}}_5(x)\le\mathcal{N}_5(x)\log x$ and $\widetilde{\mathcal{N}}_5(x)\ge(1-\eta)(\log x)\bigl(\mathcal{N}_5(x)-\pi(x^{1-\eta})\bigr)$; dividing by $x$, using $\pi(x)\sim\frac{x}{\log x}$ and $\pi(x^{1-\eta})=o(\pi(x))$, and letting $\eta\to 0^+$ yields $\liminf_{x\to\infty}\frac{\widetilde{\mathcal{N}}_5(x)}{x}=\underline{\delta}_5$. Furthermore, for $84k\le X<84(k+1)$, we have $0\le\widetilde{\mathcal{N}}_5(X)-\widetilde{\mathcal{N}}_5(84k)\le\vartheta(84(k+1))-\vartheta(84k)=o(k)$ by the prime number theorem, so the discrete subsequence $X_k=84k=12(7k)$ realizes the exact same limit inferior: $\liminf_{k\to\infty}\frac{\widetilde{\mathcal{N}}_5(84k)}{84k}=\underline{\delta}_5$. Choose a subsequence $k_j\to\infty$ (setting $n_j:=7k_j$) such that
+\begin{equation}\label{eq:subseq_lim}
+ \lim_{j\to\infty}\frac{\widetilde{\mathcal{N}}_5(12n_j)}{12n_j} \;=\; \underline{\delta}_5.
+\end{equation}
+
+Fix any integer grid size $M\ge 1$ and set $u_m:=\frac{12m}{M}$ for $m=0,1,\ldots,M$. Because $G^{\mathrm{explicit}}(u)\le\overline{G}^{\mathrm{explicit}}(u)\le\overline{G}^{\mathrm{explicit}}(u_m)$ for all $u\in(u_{m-1},u_m]$, finite Abel summation by parts gives, for every $j$,
+\begin{align}
+ \sum_{\substack{7\le p\le 12n_j\\ p\nmid\num(B_{p-5})}} G^{\mathrm{explicit}}\!\left(\frac{p}{n_j}\right)\log p
+ &\;\le\; \sum_{m=1}^{M}\overline{G}^{\mathrm{explicit}}(u_m)\Bigl(\widetilde{\mathcal{N}}_5(u_m n_j)-\widetilde{\mathcal{N}}_5(u_{m-1}n_j)\Bigr) \nonumber\\
+ &\;=\; \overline{G}^{\mathrm{explicit}}(u_M)\,\widetilde{\mathcal{N}}_5(12n_j) \nonumber\\
+ &\qquad -\; \sum_{m=1}^{M-1}\Bigl(\overline{G}^{\mathrm{explicit}}(u_{m+1})-\overline{G}^{\mathrm{explicit}}(u_m)\Bigr)\widetilde{\mathcal{N}}_5(u_m n_j). \label{eq:finite_abel}
+\end{align}
+Fix an arbitrary $\varepsilon>0$. Since $M$ is fixed and $u_m>0$ for each $m\in\{1,\ldots,M-1\}$, we have $u_m n_j\to\infty$ as $j\to\infty$, so the definition of $\underline{\delta}_5=\liminf_{x\to\infty}\frac{\widetilde{\mathcal{N}}_5(x)}{x}$ together with \cref{eq:subseq_lim} implies that for all sufficiently large $j$, $\widetilde{\mathcal{N}}_5(12n_j)\le(\underline{\delta}_5+\varepsilon)12n_j$ and simultaneously $\widetilde{\mathcal{N}}_5(u_m n_j)\ge(\underline{\delta}_5-\varepsilon)u_m n_j$ for all $1\le m\le M-1$. Crucially, every increment $\overline{G}^{\mathrm{explicit}}(u_{m+1})-\overline{G}^{\mathrm{explicit}}(u_m)$ in \cref{eq:finite_abel} is \emph{non-negative}. Substituting these bounds into \cref{eq:finite_abel} and applying \cref{eq:fundamental_sum}, dividing by $n_j$, letting $j\to\infty$, and then letting $\varepsilon\to 0^+$ yields, for every fixed $M\ge 1$,
+\[
+\begin{aligned}
+ c_0 &\;\le\; \underline{\delta}_5\Biggl[12\,\overline{G}^{\mathrm{explicit}}(12) - \sum_{m=1}^{M-1}\Bigl(\overline{G}^{\mathrm{explicit}}(u_{m+1})-\overline{G}^{\mathrm{explicit}}(u_m)\Bigr)u_m\Biggr] \\
+ &\;=\; \underline{\delta}_5 \sum_{m=1}^{M}\overline{G}^{\mathrm{explicit}}(u_m)(u_m-u_{m-1}),
+\end{aligned}
+\]
+where the last equality reverses the finite Abel identity. Because $\overline{G}^{\mathrm{explicit}}$ is monotone non-decreasing on $[0,12]$, it is Riemann integrable, so as $M\to\infty$ the right-endpoint Riemann sum $\frac{12}{M}\sum_{m=1}^M\overline{G}^{\mathrm{explicit}}(u_m)$ converges to $I_{\mathrm{env}}$. Therefore, by \cref{eq:c0_val,eq:I_env} (since $2\,079\,511=31\times 67\,081$ and $132\,417\,894=1\,974\times 67\,081$ share greatest common divisor $67\,081$),
+\[
+ \underline{\delta}_5 \;\ge\; \frac{c_0}{I_{\mathrm{env}}}
+ \;=\; \frac{810\,893}{132\,417\,894}\cdot\frac{2\,079\,511}{19\,525\,553}
+ \;=\; \frac{31\times 810\,893}{1\,974\times 19\,525\,553}
+ \;=\; \frac{25\,137\,683}{38\,543\,441\,622} \;>\; \frac{1}{1\,534},
+\]
+since $1\,534\times 25\,137\,683 - 38\,543\,441\,622 = 17\,764\,100 > 0$.
+\end{proof}
+
+\subsection{Cross-scale weighted averaging and completion of the proof of \texorpdfstring{\cref{thm:main}}{Theorem 1.1}}
+
+\begin{thm}[Lower logarithmic density and upper natural density]\label{thm:log_density}
+We have
+\[
+\begin{aligned}
+ \limsup_{X\to\infty}\frac{\#\bigl\{p\le X : p\nmid\num(B_{p-5})\bigr\}}{\pi(X)}
+ &\;\ge\; \liminf_{X\to\infty}\frac{1}{\log X}\sum_{\substack{p\le X\\ p\nmid\num(B_{p-5})}}\frac{\log p}{p} \\
+ &\;\ge\; \frac{c_0}{I_G} \;=\; \frac{810\,893}{652\,127\,258} \;=\; \delta_5^{\mathrm{log}} \;>\; \frac{1}{805}.
+\end{aligned}
+\]
+\end{thm}
+\begin{proof}
+Fix any $\varepsilon\in(0,c_0)$. By \cref{eq:fundamental_sum}, there exists an integer $K_1\ge K_0$ such that for all integers $k\ge K_1$,
+\[
+ (c_0-\varepsilon)\cdot 7k \;\le\; \sum_{\substack{7\le p\le 84k\\ p\nmid\num(B_{p-5})}} G^{\mathrm{explicit}}\!\left(\frac{p}{7k}\right)\log p.
+\]
+For any real $X\ge 84K_1$, set $K_2:=\lfloor X/84\rfloor\ge K_1$, divide both sides by $(7k)^2$, and sum over $k=K_1,\ldots,K_2$. The left-hand side is $\frac{c_0-\varepsilon}{7}\sum_{k=K_1}^{K_2}\frac{1}{k}=\frac{c_0-\varepsilon}{7}\log X - O_{K_1}(1)$. On the right-hand side, interchanging the finite sums and noting that $G^{\mathrm{explicit}}(u)=0$ for all $u\in[0,\frac{4}{7}]$ (so $G^{\mathrm{explicit}}(\frac{p}{7k})=0$ whenever $k>p/4$) gives
+\begin{equation}\label{eq:cross_scale_sum}
+ \frac{c_0-\varepsilon}{7}\log X - O_{K_1}(1)
+ \;\le\; \sum_{\substack{7\le p\le X\\ p\nmid\num(B_{p-5})}}(\log p)\sum_{\frac{p}{84}\le k\le\frac{p}{4}}\frac{1}{(7k)^2}\,G^{\mathrm{explicit}}\!\left(\frac{p}{7k}\right).
+\end{equation}
+Define $\phi(t):=\frac{1}{t^2}G^{\mathrm{explicit}}(1/t)$ on $[\frac{1}{12},\frac{7}{4}]$. Since $G^{\mathrm{explicit}}(u)$ is piecewise linear with only one jump at $u_*=\frac{160}{259}$, $\phi$ is piecewise smooth with a single finite jump at $t_*=\frac{259}{160}\in(\frac{1}{12},\frac{7}{4})$, hence has finite total variation $\TV_{[\frac{1}{12},\frac{7}{4}]}(\phi)<\infty$. For every prime $p\ge 7$, the inner sum in \cref{eq:cross_scale_sum} equals $\frac{1}{p^2}\sum_{\frac{1}{12}\le\frac{7k}{p}\le\frac{7}{4}}\phi(\frac{7k}{p})$, which is a uniform-mesh Riemann sum of mesh $h=\frac{7}{p}$. By the standard Riemann-sum error bound for functions of bounded variation and the substitution $u=1/t$ ($du=-t^{-2}\,dt$),
+\[
+ \left|\frac{7}{p}\sum_{\frac{1}{12}\le\frac{7k}{p}\le\frac{7}{4}}\phi\!\left(\frac{7k}{p}\right) - \int_{1/12}^{7/4}\phi(t)\,dt\right|
+ \;\le\; \frac{7}{p}\,\Bigl(\TV_{[\frac{1}{12},\frac{7}{4}]}(\phi) + 2\|\phi\|_\infty\Bigr) \;=\; O\!\left(\frac{1}{p}\right),
+\]
+while $\int_{1/12}^{7/4}\phi(t)\,dt=\int_{4/7}^{12}G^{\mathrm{explicit}}(u)\,du=\int_0^{12}G^{\mathrm{explicit}}(u)\,du=I_G$. Dividing by $7p$ shows that the inner sum in \cref{eq:cross_scale_sum} equals $\frac{I_G}{7p}+O(p^{-2})$ uniformly in $p\ge 7$. Since $\sum_{p\ge 7}\frac{\log p}{p^2}<\infty$, substituting this into \cref{eq:cross_scale_sum} yields
+\[
+ \frac{c_0-\varepsilon}{7}\log X - O_{K_1}(1) \;\le\; \frac{I_G}{7}\sum_{\substack{7\le p\le X\\ p\nmid\num(B_{p-5})}}\frac{\log p}{p} + O(1).
+\]
+Multiplying by $\frac{7}{I_G\log X}$, letting $X\to\infty$, and then letting $\varepsilon\to 0^+$ establishes
+\[
+ \liminf_{X\to\infty}\frac{1}{\log X}\sum_{\substack{p\le X\\ p\nmid\num(B_{p-5})}}\frac{\log p}{p}
+ \;\ge\; \frac{c_0}{I_G}
+ \;=\; \frac{810\,893}{132\,417\,894}\cdot\frac{66\,208\,947}{326\,063\,629}
+ \;=\; \frac{810\,893}{652\,127\,258} \;>\; \frac{1}{805},
+\]
+as $132\,417\,894=2\times 66\,208\,947$ and $805\times 810\,893 - 652\,127\,258 = 641\,607 > 0$.
+
+Finally, let $\overline{\delta}_5:=\limsup_{X\to\infty}\frac{\mathcal{N}_5(X)}{\pi(X)}$. By $\widetilde{\mathcal{N}}_5(x)\le\mathcal{N}_5(x)\log x$ and $\pi(x)\sim\frac{x}{\log x}$, for any $\varepsilon>0$ there exists $x_0\ge 7$ such that $\widetilde{\mathcal{N}}_5(x)\le(\overline{\delta}_5+\varepsilon)x$ for all $x\ge x_0$. Integrating by parts gives
+\[
+ \sum_{\substack{x_0<p\le X\\ p\nmid\num(B_{p-5})}}\frac{\log p}{p}
+ \;=\; \frac{\widetilde{\mathcal{N}}_5(X)}{X} - \frac{\widetilde{\mathcal{N}}_5(x_0)}{x_0} + \int_{x_0}^{X}\frac{\widetilde{\mathcal{N}}_5(t)}{t^2}\,dt
+ \;\le\; O_{x_0}(1) + (\overline{\delta}_5+\varepsilon)\log\!\left(\frac{X}{x_0}\right).
+\]
+Dividing by $\log X$, letting $X\to\infty$, and then letting $\varepsilon\to 0^+$ yields
+\[
+ \overline{\delta}_5 \;\ge\; \liminf_{X\to\infty}\frac{1}{\log X}\sum_{\substack{p\le X\\ p\nmid\num(B_{p-5})}}\frac{\log p}{p} \;\ge\; \delta_5^{\mathrm{log}},
+\]
+completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Statement~(ii) is proved in \cref{thm:envelope}. In particular, $\underline{\delta}_5\ge\delta_5^{\mathrm{env}}>0$ implies that the set $\{p\ge 7 : p\nmid\num(B_{p-5})\}$ is infinite. For every prime $p\ge 7$ not dividing $\num(B_{p-5})$, the von Staudt--Clausen theorem gives $B_{p-5}\in\Z_{(p)}^\times$ and $5\in\Z_{(p)}^\times$, so $\frac{B_{p-5}}{5}\not\equiv 0\pmod p$; since this occurs for infinitely many primes $p$, $Z_{\A}(5)\neq 0$ in $\A$, proving statement~(i). Statement~(iii) is proved in \cref{thm:log_density}.
+\end{proof}
+
+
+\section{Lean 4 formalization and AI disclosure}\label{sec:lean}
+
+\subsection{Zero-\texttt{sorry} Lean 4 formalization and computational verification}
+To guarantee mechanical certainty of the algebraic reductions, piecewise-rational integrations, and analytic density deductions, we have formalized the core architecture of this work in Lean~4 (\texttt{v4.33.1} with \texttt{Mathlib}) inside the \texttt{lean/} directory of the accompanying project repository. All formalized modules compile cleanly with \textbf{zero \texttt{sorry}}, \textbf{zero \texttt{native\_decide}}, and \textbf{zero custom axioms} (relying solely on Lean's standard foundational axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}):
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\arabic{enumi})}}
+\item \texttt{SingleChannelBp5Kernel.lean}: Formalizes the even and odd pole basis structures, proves unconditionally that the low-order third-residue pairing matrix $J_3$ is an exact integer permutation involution ($J_3^2=I_n$, $\det J_3=(-1)^{m_1}$), establishes the Schur-complement determinant equivalence \cref{eq:det_equiv} between the $n\times n$ $C_3$-annihilated kernel $K_{3k,4k}^{\mathrm{mix}}$ and the $2n\times 2n$ block matrix $\mathcal{M}_{3k,4k}$, and verifies the invertibility over $\F_{13}$ of all ten universal folded-bucket Schur complement matrices $S_{\tau_0},\ldots,S_{\tau_9}$ in \cref{tab:schur_mod13}.
+\item \texttt{Bp5PositiveDensityClosure.lean}: Formalizes over $\Q$ and $\R$ all twelve piecewise-linear profile segments of $E^{\mathrm{explicit}}(u)$ and $G^{\mathrm{explicit}}(u)$ in \cref{tab:12segments}, mechanically verifies the exact rational definite integrals $I_G=\frac{326\,063\,629}{66\,208\,947}$, $I_E=\frac{17\,835}{3\,626}$, the positive net surplus $c_0=\frac{810\,893}{132\,417\,894}>0$, and the global peak bound $G^{\mathrm{explicit}}(u)\le\frac{6}{7}$. To separate elementary algebraic/analytic deductions cleanly from the classical Prime Number Theorem and local $p$-adic valuation asymptotics, this module introduces the explicit structural interface \texttt{Bp5AdelicLedgerHypothesis} encapsulating the asymptotic PNT transition and the product-formula ledger inequality \cref{eq:fundamental_sum}, and proves unconditionally from this interface the single-scale positive lower natural density bound $\delta_5=\frac{810\,893}{1\,362\,012\,624}>\frac{1}{1\,680}$ as well as the infinitude of primes $p\nmid\num(B_{p-5})$.
+\item \texttt{Bp5EnvelopeAndLogDensity.lean}: Formalizes the running-maximum monotone envelope $\overline{G}^{\mathrm{explicit}}(u)$ in \cref{eq:G_env_formula} (verifying the exact crossing point $u_{\mathrm{cross}}=\frac{7\,508}{8\,029}$ and envelope integral $I_{\mathrm{env}}=\frac{19\,525\,553}{2\,079\,511}$), together with the finite-grid Abel summation reduction (\cref{thm:envelope}) and cross-scale weighted averaging reduction (\cref{thm:log_density}), mechanically deriving from \texttt{Bp5AdelicLedgerHypothesis} both the sharpened lower natural density $\delta_5^{\mathrm{env}}=\frac{25\,137\,683}{38\,543\,441\,622}>\frac{1}{1\,534}$ and the lower logarithmic / upper natural density bound $\delta_5^{\mathrm{log}}=\frac{810\,893}{652\,127\,258}>\frac{1}{805}$.
+\end{enumerate}
+
+Together, these three modules form Modules~10--12 of our 15-module pure-\texttt{Mathlib} Lean~4 formalization library ($22\,319$ lines of code and $225$ \texttt{\#print axioms}-audited theorems across the repository accompanying this four-paper series \cite{GC26b,GC26c,GC26d}). While the analytical proofs in \cref{sec:kernel,sec:nonsingularity,sec:framing,sec:integration} are $100\%$ self-contained and logically independent of any finite-scale computation, we also conducted an independent exact-arithmetic audit in Python across all scales $k\in\{2,3,\ldots,15\}$ and an out-of-sample blind test at $k=18$ (matrix sizes $2n\times 2n$ up to $252\times 252$), verifying entry-by-entry local $\Z_{(p)}$-integrality of $\widetilde{\mathcal{M}}^{(p)}=P_p\mathcal{M}_{3k,4k}Q_p$ and the modulo-$p$ corank lower bound $2n-\rk_{\F_p}(\widetilde{\mathcal{M}}^{(p)}\bmod p)\ge G_p^{\mathrm{explicit}}(k)$ across all $530$ colliding prime-scale pairs with zero violations.
+
+\subsection{AI \& Computational Resource Disclosure}
+This research---including the mathematical discovery of the single-channel unimodular left-nullspace kernel, the analytical proof, adversarial peer-review verification scripts, and the zero-\texttt{sorry} Lean~4 formalization---was conducted using \textbf{Gemini Carbon}. We gratefully acknowledge the foundational determinant framework introduced by Toshiki Matsusaka \cite{Ma26} and its single-interval localization by Henrik Bachmann \cite{Ba26}, which provided the key conceptual starting point for our investigation.
+
+\begin{thebibliography}{BHMT22}
+\raggedright
+
+\bibitem[Ba26]{Ba26}
+H.~Bachmann, \href{https://arxiv.org/abs/2612.09531}{\textit{There are infinitely many non-Wolstenholme and non-Wieferich primes}}, arXiv:2612.09531 (2026).
+
+\bibitem[BHMT22]{BHMT22}
+A.~R.~Booker, S.~Hathi, M.~J.~Mossinghoff and T.~S.~Trudgian, \href{https://doi.org/10.1007/s11139-021-00438-3}{\textit{Wolstenholme and Vandiver primes}}, Ramanujan J. \textbf{58} (2022), 913--941.
+
+\bibitem[GC26b]{GC26b}
+Gemini Carbon, \textit{Dense prime scaling, Cauchy--Barnes unit-numerator cores, and majority non-vanishing of finite multiple zeta values}, preprint (2026).
+
+\bibitem[GC26c]{GC26c}
+Gemini Carbon, \textit{Exact Maillet--Demjanenko corank criteria, Raabe--Wieferich pole reciprocity, and three-zone partial regularity of primes}, preprint (2026).
+
+\bibitem[GC26d]{GC26d}
+Gemini Carbon, \textit{Zero-noise sub-interval power-sum moments, monotone Bernoulli cones, and mechanized reductions toward regular primes in Lean~4}, preprint (2026).
+
+\bibitem[Je15]{Je15}
+K.~L.~Jensen, \textit{Om talteoretiske Egenskaber ved de Bernoulliske Tal}, Nyt Tidsskr. Mat. Afdeling B \textbf{26} (1915), 73--83.
+
+\bibitem[KZ]{KZ}
+M.~Kaneko and D.~Zagier, \href{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/FMZV.pdf}{\textit{Finite multiple zeta values}}, to appear in the Proceedings of the 17th MSJ-SI Conference on Modular Forms and Multiple Zeta Values.
+
+\bibitem[Ku50]{Ku50}
+E.~E.~Kummer, \textit{Allgemeiner Beweis des Fermat'schen Satzes, dass die Gleichung $x^{\lambda}+y^{\lambda}=z^{\lambda}$ durch ganze Zahlen unl\"osbar ist, f\"ur alle diejenigen Potenz-Exponenten $\lambda$, welche ungerade Primzahlen sind und in den Z\"ahlern der ersten $\frac{1}{2}(\lambda-3)$ Bernoulli'schen Zahlen als Factoren nicht vorkommen}, J. Reine Angew. Math. \textbf{40} (1850), 130--138.
+
+\bibitem[MO26]{MO26}
+T.~Maesaka and M.~Ono, arXiv preprint \href{https://arxiv.org/abs/2610.17957}{arXiv:2610.17957} (2026).
+
+\bibitem[Ma26]{Ma26}
+T.~Matsusaka, \href{https://arxiv.org/abs/2611.36287}{\textit{One of the numbers $Z_{\mathcal A}(3)$ and $Z_{\mathcal A}(5)$ is non-zero}}, arXiv:2611.36287 (2026).
+
+\bibitem[MS26]{MS26}
+T.~Matsusaka and S.~Seki, \href{https://doi.org/10.1017/S1446788726101700}{\textit{Some results on naive transcendence in the ring of integers modulo infinitely large primes}}, J. Aust. Math. Soc., First View (2026), 1--21.
+
+\bibitem[Se24]{Se24}
+S.~Seki, \href{https://doi.org/10.5281/zenodo.10680412}{\textit{Regular primes, non-Wieferich primes, and finite multiple zeta values of level $N$}}, Integers \textbf{24} (2024), A22, 14 pp.
+
+\bibitem[Si64]{Si64}
+C.~L.~Siegel, \textit{Zu zwei Bemerkungen Kummers}, Nachr. Akad. Wiss. G\"ottingen Math.-Phys. Kl. II \textbf{1964} (1964), 51--57.
+
+\bibitem[Wo62]{Wo62}
+J.~Wolstenholme, \href{https://books.google.com/books?id=vL0KAAAAIAAJ&pg=PA35}{\textit{On certain properties of prime numbers}}, Quart. J. Pure Appl. Math. \textbf{5} (1862), 35--39.
+
+\end{thebibliography}
+
+\end{document}

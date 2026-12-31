@@ -1,0 +1,305 @@
+{
+  "experiment": "exp26_C_higher_binomial_moments_siegel",
+  "elapsed_seconds": 118.07,
+  "part1_end_to_end_psi_stirling_audit_10000": {
+    "primes_11_to_5000_count": 665,
+    "primes_11_to_10000_count": 1225,
+    "max_min_generating_L_up_to_5000": 13,
+    "max_min_generating_L_up_to_10000": 17,
+    "primes_requiring_L_ge_13": [
+      {
+        "p": 2689,
+        "min_generating_L": 13
+      },
+      {
+        "p": 3529,
+        "min_generating_L": 13
+      },
+      {
+        "p": 5569,
+        "min_generating_L": 13
+      },
+      {
+        "p": 7561,
+        "min_generating_L": 13
+      },
+      {
+        "p": 7681,
+        "min_generating_L": 13
+      },
+      {
+        "p": 8089,
+        "min_generating_L": 17
+      },
+      {
+        "p": 8761,
+        "min_generating_L": 17
+      },
+      {
+        "p": 9241,
+        "min_generating_L": 13
+      },
+      {
+        "p": 9601,
+        "min_generating_L": 13
+      },
+      {
+        "p": 9769,
+        "min_generating_L": 13
+      }
+    ],
+    "naive_powersum_crosscheck_errors": 0,
+    "zero_fiber_characterization_errors": 0,
+    "nonzero_accidental_collisions_11_5000": 0,
+    "nonzero_accidental_collisions_11_10000": 0,
+    "Er_identity_errors_by_r": {
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    },
+    "stirling_binomial_errors_11_5000": {
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "stirling_binomial_errors_11_10000": {
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0
+    },
+    "high_irregularity_examples_up_to_10000": []
+  },
+  "part2_4d_char_extreme_ip_and_siegel_table": {
+    "char_4d_convolution_max_error": 1.5987211554602254e-14,
+    "char_4d_convolution_samples": [
+      {
+        "p": 11,
+        "mp_minus_1": 4,
+        "i_p": 0,
+        "spectral_Er_2_3_4_5": {
+          "2": 4.0,
+          "3": 4.0,
+          "4": 4.0,
+          "5": 4.0
+        }
+      },
+      {
+        "p": 13,
+        "mp_minus_1": 5,
+        "i_p": 0,
+        "spectral_Er_2_3_4_5": {
+          "2": 5.0,
+          "3": 5.0,
+          "4": 5.0,
+          "5": 5.0
+        }
+      },
+      {
+        "p": 19,
+        "mp_minus_1": 8,
+        "i_p": 0,
+        "spectral_Er_2_3_4_5": {
+          "2": 8.0,
+          "3": 8.0,
+          "4": 8.0,
+          "5": 8.0
+        }
+      },
+      {
+        "p": 37,
+        "mp_minus_1": 17,
+        "i_p": 1,
+        "spectral_Er_2_3_4_5": {
+          "2": 17.0,
+          "3": 17.0,
+          "4": 17.0,
+          "5": 17.0
+        }
+      }
+    ],
+    "max_P_spectrum_scan": 40000,
+    "irregularity_distribution_up_to_40000": {
+      "0": 2526,
+      "1": 1281,
+      "2": 335,
+      "3": 59,
+      "4": 2
+    },
+    "targeted_ge5_end_to_end_primes": [],
+    "targeted_ge5_end_to_end_errors": 0,
+    "siegel_bonferroni_convergence_table": [
+      {
+        "X": 1000,
+        "pi_X": 168,
+        "regular_primes_count": 104,
+        "empirical_regular_density": 0.619048,
+        "siegel_target_e_minus_half": 0.606531,
+        "empirical_binomial_moments_R1_to_R5": {
+          "R=1": 0.4821429,
+          "R=2": 0.1190476,
+          "R=3": 0.0178571,
+          "R=4": 0.0,
+          "R=5": 0.0
+        },
+        "poisson_half_theoretical_R1_to_R5": {
+          "R=1": 0.5,
+          "R=2": 0.125,
+          "R=3": 0.0208333,
+          "R=4": 0.0026042,
+          "R=5": 0.0002604
+        },
+        "bonferroni_alternating_bounds": {
+          "M=1_lower": 0.5178571,
+          "M=2_upper": 0.6369048,
+          "M=3_lower": 0.6190476,
+          "M=4_upper": 0.6190476,
+          "M=5_lower": 0.6190476
+        }
+      },
+      {
+        "X": 2000,
+        "pi_X": 303,
+        "regular_primes_count": 182,
+        "empirical_regular_density": 0.60066,
+        "siegel_target_e_minus_half": 0.606531,
+        "empirical_binomial_moments_R1_to_R5": {
+          "R=1": 0.5115512,
+          "R=2": 0.1353135,
+          "R=3": 0.0231023,
+          "R=4": 0.0,
+          "R=5": 0.0
+        },
+        "poisson_half_theoretical_R1_to_R5": {
+          "R=1": 0.5,
+          "R=2": 0.125,
+          "R=3": 0.0208333,
+          "R=4": 0.0026042,
+          "R=5": 0.0002604
+        },
+        "bonferroni_alternating_bounds": {
+          "M=1_lower": 0.4884488,
+          "M=2_upper": 0.6237624,
+          "M=3_lower": 0.6006601,
+          "M=4_upper": 0.6006601,
+          "M=5_lower": 0.6006601
+        }
+      },
+      {
+        "X": 5000,
+        "pi_X": 669,
+        "regular_primes_count": 408,
+        "empirical_regular_density": 0.609865,
+        "siegel_target_e_minus_half": 0.606531,
+        "empirical_binomial_moments_R1_to_R5": {
+          "R=1": 0.5037369,
+          "R=2": 0.1315396,
+          "R=3": 0.0179372,
+          "R=4": 0.0,
+          "R=5": 0.0
+        },
+        "poisson_half_theoretical_R1_to_R5": {
+          "R=1": 0.5,
+          "R=2": 0.125,
+          "R=3": 0.0208333,
+          "R=4": 0.0026042,
+          "R=5": 0.0002604
+        },
+        "bonferroni_alternating_bounds": {
+          "M=1_lower": 0.4962631,
+          "M=2_upper": 0.6278027,
+          "M=3_lower": 0.6098655,
+          "M=4_upper": 0.6098655,
+          "M=5_lower": 0.6098655
+        }
+      },
+      {
+        "X": 10000,
+        "pi_X": 1229,
+        "regular_primes_count": 732,
+        "empirical_regular_density": 0.595606,
+        "siegel_target_e_minus_half": 0.606531,
+        "empirical_binomial_moments_R1_to_R5": {
+          "R=1": 0.5134255,
+          "R=2": 0.1220504,
+          "R=3": 0.0130187,
+          "R=4": 0.0,
+          "R=5": 0.0
+        },
+        "poisson_half_theoretical_R1_to_R5": {
+          "R=1": 0.5,
+          "R=2": 0.125,
+          "R=3": 0.0208333,
+          "R=4": 0.0026042,
+          "R=5": 0.0002604
+        },
+        "bonferroni_alternating_bounds": {
+          "M=1_lower": 0.4865745,
+          "M=2_upper": 0.6086249,
+          "M=3_lower": 0.5956062,
+          "M=4_upper": 0.5956062,
+          "M=5_lower": 0.5956062
+        }
+      },
+      {
+        "X": 20000,
+        "pi_X": 2262,
+        "regular_primes_count": 1362,
+        "empirical_regular_density": 0.602122,
+        "siegel_target_e_minus_half": 0.606531,
+        "empirical_binomial_moments_R1_to_R5": {
+          "R=1": 0.5097259,
+          "R=2": 0.1282051,
+          "R=3": 0.0172414,
+          "R=4": 0.0008842,
+          "R=5": 0.0
+        },
+        "poisson_half_theoretical_R1_to_R5": {
+          "R=1": 0.5,
+          "R=2": 0.125,
+          "R=3": 0.0208333,
+          "R=4": 0.0026042,
+          "R=5": 0.0002604
+        },
+        "bonferroni_alternating_bounds": {
+          "M=1_lower": 0.4902741,
+          "M=2_upper": 0.6184792,
+          "M=3_lower": 0.6012378,
+          "M=4_upper": 0.602122,
+          "M=5_lower": 0.602122
+        }
+      },
+      {
+        "X": 40000,
+        "pi_X": 4203,
+        "regular_primes_count": 2526,
+        "empirical_regular_density": 0.600999,
+        "siegel_target_e_minus_half": 0.606531,
+        "empirical_binomial_moments_R1_to_R5": {
+          "R=1": 0.5082084,
+          "R=2": 0.1246729,
+          "R=3": 0.015941,
+          "R=4": 0.0004759,
+          "R=5": 0.0
+        },
+        "poisson_half_theoretical_R1_to_R5": {
+          "R=1": 0.5,
+          "R=2": 0.125,
+          "R=3": 0.0208333,
+          "R=4": 0.0026042,
+          "R=5": 0.0002604
+        },
+        "bonferroni_alternating_bounds": {
+          "M=1_lower": 0.4917916,
+          "M=2_upper": 0.6164644,
+          "M=3_lower": 0.6005234,
+          "M=4_upper": 0.6009993,
+          "M=5_lower": 0.6009993
+        }
+      }
+    ]
+  }
+}

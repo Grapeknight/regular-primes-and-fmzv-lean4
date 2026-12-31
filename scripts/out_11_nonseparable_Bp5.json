@@ -1,0 +1,246 @@
+{
+  "part1_universal_local_basis": [
+    {
+      "terms": {
+        "(1,1)": 1
+      },
+      "C5_diag": "0"
+    },
+    {
+      "terms": {
+        "(1,2)": -1,
+        "(2,1)": 1
+      },
+      "C5_diag": "0"
+    },
+    {
+      "terms": {
+        "(2,2)": 1
+      },
+      "C5_diag": "0"
+    },
+    {
+      "terms": {
+        "(1,3)": 1,
+        "(3,1)": 1
+      },
+      "C5_diag": "0"
+    },
+    {
+      "terms": {
+        "(1,4)": 1,
+        "(3,2)": 1
+      },
+      "C5_diag": "2"
+    },
+    {
+      "terms": {
+        "(3,3)": 1
+      },
+      "C5_diag": "0"
+    },
+    {
+      "terms": {
+        "(2,3)": 1,
+        "(4,1)": 1
+      },
+      "C5_diag": "2"
+    },
+    {
+      "terms": {
+        "(2,4)": 1,
+        "(4,2)": 1
+      },
+      "C5_diag": "0"
+    },
+    {
+      "terms": {
+        "(1,5)": 1,
+        "(5,1)": 1
+      },
+      "C5_diag": "0"
+    }
+  ],
+  "part2_local_two_channel_and_wronskian": [
+    {
+      "label": "Local 2-Channel E2*O3 + E4*O1 (m=4)",
+      "n": 4,
+      "kappa": 2,
+      "singular": false,
+      "C_inf": 1.83343,
+      "E_pole_SNF": 11.37917,
+      "A_rank_ideal_ceiling": 3.0,
+      "Surplus_ideal_ceiling": -10.2126
+    },
+    {
+      "label": "2nd-Deriv Wronskian d^2(E2*O1)/dt^2 (m=4)",
+      "n": 4,
+      "kappa": 3,
+      "singular": false,
+      "C_inf": 2.28058,
+      "E_pole_SNF": 10.86257,
+      "A_rank_ideal_ceiling": 2.0,
+      "Surplus_ideal_ceiling": -11.14314
+    },
+    {
+      "label": "Local 2-Channel E2*O3 + E4*O1 (m=7)",
+      "n": 7,
+      "kappa": 2,
+      "singular": false,
+      "C_inf": 1.04936,
+      "E_pole_SNF": 11.93132,
+      "A_rank_ideal_ceiling": 3.0,
+      "Surplus_ideal_ceiling": -9.98068
+    },
+    {
+      "label": "2nd-Deriv Wronskian d^2(E2*O1)/dt^2 (m=7)",
+      "n": 7,
+      "kappa": 3,
+      "singular": false,
+      "C_inf": 1.30482,
+      "E_pole_SNF": 11.68048,
+      "A_rank_ideal_ceiling": 2.0,
+      "Surplus_ideal_ceiling": -10.98529
+    },
+    {
+      "label": "Local 2-Channel E2*O3 + E4*O1 (m=10)",
+      "n": 10,
+      "kappa": 2,
+      "singular": false,
+      "C_inf": 0.73515,
+      "E_pole_SNF": 11.82494,
+      "A_rank_ideal_ceiling": 3.0,
+      "Surplus_ideal_ceiling": -9.56009
+    },
+    {
+      "label": "2nd-Deriv Wronskian d^2(E2*O1)/dt^2 (m=10)",
+      "n": 10,
+      "kappa": 3,
+      "singular": false,
+      "C_inf": 0.91395,
+      "E_pole_SNF": 11.64828,
+      "A_rank_ideal_ceiling": 2.0,
+      "Surplus_ideal_ceiling": -10.56223
+    }
+  ],
+  "part3_full_dim_global_two_channel": [
+    {
+      "m": 3,
+      "n": 9,
+      "singular": false,
+      "C_inf": 0.71244,
+      "E_pole_SNF_total": 3.62921,
+      "E_pole_SNF_small": 3.40144,
+      "E_pole_SNF_MC3_inv_large": 0.22777,
+      "max_denom_prime": 102893069,
+      "A_rank_ideal_ceiling": 3.0,
+      "Surplus_ideal_ceiling": -1.34165
+    },
+    {
+      "m": 5,
+      "n": 15,
+      "singular": false,
+      "C_inf": 0.55937,
+      "E_pole_SNF_total": 3.60738,
+      "E_pole_SNF_small": 3.40355,
+      "E_pole_SNF_MC3_inv_large": 0.20383,
+      "max_denom_prime": 82669519733243053087,
+      "A_rank_ideal_ceiling": 3.0,
+      "Surplus_ideal_ceiling": -1.16675
+    },
+    {
+      "m": 7,
+      "n": 21,
+      "singular": false,
+      "C_inf": 0.49698,
+      "E_pole_SNF_total": 3.6752,
+      "E_pole_SNF_small": 3.50128,
+      "E_pole_SNF_MC3_inv_large": 0.17392,
+      "max_denom_prime": 56839256048547966085867,
+      "A_rank_ideal_ceiling": 3.0,
+      "Surplus_ideal_ceiling": -1.17218
+    }
+  ],
+  "part4_multidim_local_2m_block": [
+    {
+      "label": "Miracle 2-Channel 2m x 2m Full-C5 Block (m=3, n=6)",
+      "n": 6,
+      "kappa": 2,
+      "singular": false,
+      "C_inf": 0.98251,
+      "E_pole_SNF": 4.97698,
+      "A_rank_ideal_ceiling": 3.0,
+      "Surplus_ideal_ceiling": -2.9595
+    },
+    {
+      "label": "Miracle 2-Channel 2m x 2m Full-C5 Block (m=5, n=10)",
+      "n": 10,
+      "kappa": 2,
+      "singular": false,
+      "C_inf": 0.59681,
+      "E_pole_SNF": 5.01771,
+      "A_rank_ideal_ceiling": 3.0,
+      "Surplus_ideal_ceiling": -2.61451
+    },
+    {
+      "label": "Miracle 2-Channel 2m x 2m Full-C5 Block (m=8, n=16)",
+      "n": 16,
+      "kappa": 2,
+      "singular": false,
+      "C_inf": 0.37618,
+      "E_pole_SNF": 5.24407,
+      "A_rank_ideal_ceiling": 3.0,
+      "Surplus_ideal_ceiling": -2.62025
+    }
+  ],
+  "part5_hybrid_J2_zero_two_channel": [
+    {
+      "label": "J2=0 {2:2, 3:-3, 4:1} (mu=1/4) m=4",
+      "n": 8,
+      "kappa": 2,
+      "singular": false,
+      "C_inf": 0.7218,
+      "E_pole_SNF": 4.9009,
+      "A_rank_ideal_ceiling": 3.0,
+      "Surplus_ideal_ceiling": -2.6227,
+      "A_rank_true_ideal_ceiling": 1.0,
+      "Surplus_true_ideal_ceiling": -4.6227
+    },
+    {
+      "label": "J2=0 {2:2, 3:-3, 4:1} (mu=1/4) m=7",
+      "n": 14,
+      "kappa": 2,
+      "singular": false,
+      "C_inf": 0.41322,
+      "E_pole_SNF": 5.20811,
+      "A_rank_ideal_ceiling": 3.0,
+      "Surplus_ideal_ceiling": -2.62133,
+      "A_rank_true_ideal_ceiling": 1.0,
+      "Surplus_true_ideal_ceiling": -4.62133
+    },
+    {
+      "label": "J2=0 {3:3, 4:-4, 6:1} (mu=1/6) m=4",
+      "n": 8,
+      "kappa": 2,
+      "singular": false,
+      "C_inf": 1.01282,
+      "E_pole_SNF": 7.39487,
+      "A_rank_ideal_ceiling": 3.0,
+      "Surplus_ideal_ceiling": -5.40769,
+      "A_rank_true_ideal_ceiling": 1.5,
+      "Surplus_true_ideal_ceiling": -6.90769
+    },
+    {
+      "label": "J2=0 {3:3, 4:-4, 6:1} (mu=1/6) m=7",
+      "n": 14,
+      "kappa": 2,
+      "singular": false,
+      "C_inf": 0.57922,
+      "E_pole_SNF": 7.54454,
+      "A_rank_ideal_ceiling": 3.0,
+      "Surplus_ideal_ceiling": -5.12376,
+      "A_rank_true_ideal_ceiling": 1.5,
+      "Surplus_true_ideal_ceiling": -6.62376
+    }
+  ]
+}

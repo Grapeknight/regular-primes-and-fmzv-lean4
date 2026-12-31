@@ -1,0 +1,299 @@
+{
+  "experiment": "exp26_A_composite_euler_and_sieve_bridge",
+  "elapsed_seconds": 1.278,
+  "part1_universal_euler_congruence": {
+    "moduli_count": 37,
+    "mk_pairs_tested": 751,
+    "total_congruence_checks": 15983,
+    "euler_congruence_errors": 0,
+    "pole_closed_form_checks": 2836,
+    "pole_closed_form_errors": 0,
+    "checks_by_denominator_D": {
+      "2": 1858,
+      "4": 1858,
+      "3": 1191,
+      "9": 1191,
+      "5": 1091,
+      "25": 1091,
+      "7": 1186,
+      "49": 1186,
+      "6": 1191,
+      "8": 1858,
+      "10": 1091,
+      "12": 1191
+    },
+    "errors_by_denominator_D": {
+      "2": 0,
+      "4": 0,
+      "3": 0,
+      "9": 0,
+      "5": 0,
+      "25": 0,
+      "7": 0,
+      "49": 0,
+      "6": 0,
+      "8": 0,
+      "10": 0,
+      "12": 0
+    },
+    "checks_by_omega": {
+      "2": 9396,
+      "3": 5799,
+      "4": 788
+    },
+    "pole_3prime_samples": [
+      {
+        "m": 105,
+        "factors": [
+          3,
+          5,
+          7
+        ],
+        "D": 2,
+        "p": 3,
+        "k_pole": 1,
+        "lhs_mod_p": 0,
+        "sp_pole_mod_p": 1,
+        "euler_factor_mod_p": 0,
+        "rhs_mod_p": 0
+      },
+      {
+        "m": 105,
+        "factors": [
+          3,
+          5,
+          7
+        ],
+        "D": 4,
+        "p": 3,
+        "k_pole": 1,
+        "lhs_mod_p": 0,
+        "sp_pole_mod_p": 0,
+        "euler_factor_mod_p": 0,
+        "rhs_mod_p": 0
+      },
+      {
+        "m": 105,
+        "factors": [
+          3,
+          5,
+          7
+        ],
+        "D": 2,
+        "p": 3,
+        "k_pole": 2,
+        "lhs_mod_p": 0,
+        "sp_pole_mod_p": 1,
+        "euler_factor_mod_p": 0,
+        "rhs_mod_p": 0
+      },
+      {
+        "m": 105,
+        "factors": [
+          3,
+          5,
+          7
+        ],
+        "D": 2,
+        "p": 5,
+        "k_pole": 2,
+        "lhs_mod_p": 3,
+        "sp_pole_mod_p": 4,
+        "euler_factor_mod_p": 2,
+        "rhs_mod_p": 3
+      },
+      {
+        "m": 105,
+        "factors": [
+          3,
+          5,
+          7
+        ],
+        "D": 4,
+        "p": 3,
+        "k_pole": 2,
+        "lhs_mod_p": 0,
+        "sp_pole_mod_p": 0,
+        "euler_factor_mod_p": 0,
+        "rhs_mod_p": 0
+      },
+      {
+        "m": 105,
+        "factors": [
+          3,
+          5,
+          7
+        ],
+        "D": 4,
+        "p": 5,
+        "k_pole": 2,
+        "lhs_mod_p": 2,
+        "sp_pole_mod_p": 1,
+        "euler_factor_mod_p": 2,
+        "rhs_mod_p": 2
+      },
+      {
+        "m": 105,
+        "factors": [
+          3,
+          5,
+          7
+        ],
+        "D": 2,
+        "p": 3,
+        "k_pole": 3,
+        "lhs_mod_p": 0,
+        "sp_pole_mod_p": 1,
+        "euler_factor_mod_p": 0,
+        "rhs_mod_p": 0
+      },
+      {
+        "m": 105,
+        "factors": [
+          3,
+          5,
+          7
+        ],
+        "D": 2,
+        "p": 7,
+        "k_pole": 3,
+        "lhs_mod_p": 3,
+        "sp_pole_mod_p": 3,
+        "euler_factor_mod_p": 1,
+        "rhs_mod_p": 3
+      },
+      {
+        "m": 105,
+        "factors": [
+          3,
+          5,
+          7
+        ],
+        "D": 4,
+        "p": 3,
+        "k_pole": 3,
+        "lhs_mod_p": 0,
+        "sp_pole_mod_p": 0,
+        "euler_factor_mod_p": 0,
+        "rhs_mod_p": 0
+      },
+      {
+        "m": 105,
+        "factors": [
+          3,
+          5,
+          7
+        ],
+        "D": 4,
+        "p": 7,
+        "k_pole": 3,
+        "lhs_mod_p": 1,
+        "sp_pole_mod_p": 1,
+        "euler_factor_mod_p": 1,
+        "rhs_mod_p": 1
+      },
+      {
+        "m": 105,
+        "factors": [
+          3,
+          5,
+          7
+        ],
+        "D": 2,
+        "p": 3,
+        "k_pole": 4,
+        "lhs_mod_p": 0,
+        "sp_pole_mod_p": 1,
+        "euler_factor_mod_p": 0,
+        "rhs_mod_p": 0
+      },
+      {
+        "m": 105,
+        "factors": [
+          3,
+          5,
+          7
+        ],
+        "D": 2,
+        "p": 5,
+        "k_pole": 4,
+        "lhs_mod_p": 3,
+        "sp_pole_mod_p": 4,
+        "euler_factor_mod_p": 2,
+        "rhs_mod_p": 3
+      }
+    ]
+  },
+  "part2_crt_bridge_and_selberg_sieve": {
+    "crt_exp_bridge_checks": 320,
+    "crt_exp_bridge_max_error": 1.4210854715202004e-14,
+    "generic_modulated_C_mean_over_sqrtL": 0.95,
+    "generic_modulated_C_rms_over_sqrtL": 1.05854,
+    "generic_unmodulated_K_mean_over_sqrtL": 0.90705,
+    "generic_unmodulated_K_rms_over_sqrtL": 1.01435,
+    "rayleigh_theoretical_mean_rms": [
+      0.88623,
+      1.0
+    ],
+    "degenerate_p2_equiv_1_mod_p1_case": {
+      "pair": [
+        29,
+        59
+      ],
+      "L": 39,
+      "note": "p2 ≡ 1 (mod p1) annihilates (1 - p2^{2k-1}) mod p1 for all k, collapsing C_{p1 p2} to pure mod-p2 single-prime periodic sum",
+      "mean_C_over_sqrtL": 1.03884,
+      "rms_C_over_sqrtL": 1.15528,
+      "mean_K_over_sqrtL": 0.70632,
+      "rms_K_over_sqrtL": 0.79341
+    },
+    "selberg_sieve_window": [
+      500,
+      1000
+    ],
+    "pi2_X": 73,
+    "composite_zero_crt_crosscheck_errors": 0,
+    "selberg_sieve_audit_table": [
+      {
+        "scheme": "Exact Primes (w_p=1, w_comp=0)",
+        "sum_w": 73.0,
+        "sum_w2": 73.0,
+        "sieve_inflation_factor_sum_w_over_pi2": 1.0,
+        "normalized_CS_diag_sqrt": 2.99222,
+        "prime_bound_CS_diag_sqrt": 2.99222,
+        "fejer_051m_main_term_for_primes": 0.97496,
+        "weighted_S2_zero_count_over_pi2": 2.52055
+      },
+      {
+        "scheme": "Selberg Sieve (z = 21)",
+        "sum_w": 97.4505,
+        "sum_w2": 85.7547,
+        "sieve_inflation_factor_sum_w_over_pi2": 1.33494,
+        "normalized_CS_diag_sqrt": 2.4294,
+        "prime_bound_CS_diag_sqrt": 3.2431,
+        "fejer_051m_main_term_for_primes": 1.30151,
+        "weighted_S2_zero_count_over_pi2": 4.25357
+      },
+      {
+        "scheme": "Selberg Sieve (z = 9)",
+        "sum_w": 119.121,
+        "sum_w2": 111.1522,
+        "sieve_inflation_factor_sum_w_over_pi2": 1.63179,
+        "normalized_CS_diag_sqrt": 2.26269,
+        "prime_bound_CS_diag_sqrt": 3.69225,
+        "fejer_051m_main_term_for_primes": 1.59095,
+        "weighted_S2_zero_count_over_pi2": 6.58653
+      },
+      {
+        "scheme": "All Squarefree Odd (w_m = 1)",
+        "sum_w": 200.0,
+        "sum_w2": 200.0,
+        "sieve_inflation_factor_sum_w_over_pi2": 2.73973,
+        "normalized_CS_diag_sqrt": 1.80775,
+        "prime_bound_CS_diag_sqrt": 4.95275,
+        "fejer_051m_main_term_for_primes": 2.6711,
+        "weighted_S2_zero_count_over_pi2": 12.9863
+      }
+    ]
+  }
+}

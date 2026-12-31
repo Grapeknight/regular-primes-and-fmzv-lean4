@@ -1,0 +1,42 @@
+# Lean 4 / Lake build caches
+/.lake/
+/lean/build/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.trace
+*.hash
+
+# Downloaded third-party reference archives & snapshots (keep index README only)
+/references/*
+!/references/README.md
+
+# Optional local-only upstream alignment helper (requires local OMAStatements)
+/lean/UpstreamAlignment.lean
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# LaTeX intermediate build artifacts (keep .tex and compiled .pdf!)
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.toc
+/paper/*.lof
+/paper/*.lot
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz
+/paper/*.bbl
+/paper/*.blg
+
+# OS / Editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,38 @@
+{
+  "num_primes_tested": 301,
+  "irreg_counts_le_2000": {
+    "0": 180,
+    "1": 94,
+    "2": 20,
+    "3": 7
+  },
+  "max_consecutive_zeros_le_2000": 2,
+  "hankel_B_defects_le_600": [],
+  "hankel_b_defects_le_600": [],
+  "toeplitz_b_defects_le_400": [
+    [
+      17,
+      0,
+      7,
+      6,
+      1
+    ],
+    [
+      19,
+      0,
+      8,
+      7,
+      1
+    ],
+    [
+      47,
+      0,
+      22,
+      21,
+      1
+    ]
+  ],
+  "corr_c0_ip": -0.031043237190170474,
+  "corr_cs_ip": 0.0437150957067785,
+  "exact_p2_recon": "44/44"
+}

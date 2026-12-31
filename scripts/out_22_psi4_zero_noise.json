@@ -1,0 +1,12 @@
+{
+  "p_max": 3000,
+  "total_primes_11_to_pmax": 426,
+  "universal_raabe_pair_formula_errors": 0,
+  "psi4_2_3_generating_primes": 359,
+  "psi4_nonzero_collisions": 0,
+  "psi4_exact_ip_energy_errors": 0,
+  "psi_L13_generating_primes": 426,
+  "psi_L13_uncovered_primes": [],
+  "psi_L13_nonzero_collisions": 0,
+  "psi_L13_exact_ip_energy_errors": 0
+}

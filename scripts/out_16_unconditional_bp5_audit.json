@@ -1,0 +1,597 @@
+{
+  "theorem": "Unconditional Infinitude and Positive Lower Density of Primes p not dividing num(B_{p-5})",
+  "kernel": "Single-interval {3,4} single-channel (kappa=1) unimodular left-nullspace mixed kernel K_{3k, 4k}^mix (n = 7k)",
+  "gap1_explicit_constants": {
+    "int_G_rational": "326063629/66208947",
+    "int_E_rational": "17835/3626",
+    "c0_rational": "810893/132417894",
+    "c0_decimal": 0.006123741856217711,
+    "total_k2_to_15_matrix_framings_verified": 468,
+    "violations": 0,
+    "k_series": [
+      {
+        "k": 2,
+        "m1": 6,
+        "m2": 8,
+        "n": 14,
+        "audited_primes_le_4m2": 12,
+        "discrete_G_over_n2": 4.31433,
+        "discrete_E_over_n2": 5.746956,
+        "discrete_surplus_over_n2": -1.432626
+      },
+      {
+        "k": 3,
+        "m1": 9,
+        "m2": 12,
+        "n": 21,
+        "audited_primes_le_4m2": 16,
+        "discrete_G_over_n2": 4.446935,
+        "discrete_E_over_n2": 5.363663,
+        "discrete_surplus_over_n2": -0.916728
+      },
+      {
+        "k": 4,
+        "m1": 12,
+        "m2": 16,
+        "n": 28,
+        "audited_primes_le_4m2": 19,
+        "discrete_G_over_n2": 4.580308,
+        "discrete_E_over_n2": 5.423282,
+        "discrete_surplus_over_n2": -0.842974
+      },
+      {
+        "k": 5,
+        "m1": 15,
+        "m2": 20,
+        "n": 35,
+        "audited_primes_le_4m2": 23,
+        "discrete_G_over_n2": 4.601386,
+        "discrete_E_over_n2": 5.25574,
+        "discrete_surplus_over_n2": -0.654355
+      },
+      {
+        "k": 6,
+        "m1": 18,
+        "m2": 24,
+        "n": 42,
+        "audited_primes_le_4m2": 26,
+        "discrete_G_over_n2": 4.641838,
+        "discrete_E_over_n2": 5.208572,
+        "discrete_surplus_over_n2": -0.566734
+      },
+      {
+        "k": 7,
+        "m1": 21,
+        "m2": 28,
+        "n": 49,
+        "audited_primes_le_4m2": 30,
+        "discrete_G_over_n2": 4.615541,
+        "discrete_E_over_n2": 5.134525,
+        "discrete_surplus_over_n2": -0.518984
+      },
+      {
+        "k": 8,
+        "m1": 24,
+        "m2": 32,
+        "n": 56,
+        "audited_primes_le_4m2": 32,
+        "discrete_G_over_n2": 4.670085,
+        "discrete_E_over_n2": 5.376797,
+        "discrete_surplus_over_n2": -0.706712
+      },
+      {
+        "k": 9,
+        "m1": 27,
+        "m2": 36,
+        "n": 63,
+        "audited_primes_le_4m2": 35,
+        "discrete_G_over_n2": 4.699068,
+        "discrete_E_over_n2": 5.34814,
+        "discrete_surplus_over_n2": -0.649072
+      },
+      {
+        "k": 10,
+        "m1": 30,
+        "m2": 40,
+        "n": 70,
+        "audited_primes_le_4m2": 38,
+        "discrete_G_over_n2": 4.690713,
+        "discrete_E_over_n2": 5.263919,
+        "discrete_surplus_over_n2": -0.573206
+      },
+      {
+        "k": 11,
+        "m1": 33,
+        "m2": 44,
+        "n": 77,
+        "audited_primes_le_4m2": 42,
+        "discrete_G_over_n2": 4.699491,
+        "discrete_E_over_n2": 5.334816,
+        "discrete_surplus_over_n2": -0.635325
+      },
+      {
+        "k": 12,
+        "m1": 36,
+        "m2": 48,
+        "n": 84,
+        "audited_primes_le_4m2": 45,
+        "discrete_G_over_n2": 4.716514,
+        "discrete_E_over_n2": 5.277523,
+        "discrete_surplus_over_n2": -0.561009
+      },
+      {
+        "k": 13,
+        "m1": 39,
+        "m2": 52,
+        "n": 91,
+        "audited_primes_le_4m2": 47,
+        "discrete_G_over_n2": 4.732565,
+        "discrete_E_over_n2": 5.236053,
+        "discrete_surplus_over_n2": -0.503488
+      },
+      {
+        "k": 14,
+        "m1": 42,
+        "m2": 56,
+        "n": 98,
+        "audited_primes_le_4m2": 50,
+        "discrete_G_over_n2": 4.74038,
+        "discrete_E_over_n2": 5.18928,
+        "discrete_surplus_over_n2": -0.4489
+      },
+      {
+        "k": 15,
+        "m1": 45,
+        "m2": 60,
+        "n": 105,
+        "audited_primes_le_4m2": 53,
+        "discrete_G_over_n2": 4.76272,
+        "discrete_E_over_n2": 5.146809,
+        "discrete_surplus_over_n2": -0.384089
+      }
+    ]
+  },
+  "gap2_nonsingularity_mechanism": {
+    "prime_window": "(8/3 k, 3k]",
+    "diagonal_weights": "row_wt = rho - 1, col1_wt = s - 2, col2_wt = s + 1 (total 32k)",
+    "universal_schur_complements_F13": [
+      {
+        "id": "tau_0 (alpha=0, u=p0 Core)",
+        "dim": 2,
+        "S_mod_13": [
+          [
+            6,
+            12
+          ],
+          [
+            7,
+            11
+          ]
+        ],
+        "det_mod_13": 8,
+        "det_Q": "-1298033375/62208",
+        "abs_num": 1298033375,
+        "den": 62208
+      },
+      {
+        "id": "tau_1 (A1 (0 < alpha < p0/4), u3=absent)",
+        "dim": 4,
+        "S_mod_13": [
+          [
+            10,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            10,
+            5
+          ],
+          [
+            12,
+            9,
+            12,
+            12
+          ],
+          [
+            7,
+            3,
+            7,
+            0
+          ]
+        ],
+        "det_mod_13": 12,
+        "det_Q": "2500/9",
+        "abs_num": 2500,
+        "den": 9
+      },
+      {
+        "id": "tau_2 (A1 (0 < alpha < p0/4), u3=O)",
+        "dim": 5,
+        "S_mod_13": [
+          [
+            3,
+            10,
+            12,
+            0,
+            10
+          ],
+          [
+            7,
+            6,
+            12,
+            5,
+            7
+          ],
+          [
+            9,
+            4,
+            0,
+            12,
+            1
+          ],
+          [
+            12,
+            7,
+            1,
+            0,
+            1
+          ],
+          [
+            3,
+            10,
+            0,
+            11,
+            9
+          ]
+        ],
+        "det_mod_13": 11,
+        "det_Q": "-50392690046875/20155392",
+        "abs_num": 50392690046875,
+        "den": 20155392
+      },
+      {
+        "id": "tau_3 (A1 (0 < alpha < p0/4), u3=C)",
+        "dim": 6,
+        "S_mod_13": [
+          [
+            0,
+            0,
+            12,
+            2,
+            1,
+            11
+          ],
+          [
+            0,
+            0,
+            12,
+            1,
+            12,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            1,
+            6,
+            0,
+            11
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            3,
+            10,
+            0,
+            11,
+            1,
+            6
+          ]
+        ],
+        "det_mod_13": 10,
+        "det_Q": "-33743965453219140625/8707129344",
+        "abs_num": 33743965453219140625,
+        "den": 8707129344
+      },
+      {
+        "id": "tau_4 (A2 (p0/4 < alpha < p0/3), u3=absent)",
+        "dim": 4,
+        "S_mod_13": [
+          [
+            3,
+            11,
+            12,
+            6
+          ],
+          [
+            4,
+            6,
+            0,
+            9
+          ],
+          [
+            1,
+            4,
+            7,
+            1
+          ],
+          [
+            3,
+            0,
+            4,
+            9
+          ]
+        ],
+        "det_mod_13": 1,
+        "det_Q": "17698500",
+        "abs_num": 17698500,
+        "den": 1
+      },
+      {
+        "id": "tau_5 (A2 (p0/4 < alpha < p0/3), u3=O)",
+        "dim": 5,
+        "S_mod_13": [
+          [
+            10,
+            12,
+            1,
+            7,
+            1
+          ],
+          [
+            10,
+            5,
+            11,
+            8,
+            5
+          ],
+          [
+            4,
+            10,
+            6,
+            7,
+            0
+          ],
+          [
+            11,
+            3,
+            10,
+            12,
+            6
+          ],
+          [
+            5,
+            5,
+            8,
+            0,
+            12
+          ]
+        ],
+        "det_mod_13": 1,
+        "det_Q": "10276484557525/3072",
+        "abs_num": 10276484557525,
+        "den": 3072
+      },
+      {
+        "id": "tau_6 (A2 (p0/4 < alpha < p0/3), u3=C)",
+        "dim": 6,
+        "S_mod_13": [
+          [
+            5,
+            7,
+            6,
+            7,
+            2,
+            4
+          ],
+          [
+            7,
+            2,
+            1,
+            8,
+            3,
+            12
+          ],
+          [
+            2,
+            8,
+            8,
+            7,
+            3,
+            5
+          ],
+          [
+            9,
+            1,
+            12,
+            12,
+            9,
+            0
+          ],
+          [
+            9,
+            10,
+            10,
+            9,
+            7,
+            8
+          ],
+          [
+            7,
+            0,
+            3,
+            2,
+            7,
+            3
+          ]
+        ],
+        "det_mod_13": 12,
+        "det_Q": "30995242542997349639/11943936",
+        "abs_num": 30995242542997349639,
+        "den": 11943936
+      },
+      {
+        "id": "tau_7 (A3 (p0/3 < alpha < p0/2), u3=absent)",
+        "dim": 4,
+        "S_mod_13": [
+          [
+            1,
+            5,
+            0,
+            1
+          ],
+          [
+            6,
+            12,
+            12,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            5
+          ],
+          [
+            12,
+            1,
+            6,
+            12
+          ]
+        ],
+        "det_mod_13": 3,
+        "det_Q": "187142400",
+        "abs_num": 187142400,
+        "den": 1
+      },
+      {
+        "id": "tau_8 (A3 (p0/3 < alpha < p0/2), u3=O)",
+        "dim": 5,
+        "S_mod_13": [
+          [
+            12,
+            5,
+            0,
+            12,
+            8
+          ],
+          [
+            8,
+            12,
+            12,
+            3,
+            11
+          ],
+          [
+            1,
+            1,
+            1,
+            6,
+            9
+          ],
+          [
+            6,
+            1,
+            6,
+            6,
+            8
+          ],
+          [
+            4,
+            2,
+            2,
+            4,
+            2
+          ]
+        ],
+        "det_mod_13": 5,
+        "det_Q": "-55425657245/128",
+        "abs_num": 55425657245,
+        "den": 128
+      },
+      {
+        "id": "tau_9 (A3 (p0/3 < alpha < p0/2), u3=C)",
+        "dim": 6,
+        "S_mod_13": [
+          [
+            8,
+            3,
+            11,
+            8,
+            6,
+            7
+          ],
+          [
+            3,
+            3,
+            3,
+            11,
+            2,
+            8
+          ],
+          [
+            2,
+            8,
+            8,
+            7,
+            3,
+            5
+          ],
+          [
+            7,
+            8,
+            0,
+            7,
+            2,
+            11
+          ],
+          [
+            9,
+            10,
+            10,
+            9,
+            7,
+            8
+          ],
+          [
+            6,
+            10,
+            10,
+            6,
+            10,
+            2
+          ]
+        ],
+        "det_mod_13": 12,
+        "det_Q": "-1109830800955410771301/191102976",
+        "abs_num": 1109830800955410771301,
+        "den": 191102976
+      }
+    ],
+    "max_universal_numerator": 1109830800955410771301,
+    "hadamard_bound_N_max": "10^30"
+  },
+  "task3_lower_density": {
+    "G_peak_over_n": "6/7 (attained at u = 12/7)",
+    "delta5_formula": "7 * c_0 / 72",
+    "delta5_rational": "810893/1362012624",
+    "delta5_decimal": 0.0005953637915767218
+  }
+}
